@@ -66,6 +66,7 @@ export function PageEditor({ docId, pageId }: { docId: string; pageId: string })
       <div className="actions">
         <button className="primary" onClick={() => setCropping(true)}>Crop</button>
         <button onClick={() => go(`sign/${docId}/${pageId}`)}>Sign</button>
+        <button onClick={() => go(`text/${docId}/${pageId}`)}>Text</button>
         <button onClick={() => change(s => patchDoc(s, docId, { pages: doc.pages.map(p => ({ ...p, filter: page.filter, adjust: { ...page.adjust } })) }))}>Apply look to all pages</button>
         <ImportButton label="Replace image" onPages={([first]) => update({ ...first, id: pageId })} />
         <button onClick={() => busy('Saving the image', async () => download(`${doc.name} page ${index + 1}.jpg`, await toBlob(await renderPage(page, 2480))))}>Save image</button>

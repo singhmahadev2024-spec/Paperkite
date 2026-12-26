@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Page } from './core/library'
-import { BUILT_IN_TEMPLATES, fillTemplate } from './core/naming'
+import { BUILT_IN_TEMPLATES, fillTemplate, uniqueName } from './core/naming'
 import { renderPage, toBlob, importImage } from './render'
 import { useStore } from './store'
 
@@ -12,7 +12,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
   </dialog>
 }
 
-export function NameSheet({ title, initial, existing, onSave, onClose }: { title: string; initial: string; existing: string[]; onSave: (name: string) => void; onClose: () => void }) {
+export function NameSheet({ title, initial, existing, hint, onSave, onClose }: { title: string; initial: string; existing: string[]; hint?: string | null; onSave: (name: string) => void; onClose: () => void }) {
   const { state } = useStore()
   const [value, setValue] = useState(initial), [n, setN] = useState(0)
   const templates = [state.settings.defaultTemplate, ...BUILT_IN_TEMPLATES, ...state.settings.templates]
@@ -23,6 +23,7 @@ export function NameSheet({ title, initial, existing, onSave, onClose }: { title
       {taken && <p role="alert">That name is in use. Choose another.</p>}
       <div className="row">
         <button type="button" onClick={() => setValue('')}>Clear name</button>
+        {hint && <button type="button" onClick={() => setValue(uniqueName(hint, existing))}>Use heading: {hint}</button>}
         <button type="button" onClick={() => { setValue(fillTemplate(templates[n % templates.length], new Date(), existing)); setN(n + 1) }}>Suggest name</button>
         <button className="primary">Save name</button>
       </div>

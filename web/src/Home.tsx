@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { matches, sortDocs, SORTS, type Doc, type Sort } from './core/library'
+import { sortDocs, SORTS, type Doc, type Sort } from './core/library'
 import { uniqueName } from './core/naming'
 import { newDoc, patchDoc, useStore } from './store'
 import { ExportSheet } from './ExportSheet'
+import { SearchResults } from './SearchResults'
 import { ImportButton, NameSheet, Preview } from './ui'
 
 export function Home({ folderId }: { folderId: string | null }) {
@@ -12,7 +13,7 @@ export function Home({ folderId }: { folderId: string | null }) {
   const [picked, setPicked] = useState<string[] | null>(null), [merging, setMerging] = useState(false)
   const [naming, setNaming] = useState<'new' | 'rename' | null>(null)
   const folder = state.folders.find(f => f.id === folderId)
-  const docs = sortDocs(state.docs.filter(d => d.deletedAt === null && (!folder || d.folderId === folder.id) && matches(d, query) &&
+  const docs = sortDocs(state.docs.filter(d => d.deletedAt === null && (!folder || d.folderId === folder.id) &&
     (tagMode === 'untagged' ? !d.tags.length : !tags.length || (tagMode === 'all' ? tags.every(t => d.tags.includes(t)) : tags.some(t => d.tags.includes(t))))), sort)
   const names = state.folders.map(f => f.name)
   const selected = (picked ?? []).map(id => state.docs.find(d => d.id === id)!).filter(Boolean)
@@ -20,7 +21,9 @@ export function Home({ folderId }: { folderId: string | null }) {
 
   return <>
     <header><h1>{folder ? folder.name : 'Your desk'}</h1>{folder && <button onClick={() => go('')}>Back</button>}</header>
-    <input type="search" aria-label="Search names and tags" placeholder="Search names and tags" value={query} onChange={e => setQuery(e.target.value)} />
+    <input type="search" aria-label="Search names and page text" placeholder="Search names and page text" value={query} onChange={e => setQuery(e.target.value)} />
+    {!query && state.recent.length > 0 && <details><summary>Recent searches</summary><div className="chips">{state.recent.map(r => <button key={r} onClick={() => setQuery(r)}>{r}</button>)}<button onClick={() => change(s => ({ ...s, recent: [] }))}>Clear searches</button></div></details>}
+    {query.trim() ? <SearchResults docs={docs} query={query} onQuery={setQuery} /> : <>
     <div className="actions">
       <ImportButton label="Import images" className="primary" onPages={pages => { const d = newDoc(state, pages, folderId); change(s => ({ ...s, docs: [...s.docs, d] })); go(`doc/${d.id}`) }} />
       {folder ? <>
@@ -39,11 +42,12 @@ export function Home({ folderId }: { folderId: string | null }) {
       {picked && <button className="primary" disabled={!selected.length} onClick={() => setMerging(true)}>Merge {selected.length} to PDF</button>}
       {picked && <button disabled={!selected.length} onClick={() => { change(s => selected.reduce((acc, d) => patchDoc(acc, d.id, { deletedAt: Date.now() }), s)); setPicked(null) }}>Delete selected</button>}
     </div>
-    {!docs.length && <p className="empty">{query || tags.length || tagMode === 'untagged' ? 'Nothing matches. Try fewer words or tags.' : 'No documents yet. Import images to make your first one.'}</p>}
+    {!docs.length && <p className="empty">{tags.length || tagMode === 'untagged' ? 'Nothing matches. Try fewer words or tags.' : 'No documents yet. Import images to make your first one.'}</p>}
     <ul className="list">{docs.map(d => <li key={d.id}><button aria-pressed={picked ? picked.includes(d.id) : undefined} onClick={() => open(d)}>
       <span className="thumb">{d.pages[0] && <Preview page={d.pages[0]} size={160} alt="" />}</span>
       <span><b>{d.name}</b><small>{d.pages.length} {d.pages.length === 1 ? 'page' : 'pages'} · {new Date(d.updated).toLocaleDateString()}{d.pages.some(p => p.needsReview) && ' · Check crop'}</small></span>
     </button></li>)}</ul>
+    </>}
     {naming && <NameSheet title={naming === 'new' ? 'New folder' : 'Rename folder'} initial={naming === 'new' ? uniqueName('New folder', names) : folder!.name}
       existing={names.filter(n => naming === 'new' || n !== folder!.name)} onClose={() => setNaming(null)}
       onSave={name => change(s => naming === 'new' ? { ...s, folders: [...s.folders, { id: crypto.randomUUID(), name, created: Date.now() }] } : { ...s, folders: s.folders.map(f => f.id === folder!.id ? { ...f, name } : f) })} />}

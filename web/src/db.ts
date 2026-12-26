@@ -1,9 +1,10 @@
 import { expired, type Doc, type Folder } from './core/library'
 import type { Signature } from './marks'
+import type { QrEntry } from './Qr'
 
-export type Settings = { theme: 'system' | 'light' | 'dark' | 'black'; templates: string[]; defaultTemplate: string; tags: string[] }
-export type State = { docs: Doc[]; folders: Folder[]; settings: Settings; signatures: Signature[] }
-export const emptyState = (): State => ({ docs: [], folders: [], signatures: [], settings: { theme: 'system', templates: [], defaultTemplate: 'Scan {datetime}', tags: [] } })
+export type Settings = { theme: 'system' | 'light' | 'dark' | 'black'; templates: string[]; defaultTemplate: string; tags: string[]; ocr: string }
+export type State = { docs: Doc[]; folders: Folder[]; settings: Settings; signatures: Signature[]; recent: string[]; qr: QrEntry[] }
+export const emptyState = (): State => ({ docs: [], folders: [], signatures: [], recent: [], qr: [], settings: { theme: 'system', templates: [], defaultTemplate: 'Scan {datetime}', tags: [], ocr: 'eng' } })
 
 let db: Promise<IDBDatabase> | null = null
 const open = () => db ??= new Promise((resolve, reject) => {
@@ -24,7 +25,7 @@ async function run<T>(store: 'state' | 'images', mode: IDBTransactionMode, op: (
 
 export async function loadState(): Promise<State> {
   const saved = await run<State | undefined>('state', 'readonly', s => s.get('main'))
-  const state = { ...emptyState(), ...saved }
+  const state = { ...emptyState(), ...saved, settings: { ...emptyState().settings, ...saved?.settings } }
   return { ...state, docs: state.docs.filter(d => !expired(d, Date.now())) }
 }
 export const saveState = (state: State) => run('state', 'readwrite', s => s.put(state, 'main'))

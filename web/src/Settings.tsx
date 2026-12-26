@@ -28,6 +28,10 @@ export function Settings() {
     <label>Theme<select value={settings.theme} onChange={e => set({ theme: e.target.value as S['theme'] })}>
       <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="black">Pure black</option></select></label>
     <button onClick={() => go('trash')}>Recently deleted</button>
+    <h2>Text recognition</h2>
+    <label>Languages on your pages<select value={settings.ocr} onChange={e => set({ ocr: e.target.value })}>
+      <option value="eng">English</option><option value="hin">Hindi</option><option value="eng+hin">English and Hindi</option></select></label>
+    <p>Pages are read on this device. Changing the language reads them again.</p>
     <h2>Naming templates</h2>
     <p>Use {'{date} {time} {datetime} {iso} {year} {month} {day} {weekday} {n}'}.</p>
     <label>Default for new documents<select value={settings.defaultTemplate} onChange={e => set({ defaultTemplate: e.target.value })}>
@@ -53,6 +57,6 @@ export function Settings() {
       change(s => ({ ...emptyState(), settings: { ...s.settings, tags: [] } }))
     }}>Clear all data</button>
     <h2>About</h2>
-    <p>Paperkite is licensed under Apache-2.0. It keeps your files in this browser and uploads nothing. It uses React (MIT), @cantoo/pdf-lib (MIT), PDF.js (Apache-2.0) and fflate (MIT).</p>
+    <p>Paperkite is licensed under Apache-2.0. It keeps your files in this browser and uploads nothing. It uses React (MIT), @cantoo/pdf-lib (MIT), PDF.js (Apache-2.0) and fflate (MIT), Tesseract.js and Tesseract language data (Apache-2.0) and zxing-wasm (MIT, with ZXing-C++ under Apache-2.0).</p>
   </>
 }

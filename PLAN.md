@@ -49,9 +49,9 @@ License for new code: **Apache-2.0**.
 - [x] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
 - [x] W [ ] A  Signatures and initials (draw, import), date / text / checkbox marks
 ### Text, search, QR
-- [ ] W [ ] A  On-device OCR, text and on-page views, edit, copy, image to text
-- [ ] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration
-- [ ] W [ ] A  QR/barcode scan, typed results, create, history
+- [~] W [ ] A  On-device OCR, text and on-page views, edit, copy, image to text *(English and Hindi only; more languages and the Indra option to add)*
+- [~] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers Devanagari only; no expanded result preview)*
+- [x] W [ ] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
 ### App
 - [~] W [ ] A  Theme and pure black, helper settings, language, storage, clear data *(theme, storage, clear data)*
 - [~] W [ ] A  Help, feedback, about, licenses, legal pages *(about and library licenses only; no help yet)*
