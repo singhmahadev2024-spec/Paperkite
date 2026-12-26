@@ -1,21 +1,31 @@
 import { useState } from 'react'
 import { zipSync } from 'fflate'
+import { textKey, type Word } from './core/search'
+import { readPage } from './ocr'
 import { protect } from './pdftools'
 import type { Doc, Page } from './core/library'
-import { buildIdSheet, buildPdf, DEFAULT_PDF, type PdfOptions } from './pdf'
+import { buildIdSheet, buildPdf, DEFAULT_PDF, type PdfOptions, type TextLayer } from './pdf'
 import { renderPage, toBlob } from './render'
 import { useStore } from './store'
 import { download, Sheet } from './ui'
 
 export function ExportSheet({ name, pages, idCard, onClose }: { name: string; pages: Page[]; idCard?: Doc['idCard']; onClose: () => void }) {
-  const { busy } = useStore()
+  const { busy, state } = useStore()
+  const [searchable, setSearchable] = useState(true)
   const [o, setO] = useState<PdfOptions>(DEFAULT_PDF)
   const [password, setPassword] = useState(''), [realSize, setRealSize] = useState(!!idCard)
   const set = (patch: Partial<PdfOptions>) => setO({ ...o, ...patch })
   const save = (share: boolean) => busy('Making the PDF', async () => {
     const jpegs: Uint8Array[] = []
     for (const p of pages) jpegs.push(new Uint8Array(await (await toBlob(await renderPage(p, 2000))).arrayBuffer()))
-    const plain = idCard && realSize ? await buildIdSheet(jpegs, idCard.size, idCard.portrait) : await buildPdf(jpegs, o)
+    let text: TextLayer | undefined
+    if (searchable && !(idCard && realSize)) {
+      const langs = state.settings.ocr, words: Word[][] = []
+      for (const p of pages) words.push((p.text?.key === textKey(p, langs) ? p.text : await readPage(p, langs)).words)
+      const hindi = words.some(list => list.some(w => /[\u0900-\u097f]/.test(w.t)))
+      text = { words, devanagari: hindi ? new Uint8Array(await (await fetch(new URL('ocr/devanagari.ttf', document.baseURI))).arrayBuffer()) : undefined }
+    }
+    const plain = idCard && realSize ? await buildIdSheet(jpegs, idCard.size, idCard.portrait) : await buildPdf(jpegs, o, text)
     const bytes = password ? await protect(plain, password, false) : plain
     const file = new File([bytes as BlobPart], `${name}.pdf`, { type: 'application/pdf' })
     if (share && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => {})
@@ -39,6 +49,7 @@ export function ExportSheet({ name, pages, idCard, onClose }: { name: string; pa
       <option value={1}>One</option><option value={2}>Two</option></select></label>
     <label>Margin: {o.margin} pt<input type="range" min={0} max={72} value={o.margin} onChange={e => set({ margin: Number(e.target.value) })} /></label>
     <label className="check"><input type="checkbox" checked={o.numbers} onChange={e => set({ numbers: e.target.checked })} /> Page numbers</label>
+    <label className="check"><input type="checkbox" checked={searchable} onChange={e => setSearchable(e.target.checked)} /> Searchable text (you can find and copy words)</label>
     </>}
     <label>Open password (optional)<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
     <div className="row"><button onClick={zip}>Save images ZIP</button><button className="primary" onClick={() => save(false)}>Save PDF</button><button onClick={() => save(true)}>Share PDF</button></div>

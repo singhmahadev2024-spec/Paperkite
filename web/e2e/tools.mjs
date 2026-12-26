@@ -17,6 +17,7 @@ page.on('pageerror', e => errors.push(e.message))
 page.on('console', m => m.type() === 'error' && errors.push(m.text()))
 page.on('dialog', d => d.accept())
 await page.goto('http://localhost:4173')
+await page.getByRole('button', { name: 'Skip' }).click()
 const button = name => page.getByRole('button', { name, exact: true })
 const tool = async (name, files) => { await button('Tools').click(); await button(name).click(); await page.locator('label', { hasText: 'Choose from this device' }).locator('input').setInputFiles(files) }
 const done = () => page.getByRole('heading', { name: 'Done' }).waitFor()

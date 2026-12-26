@@ -8,6 +8,7 @@ page.on('pageerror', e => errors.push(e.message))
 page.on('console', m => m.type() === 'error' && errors.push(m.text()))
 page.on('dialog', d => d.accept())
 await page.goto('http://localhost:4173')
+await page.getByRole('button', { name: 'Skip' }).click()
 const jpeg = await page.evaluate(() => {
   const c = Object.assign(document.createElement('canvas'), { width: 900, height: 1200 }), x = c.getContext('2d')
   x.fillStyle = '#333'; x.fillRect(0, 0, 900, 1200)

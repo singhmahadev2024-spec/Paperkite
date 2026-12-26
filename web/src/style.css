@@ -83,3 +83,15 @@ progress{display:block;width:100%;accent-color:var(--coral)}
 .strip .thumb{width:80px;height:104px}.strip .thumb img{object-fit:contain}
 .strip button{min-height:36px;padding:4px 8px;font-size:.85rem}
 nav{white-space:nowrap}
+h2.small{font-size:1rem;margin:16px 0 0;color:var(--mute)}
+.tip{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kit{flex:none}
+.onboarding{text-align:center;padding-top:12vh}.onboarding .actions{justify-content:center}
+/* tablets and desktops: the navigation becomes a sidebar that can be resized */
+@media(min-width:900px){
+  nav{top:0;bottom:0;left:0;translate:none;flex-direction:column;justify-content:flex-start;border-radius:0;padding:20px 12px;width:var(--side,200px)}
+  nav button{justify-content:flex-start}
+  body:has(nav) main{max-width:1100px;margin-left:calc(var(--side,200px) + 24px);margin-right:24px}
+  .list:has(.thumb){display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:20px}
+}
+@media(max-width:899px){.wide-only{display:none}}

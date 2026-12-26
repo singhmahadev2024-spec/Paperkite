@@ -1,13 +1,49 @@
-import { PDFDocument, StandardFonts, rgb } from '@cantoo/pdf-lib'
+import * as fontkit from 'fontkit'
+import { PDFDocument, PDFHexString, PDFName, PDFOperator, PDFOperatorNames, StandardFonts, rgb, setTextRenderingMode, TextRenderingMode, beginText, endText, popGraphicsState, pushGraphicsState, setFontAndSize, setTextMatrix, showText, type PDFFont, type PDFPage } from '@cantoo/pdf-lib'
+import type { Word } from './core/search'
 import { ID_SIZES, type IdSize } from './core/capture'
 
 export type PdfOptions = { size: 'fit' | 'a4' | 'letter' | 'legal'; orientation: 'auto' | 'portrait' | 'landscape'; margin: number; numbers: boolean; perSheet: 1 | 2 }
 export const DEFAULT_PDF: PdfOptions = { size: 'a4', orientation: 'auto', margin: 24, numbers: false, perSheet: 1 }
 const SIZES = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008] } as const
 
-export async function buildPdf(jpegs: Uint8Array[], o: PdfOptions) {
+/** Recognised words for one page image. devanagari is the font used for Hindi. */
+export type TextLayer = { words: Word[][]; devanagari?: Uint8Array }
+
+/** Lay invisible words over the picture so the PDF can be searched and copied. */
+function drawWords(page: PDFPage, words: Word[], box: { x: number; y: number; width: number; height: number }, fonts: PDFFont[]) {
+  page.pushOperators(setTextRenderingMode(TextRenderingMode.Invisible))
+  for (const w of words) {
+    const font = /[\u0900-\u097f]/.test(w.t) ? fonts[1] : fonts[0]
+    if (!font) continue
+    try {
+      const size = Math.max(1, Math.min(w.h * box.height, w.w * box.width / font.widthOfTextAtSize(w.t, 1)))
+      const x = box.x + w.x * box.width, y = box.y + box.height - (w.y + w.h * 0.8) * box.height
+      if (font === fonts[0]) page.drawText(`${w.t} `, { x, y, size, font })
+      else {
+        // Hindi glyphs are stored in drawing order, so also record the text as it reads.
+        // The label must open and close inside the text block, or readers misplace the word.
+        const glyphs = font.encodeText(w.t)
+        page.pushOperators(
+          pushGraphicsState(), beginText(), setFontAndSize(page.node.newFontDictionary(font.name, font.ref), size),
+          setTextRenderingMode(TextRenderingMode.Invisible), setTextMatrix(1, 0, 0, 1, x, y),
+          PDFOperator.of(PDFOperatorNames.BeginMarkedContentSequence, [PDFName.of('Span'), page.doc.context.obj({ ActualText: PDFHexString.fromText(`${w.t} `) }) as never]),
+          showText(glyphs), PDFOperator.of(PDFOperatorNames.EndMarkedContent), endText(), popGraphicsState(),
+        )
+      }
+    } catch { /* a character the font cannot encode: leave that word out */ }
+  }
+  page.pushOperators(setTextRenderingMode(TextRenderingMode.Fill))
+}
+
+export async function buildPdf(jpegs: Uint8Array[], o: PdfOptions, text?: TextLayer) {
   const pdf = await PDFDocument.create()
   const font = await pdf.embedFont(StandardFonts.Helvetica)
+  const fonts = [font]
+  if (text?.devanagari) {
+    pdf.registerFontkit(fontkit as unknown as Parameters<PDFDocument['registerFontkit']>[0])
+    fonts.push(await pdf.embedFont(text.devanagari))
+  }
   for (let i = 0; i < jpegs.length; i += o.perSheet) {
     const images = await Promise.all(jpegs.slice(i, i + o.perSheet).map(b => pdf.embedJpg(b)))
     const first = images[0]
@@ -25,11 +61,13 @@ export async function buildPdf(jpegs: Uint8Array[], o: PdfOptions) {
     const cw = (w - o.margin * 2) / columns, ch = (h - o.margin * 2 - foot) / rows
     images.forEach((image, k) => {
       const { width, height } = image.scaleToFit(cw, ch)
-      page.drawImage(image, {
+      const box = {
         x: o.margin + (k % columns) * cw + (cw - width) / 2,
         y: h - o.margin - (Math.floor(k / columns) + 1) * ch + (ch - height) / 2,
         width, height,
-      })
+      }
+      page.drawImage(image, box)
+      if (text?.words[i + k]?.length) drawWords(page, text.words[i + k], box, fonts)
     })
     if (o.numbers) page.drawText(String(i / o.perSheet + 1), { x: w / 2 - 3, y: 10, size: 10, font, color: rgb(0.3, 0.3, 0.3) })
   }

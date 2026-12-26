@@ -12,6 +12,7 @@ page.on('pageerror', e => errors.push(e.message))
 page.on('console', m => m.type() === 'error' && !m.text().startsWith('Warning: Parameter not found') && errors.push(m.text()))
 page.on('dialog', d => d.accept())
 await page.goto('http://localhost:4173')
+await page.getByRole('button', { name: 'Skip' }).click()
 const draw = lines => page.evaluate(lines => {
   const c = Object.assign(document.createElement('canvas'), { width: 1000, height: 1300 }), x = c.getContext('2d')
   x.fillStyle = '#333'; x.fillRect(0, 0, 1000, 1300); x.fillStyle = '#f4f1e8'; x.fillRect(80, 80, 840, 1140)

@@ -27,7 +27,11 @@ export function Settings() {
     <header><h1>Settings</h1></header>
     <label>Theme<select value={settings.theme} onChange={e => set({ theme: e.target.value as S['theme'] })}>
       <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="black">Pure black</option></select></label>
+    <label className="wide-only">Sidebar width: {settings.side}px<input type="range" min={140} max={320} step={10} value={settings.side} onChange={e => set({ side: Number(e.target.value) })} /></label>
     <button onClick={() => go('trash')}>Recently deleted</button>
+    <h2>Helper</h2>
+    <label className="check"><input type="checkbox" checked={settings.kit} onChange={e => set({ kit: e.target.checked })} /> Show Kit</label>
+    <label className="check"><input type="checkbox" checked={settings.tips} onChange={e => set({ tips: e.target.checked })} /> Daily tip on Home</label>
     <h2>Text recognition</h2>
     <label>Languages on your pages<select value={settings.ocr} onChange={e => set({ ocr: e.target.value })}>
       <option value="eng">English</option><option value="hin">Hindi</option><option value="eng+hin">English and Hindi</option></select></label>
@@ -54,9 +58,14 @@ export function Settings() {
     <button onClick={async () => {
       if (!confirm('Delete every document, folder and tag? This cannot be undone.')) return
       await clearImages()
-      change(s => ({ ...emptyState(), settings: { ...s.settings, tags: [] } }))
+      change(s => ({ ...emptyState(), settings: { ...s.settings, tags: [], uses: {} } }))
     }}>Clear all data</button>
-    <h2>About</h2>
-    <p>Paperkite is licensed under Apache-2.0. It keeps your files in this browser and uploads nothing. It uses React (MIT), @cantoo/pdf-lib (MIT), PDF.js (Apache-2.0) and fflate (MIT), Tesseract.js and Tesseract language data (Apache-2.0) and zxing-wasm (MIT, with ZXing-C++ under Apache-2.0).</p>
+    <h2>Help and about</h2>
+    <div className="tools">
+      <button onClick={() => go('help')}>Help</button><button onClick={() => go('feedback')}>Send feedback</button>
+      <button onClick={() => go('legal/privacy')}>Privacy</button><button onClick={() => go('legal/terms')}>Terms of use</button>
+      <button onClick={() => go('legal/licenses')}>Licenses</button><button onClick={() => set({ onboarded: false })}>Show introduction</button>
+    </div>
+    <p>Paperkite keeps your files in this browser and uploads nothing.</p>
   </>
 }

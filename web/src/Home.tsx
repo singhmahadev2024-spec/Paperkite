@@ -3,6 +3,8 @@ import { sortDocs, SORTS, type Doc, type Sort } from './core/library'
 import { uniqueName } from './core/naming'
 import { newDoc, patchDoc, useStore } from './store'
 import { ExportSheet } from './ExportSheet'
+import { dailyTip, favourites } from './core/favourites'
+import { Kit } from './Kit'
 import { SearchResults } from './SearchResults'
 import { ImportButton, NameSheet, Preview } from './ui'
 
@@ -32,6 +34,12 @@ export function Home({ folderId }: { folderId: string | null }) {
         <button onClick={() => { if (confirm(`Delete the folder "${folder.name}"? Its documents are kept.`)) { change(s => ({ ...s, folders: s.folders.filter(f => f.id !== folder.id), docs: s.docs.map(d => d.folderId === folder.id ? { ...d, folderId: null } : d) })); go('') } }}>Delete folder</button>
       </> : <button onClick={() => setNaming('new')}>New folder</button>}
     </div>
+    {!folder && <>
+      <h2 className="small">Favourite tools</h2>
+      <div className="chips" aria-label="Favourite tools">{favourites(state.settings.uses).map(([route, label]) => <button key={route} onClick={() => go(route)}>{label}</button>)}</div>
+      {state.settings.tips && <p className="tip">{state.settings.kit && <Kit size={36} />}<span>{dailyTip(Date.now())}</span></p>}
+    </>}
+    {!folder && state.folders.length > 0 && <h2 className="small">Folders</h2>}
     {!folder && state.folders.length > 0 && <div className="chips" aria-label="Folders">
       {state.folders.map(f => <button key={f.id} onClick={() => go(`folder/${f.id}`)}>{f.name} ({state.docs.filter(d => d.folderId === f.id && d.deletedAt === null).length})</button>)}</div>}
     {state.settings.tags.length > 0 && <div className="chips" aria-label="Filter by tag">
@@ -43,7 +51,8 @@ export function Home({ folderId }: { folderId: string | null }) {
       {picked && <button className="primary" disabled={!selected.length} onClick={() => setMerging(true)}>Merge {selected.length} to PDF</button>}
       {picked && <button disabled={!selected.length} onClick={() => { change(s => selected.reduce((acc, d) => patchDoc(acc, d.id, { deletedAt: Date.now() }), s)); setPicked(null) }}>Delete selected</button>}
     </div>
-    {!docs.length && <p className="empty">{tags.length || tagMode === 'untagged' ? 'Nothing matches. Try fewer words or tags.' : 'No documents yet. Import images to make your first one.'}</p>}
+    {!folder && docs.length > 0 && <h2 className="small">Documents</h2>}
+    {!docs.length && <p className="empty">{state.settings.kit && <Kit size={72} />}<br />{tags.length || tagMode === 'untagged' ? 'Nothing matches. Try fewer words or tags.' : 'No documents yet. Import images to make your first one.'}</p>}
     <ul className="list">{docs.map(d => <li key={d.id}><button aria-pressed={picked ? picked.includes(d.id) : undefined} onClick={() => open(d)}>
       <span className="thumb">{d.pages[0] && <Preview page={d.pages[0]} size={160} alt="" />}</span>
       <span><b>{d.name}</b><small>{d.pages.length} {d.pages.length === 1 ? 'page' : 'pages'} · {new Date(d.updated).toLocaleDateString()}{d.pages.some(p => p.needsReview) && ' · Check crop'}</small></span>

@@ -9,6 +9,7 @@ const open = async args => {
   page.on('pageerror', e => errors.push(e.message))
   page.on('dialog', d => d.accept())
   await page.goto('http://localhost:4173')
+  await page.getByRole('button', { name: 'Skip' }).click()
   return { browser, page }
 }
 const { browser, page } = await open(['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${process.env.CAMERA}`])
