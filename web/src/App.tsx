@@ -9,6 +9,7 @@ import { SignPage } from './SignPage'
 import { ImageToText, Tool, Tools } from './tools/Tools'
 import { PageText } from './PageText'
 import { Qr } from './Qr'
+import { Scan } from './Scan'
 import { useIndexer } from './useIndexer'
 import { StoreContext } from './store'
 
@@ -37,11 +38,11 @@ export function App() {
     <main>
       {error && <p role="alert">{error}</p>}
       {screen === 'doc' ? <Document key={a} id={a} /> : screen === 'page' ? <PageEditor key={b} docId={a} pageId={b} />
-        : screen === 'text' ? <PageText key={b} docId={a} pageId={b} /> : screen === 'qr' ? <Qr /> : screen === 'totext' ? <ImageToText />
+        : screen === 'scan' ? <Scan docId={a ?? ''} /> : screen === 'text' ? <PageText key={b} docId={a} pageId={b} /> : screen === 'qr' ? <Qr /> : screen === 'totext' ? <ImageToText />
         : screen === 'sign' ? <SignPage key={b} docId={a} pageId={b} /> : screen === 'tools' ? <Tools /> : screen === 'tool' ? <Tool key={a} id={a} />
         : screen === 'signatures' ? <Signatures /> : screen === 'trash' ? <Trash /> : screen === 'settings' ? <Settings /> : <Home key={screen === 'folder' ? a : 'home'} folderId={screen === 'folder' ? a : null} />}
     </main>
-    <nav><button aria-current={!screen || undefined} onClick={() => go('')}>Home</button><button aria-current={['tools', 'tool', 'signatures', 'qr', 'totext'].includes(screen) || undefined} onClick={() => go('tools')}>Tools</button><button aria-current={screen === 'settings' || undefined} onClick={() => go('settings')}>Settings</button></nav>
+    <nav><button aria-current={!screen || undefined} onClick={() => go('')}>Home</button><button aria-current={screen === 'scan' || undefined} onClick={() => go('scan')}>Scan</button><button aria-current={['tools', 'tool', 'signatures', 'qr', 'totext'].includes(screen) || undefined} onClick={() => go('tools')}>Tools</button><button aria-current={screen === 'settings' || undefined} onClick={() => go('settings')}>Settings</button></nav>
     {working && <div className="busy" role="status">{working}…</div>}
   </StoreContext.Provider>
 }

@@ -1,21 +1,21 @@
 import { useState } from 'react'
 import { zipSync } from 'fflate'
 import { protect } from './pdftools'
-import type { Page } from './core/library'
-import { buildPdf, DEFAULT_PDF, type PdfOptions } from './pdf'
+import type { Doc, Page } from './core/library'
+import { buildIdSheet, buildPdf, DEFAULT_PDF, type PdfOptions } from './pdf'
 import { renderPage, toBlob } from './render'
 import { useStore } from './store'
 import { download, Sheet } from './ui'
 
-export function ExportSheet({ name, pages, onClose }: { name: string; pages: Page[]; onClose: () => void }) {
+export function ExportSheet({ name, pages, idCard, onClose }: { name: string; pages: Page[]; idCard?: Doc['idCard']; onClose: () => void }) {
   const { busy } = useStore()
   const [o, setO] = useState<PdfOptions>(DEFAULT_PDF)
-  const [password, setPassword] = useState('')
+  const [password, setPassword] = useState(''), [realSize, setRealSize] = useState(!!idCard)
   const set = (patch: Partial<PdfOptions>) => setO({ ...o, ...patch })
   const save = (share: boolean) => busy('Making the PDF', async () => {
     const jpegs: Uint8Array[] = []
     for (const p of pages) jpegs.push(new Uint8Array(await (await toBlob(await renderPage(p, 2000))).arrayBuffer()))
-    const plain = await buildPdf(jpegs, o)
+    const plain = idCard && realSize ? await buildIdSheet(jpegs, idCard.size, idCard.portrait) : await buildPdf(jpegs, o)
     const bytes = password ? await protect(plain, password, false) : plain
     const file = new File([bytes as BlobPart], `${name}.pdf`, { type: 'application/pdf' })
     if (share && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => {})
@@ -29,6 +29,8 @@ export function ExportSheet({ name, pages, onClose }: { name: string; pages: Pag
     onClose()
   })
   return <Sheet title="Export PDF" onClose={onClose}>
+    {idCard && <label className="check"><input type="checkbox" checked={realSize} onChange={e => setRealSize(e.target.checked)} /> Front and back on one A4 sheet at real size</label>}
+    {!(idCard && realSize) && <>
     <label>Page size<select value={o.size} onChange={e => set({ size: e.target.value as PdfOptions['size'] })}>
       <option value="a4">A4</option><option value="letter">Letter</option><option value="legal">Legal</option><option value="fit">Fit to page image</option></select></label>
     <label>Orientation<select value={o.orientation} onChange={e => set({ orientation: e.target.value as PdfOptions['orientation'] })}>
@@ -37,6 +39,7 @@ export function ExportSheet({ name, pages, onClose }: { name: string; pages: Pag
       <option value={1}>One</option><option value={2}>Two</option></select></label>
     <label>Margin: {o.margin} pt<input type="range" min={0} max={72} value={o.margin} onChange={e => set({ margin: Number(e.target.value) })} /></label>
     <label className="check"><input type="checkbox" checked={o.numbers} onChange={e => set({ numbers: e.target.checked })} /> Page numbers</label>
+    </>}
     <label>Open password (optional)<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
     <div className="row"><button onClick={zip}>Save images ZIP</button><button className="primary" onClick={() => save(false)}>Save PDF</button><button onClick={() => save(true)}>Share PDF</button></div>
   </Sheet>

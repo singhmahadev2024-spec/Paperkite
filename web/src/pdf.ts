@@ -1,4 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from '@cantoo/pdf-lib'
+import { ID_SIZES, type IdSize } from './core/capture'
 
 export type PdfOptions = { size: 'fit' | 'a4' | 'letter' | 'legal'; orientation: 'auto' | 'portrait' | 'landscape'; margin: number; numbers: boolean; perSheet: 1 | 2 }
 export const DEFAULT_PDF: PdfOptions = { size: 'a4', orientation: 'auto', margin: 24, numbers: false, perSheet: 1 }
@@ -31,6 +32,19 @@ export async function buildPdf(jpegs: Uint8Array[], o: PdfOptions) {
       })
     })
     if (o.numbers) page.drawText(String(i / o.perSheet + 1), { x: w / 2 - 3, y: 10, size: 10, font, color: rgb(0.3, 0.3, 0.3) })
+  }
+  return pdf.save()
+}
+
+/** Cards at their real size, front and back on one A4 sheet. */
+export async function buildIdSheet(jpegs: Uint8Array[], size: IdSize, portrait: boolean) {
+  const pdf = await PDFDocument.create(), mm = 72 / 25.4
+  const card = ID_SIZES[size], w = (portrait ? card.h : card.w) * mm, h = (portrait ? card.w : card.h) * mm
+  const [pw, ph] = SIZES.a4
+  for (let i = 0; i < jpegs.length; i += 2) {
+    const page = pdf.addPage([pw, ph])
+    for (const [k, bytes] of jpegs.slice(i, i + 2).entries())
+      page.drawImage(await pdf.embedJpg(bytes), { x: (pw - w) / 2, y: ph - 72 - h - k * (h + 36), width: w, height: h })
   }
   return pdf.save()
 }

@@ -1,10 +1,11 @@
 import { expired, type Doc, type Folder } from './core/library'
 import type { Signature } from './marks'
 import type { QrEntry } from './Qr'
+import type { CameraSettings, Draft } from './Scan'
 
-export type Settings = { theme: 'system' | 'light' | 'dark' | 'black'; templates: string[]; defaultTemplate: string; tags: string[]; ocr: string }
-export type State = { docs: Doc[]; folders: Folder[]; settings: Settings; signatures: Signature[]; recent: string[]; qr: QrEntry[] }
-export const emptyState = (): State => ({ docs: [], folders: [], signatures: [], recent: [], qr: [], settings: { theme: 'system', templates: [], defaultTemplate: 'Scan {datetime}', tags: [], ocr: 'eng' } })
+export type Settings = { theme: 'system' | 'light' | 'dark' | 'black'; templates: string[]; defaultTemplate: string; tags: string[]; ocr: string; camera: CameraSettings }
+export type State = { docs: Doc[]; folders: Folder[]; settings: Settings; signatures: Signature[]; recent: string[]; qr: QrEntry[]; draft: Draft | null }
+export const emptyState = (): State => ({ docs: [], folders: [], signatures: [], recent: [], qr: [], draft: null, settings: { theme: 'system', templates: [], defaultTemplate: 'Scan {datetime}', tags: [], ocr: 'eng', camera: { auto: true, grid: false } } })
 
 let db: Promise<IDBDatabase> | null = null
 const open = () => db ??= new Promise((resolve, reject) => {
@@ -34,7 +35,7 @@ export const getImage = (id: string) => run<Blob>('images', 'readonly', s => s.g
 export const clearImages = () => run('images', 'readwrite', s => s.clear())
 /** Delete images that no document (including trashed ones) refers to. */
 export async function collectGarbage(state: State) {
-  const used = new Set(state.docs.flatMap(d => d.pages.map(p => p.imageId)))
+  const used = new Set([...state.docs.flatMap(d => d.pages), ...state.draft?.pages ?? []].map(p => p.imageId))
   for (const key of await run<IDBValidKey[]>('images', 'readonly', s => s.getAllKeys()))
     if (!used.has(String(key))) await run('images', 'readwrite', s => s.delete(key))
 }

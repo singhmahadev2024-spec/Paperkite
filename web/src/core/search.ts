@@ -12,7 +12,7 @@ export function plainText(text?: PageText) {
 }
 
 /** Changes whenever the page must be read again. */
-export const textKey = (p: Page, langs: string) => `${p.imageId}|${p.turns}|${p.quad.map(c => `${c.x.toFixed(3)},${c.y.toFixed(3)}`).join(';')}|${langs}`
+export const textKey = (p: Page, langs: string) => `${p.imageId}|${p.turns}|${p.aspect ?? ''}|${p.quad.map(c => `${c.x.toFixed(3)},${c.y.toFixed(3)}`).join(';')}|${langs}`
 
 export const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 

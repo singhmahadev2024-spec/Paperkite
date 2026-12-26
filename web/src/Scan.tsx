@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { ID_SIZES, idAspect, quality, signature, splitBook, startAuto, step, type IdSize, type Mode, type Quality } from './core/capture'
+import { detectQuad, type Quad } from './core/geometry'
+import type { Page } from './core/library'
+import { importImage, toBlob } from './render'
+import { newDoc, useStore } from './store'
+import { ImportButton, Preview } from './ui'
+
+export type Draft = { pages: Page[]; mode: Mode; docId: string; idSize: IdSize; portrait: boolean }
+export type CameraSettings = { auto: boolean; grid: boolean }
+
+export function Scan({ docId }: { docId: string }) {
+  const { state, change, go } = useStore()
+  const draft: Draft = state.draft ?? { pages: [], mode: 'document', docId, idSize: 'id1', portrait: false }
+  const setDraft = (fn: (d: Draft) => Draft) => change(s => ({ ...s, draft: fn(s.draft ?? draft) }))
+  const set = (patch: Partial<Draft>) => setDraft(d => ({ ...d, ...patch }))
+  const camera = state.settings.camera
+  const setCamera = (patch: Partial<CameraSettings>) => change(s => ({ ...s, settings: { ...s.settings, camera: { ...s.settings.camera, ...patch } } }))
+
+  const video = useRef<HTMLVideoElement>(null), track = useRef<MediaStreamTrack | null>(null)
+  const [error, setError] = useState(''), [attempt, setAttempt] = useState(0)
+  const [quad, setQuad] = useState<Quad | null>(null), [warn, setWarn] = useState<Quality>({ dark: false, blurry: false, glare: false })
+  const [progress, setProgress] = useState(0), [ratio, setRatio] = useState(3 / 4)
+  const [torch, setTorch] = useState<boolean | null>(null), [focus, setFocus] = useState<{ x: number; y: number } | null>(null)
+  const [retake, setRetake] = useState<number | null>(null)
+  const shooting = useRef(false), live = useRef({ auto: startAuto(), capture: async () => {}, on: camera.auto })
+  const full = draft.mode === 'id' && draft.pages.length >= 2 && retake === null
+
+  const capture = async () => {
+    const v = video.current
+    if (shooting.current || full || !v?.videoWidth) return
+    shooting.current = true
+    try {
+      const c = Object.assign(document.createElement('canvas'), { width: v.videoWidth, height: v.videoHeight })
+      c.getContext('2d')!.drawImage(v, 0, 0)
+      const page = await importImage(await toBlob(c, 0.95))
+      let made = [page]
+      if (draft.mode === 'book') made = splitBook(page.quad).map(q => ({ ...page, id: crypto.randomUUID(), quad: q }))
+      if (draft.mode === 'id') made = [{ ...page, filter: 'original', aspect: idAspect(draft.idSize, draft.portrait) }]
+      // a book capture replaces its own pair
+      const count = draft.mode === 'book' ? 2 : 1
+      setDraft(d => ({ ...d, pages: retake === null ? [...d.pages, ...made] : [...d.pages.slice(0, retake), ...made, ...d.pages.slice(retake + count)] }))
+      setRetake(null)
+      navigator.vibrate?.(40)
+    } catch { setError('Could not save that photo. Free some space and try again.') } finally { shooting.current = false }
+  }
+  live.current.capture = capture
+  live.current.on = camera.auto
+
+  useEffect(() => {
+    let stream: MediaStream | null = null, running = true, timer = 0
+    const small = document.createElement('canvas'), x = small.getContext('2d', { willReadFrequently: true })!
+    const frame = () => {
+      const v = video.current
+      if (v?.videoWidth) {
+        const k = 240 / Math.max(v.videoWidth, v.videoHeight)
+        small.width = v.videoWidth * k; small.height = v.videoHeight * k
+        x.drawImage(v, 0, 0, small.width, small.height)
+        const px = x.getImageData(0, 0, small.width, small.height).data
+        const q = detectQuad(px, small.width, small.height), check = quality(px, small.width, small.height)
+        const result = step(live.current.auto, q, signature(px, small.width, small.height), live.current.on && !check.dark && !check.blurry, performance.now())
+        live.current.auto = result.auto
+        setRatio(v.videoWidth / v.videoHeight); setQuad(q); setWarn(check); setProgress(result.progress)
+        if (result.fire) live.current.capture()
+      }
+      if (running) timer = window.setTimeout(frame, 180)
+    }
+    Promise.resolve().then(() => navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 2560 }, height: { ideal: 1920 } } })).then(s => {
+      stream = s
+      if (!running) return s.getTracks().forEach(t => t.stop())
+      setError(''); track.current = s.getVideoTracks()[0]
+      setTorch((track.current.getCapabilities?.() as { torch?: boolean } | undefined)?.torch ? false : null)
+      video.current!.srcObject = s; video.current!.play().catch(() => {}); frame()
+    }).catch((e: Error) => setError(e?.name === 'NotAllowedError' ? 'Camera access is off. Allow it for this site in your browser settings, then try again. You can also import photos.' : 'No camera is available here. You can import photos instead.'))
+    return () => { running = false; clearTimeout(timer); stream?.getTracks().forEach(t => t.stop()) }
+  }, [attempt])
+
+  const tap = (e: PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect(), x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height
+    setFocus({ x, y }); setTimeout(() => setFocus(null), 800)
+    // supported by some phone browsers only
+    track.current?.applyConstraints({ advanced: [{ pointsOfInterest: [{ x, y }] } as MediaTrackConstraintSet] }).catch(() => {})
+  }
+  const add = (pages: Page[]) => setDraft(d => {
+    const cards = d.mode === 'id' ? pages.map(p => ({ ...p, filter: 'original' as const, aspect: idAspect(d.idSize, d.portrait) })) : pages
+    return { ...d, pages: [...d.pages, ...cards] }
+  })
+  const finish = () => {
+    const extra = draft.mode === 'id' ? { idCard: { size: draft.idSize, portrait: draft.portrait } } : {}
+    const existing = state.docs.find(d => d.id === draft.docId && d.deletedAt === null)
+    const doc = existing ? { ...existing, ...extra, pages: [...existing.pages, ...draft.pages], updated: Date.now() } : { ...newDoc(state, draft.pages, null), ...extra }
+    change(s => ({ ...s, draft: null, docs: existing ? s.docs.map(d => d.id === doc.id ? doc : d) : [...s.docs, doc] }))
+    go(`doc/${doc.id}`)
+  }
+  const discard = () => { if (!draft.pages.length || confirm('Discard the pages in this scan?')) { change(s => ({ ...s, draft: null })); go(docId ? `doc/${docId}` : '') } }
+
+  const hint = full ? 'Both sides captured. Tap Done.' : error ? '' : warn.dark ? 'Too dark. Add light or use the torch.' : warn.glare && draft.mode === 'id' ? 'Glare on the card. Tilt it slightly.'
+    : !quad ? 'Place the page on a darker surface.' : warn.blurry ? 'Hold steady or move closer.' : !camera.auto ? 'Ready. Tap Capture.' : progress > 0 ? 'Hold still…' : 'Ready.'
+  const side = draft.mode === 'id' ? (retake ?? draft.pages.length) === 0 ? 'Front side' : 'Back side' : draft.mode === 'book' ? 'Both facing pages' : `Page ${(retake ?? draft.pages.length) + 1}`
+
+  return <>
+    <header><h1>Scan</h1><button onClick={discard}>Cancel</button></header>
+    <div className="chips" aria-label="Scan mode">{([['document', 'Document'], ['id', 'ID card'], ['book', 'Book']] as const).map(([v, l]) => <button key={v} aria-pressed={draft.mode === v} disabled={draft.pages.length > 0 && draft.mode !== v} onClick={() => set({ mode: v })}>{l}</button>)}</div>
+    {draft.mode === 'id' && draft.pages.length === 0 && <div className="row">
+      <select aria-label="Card size" value={draft.idSize} onChange={e => set({ idSize: e.target.value as IdSize })}>{Object.entries(ID_SIZES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select>
+      <button aria-pressed={draft.portrait} onClick={() => set({ portrait: !draft.portrait })}>Portrait card</button></div>}
+    {error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>Try camera again</button></> :
+      <div className="viewfinder" style={{ aspectRatio: ratio, maxWidth: `${55 * ratio}vh` }} onPointerDown={tap}>
+        <video ref={video} muted playsInline />
+        <svg viewBox="0 0 1 1" preserveAspectRatio="none">
+          {camera.grid && <path className="gridline" d="M.333 0V1M.667 0V1M0 .333H1M0 .667H1" />}
+          {quad && <polygon points={quad.map(p => `${p.x},${p.y}`).join(' ')} />}
+          {quad && draft.mode === 'book' && (([left]) => <path className="gutter" d={`M${left[1].x} ${left[1].y}L${left[2].x} ${left[2].y}`} />)(splitBook(quad))}
+        </svg>
+        {focus && <span className="focus" style={{ left: `${focus.x * 100}%`, top: `${focus.y * 100}%` }} />}
+      </div>}
+    <p role="status" className="hint">{!full && <b>{side}. </b>}{hint}</p>
+    <progress aria-label="Auto capture countdown" max={1} value={progress} style={{ visibility: progress > 0 ? 'visible' : 'hidden' }} />
+    <div className="actions">
+      <button className="primary" disabled={!!error || full} onClick={capture}>Capture</button>
+      <button aria-pressed={camera.auto} onClick={() => setCamera({ auto: !camera.auto })}>Auto</button>
+      <button aria-pressed={camera.grid} onClick={() => setCamera({ grid: !camera.grid })}>Grid</button>
+      {torch !== null && <button aria-pressed={torch} onClick={() => track.current?.applyConstraints({ advanced: [{ torch: !torch } as MediaTrackConstraintSet] }).then(() => setTorch(!torch))}>Torch</button>}
+      <ImportButton label="Import" onPages={add} />
+    </div>
+    {draft.pages.length > 0 && <>
+      <ol className="strip">{draft.pages.map((p, i) => <li key={p.id}>
+        <span className="thumb"><Preview page={p} size={160} alt={`Captured page ${i + 1}`} /></span>
+        <button aria-pressed={retake === i} aria-label={`Retake page ${i + 1}`} onClick={() => setRetake(retake === i ? null : draft.mode === 'book' ? i - (i % 2) : i)}>Retake</button>
+        <button aria-label={`Remove page ${i + 1}`} onClick={() => { set({ pages: draft.pages.filter(x => x.id !== p.id) }); setRetake(null) }}>Remove</button></li>)}</ol>
+      <button className="primary" onClick={finish}>Done ({draft.pages.length} {draft.pages.length === 1 ? 'page' : 'pages'})</button></>}
+  </>
+}

@@ -25,7 +25,8 @@ export function Home({ folderId }: { folderId: string | null }) {
     {!query && state.recent.length > 0 && <details><summary>Recent searches</summary><div className="chips">{state.recent.map(r => <button key={r} onClick={() => setQuery(r)}>{r}</button>)}<button onClick={() => change(s => ({ ...s, recent: [] }))}>Clear searches</button></div></details>}
     {query.trim() ? <SearchResults docs={docs} query={query} onQuery={setQuery} /> : <>
     <div className="actions">
-      <ImportButton label="Import images" className="primary" onPages={pages => { const d = newDoc(state, pages, folderId); change(s => ({ ...s, docs: [...s.docs, d] })); go(`doc/${d.id}`) }} />
+      <button className="primary" onClick={() => go('scan')}>{state.draft?.pages.length ? `Resume scan (${state.draft.pages.length})` : 'Scan'}</button>
+      <ImportButton label="Import images" onPages={pages => { const d = newDoc(state, pages, folderId); change(s => ({ ...s, docs: [...s.docs, d] })); go(`doc/${d.id}`) }} />
       {folder ? <>
         <button onClick={() => setNaming('rename')}>Rename folder</button>
         <button onClick={() => { if (confirm(`Delete the folder "${folder.name}"? Its documents are kept.`)) { change(s => ({ ...s, folders: s.folders.filter(f => f.id !== folder.id), docs: s.docs.map(d => d.folderId === folder.id ? { ...d, folderId: null } : d) })); go('') } }}>Delete folder</button>

@@ -31,7 +31,8 @@ export async function detect(imageId: string, turns: number): Promise<Quad | nul
 export async function renderPage(page: Page, maxSide: number) {
   const src = await source(page.imageId, page.turns, maxSide)
   const data = context(src).getImageData(0, 0, src.width, src.height)
-  const { w, h } = outputSize(page.quad, src.width, src.height)
+  const size = outputSize(page.quad, src.width, src.height)
+  const w = size.w, h = page.aspect ? Math.round(size.w / page.aspect) : size.h
   const out = canvas(w, h), oc = context(out), result = oc.createImageData(out.width, out.height)
   const m = homography(out.width, out.height, page.quad.map(p => ({ x: p.x * src.width, y: p.y * src.height })) as Quad)
   for (let y = 0; y < out.height; y++) for (let x = 0; x < out.width; x++) {
@@ -50,7 +51,7 @@ export async function renderPage(page: Page, maxSide: number) {
   return out
 }
 
-export async function importImage(file: File): Promise<Page> {
+export async function importImage(file: Blob): Promise<Page> {
   const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' })
   const k = Math.min(1, 2480 / Math.max(bitmap.width, bitmap.height))
   const c = canvas(bitmap.width * k, bitmap.height * k)

@@ -24,7 +24,7 @@ License for new code: **Apache-2.0**.
 
 ## Checklist (W = web, A = Android; x = done, ~ = partly done)
 ### Home and library
-- [~] W [ ] A  Search bar, Scan / Import / Folder actions, recent folders and documents, loading placeholders *(no Scan button or recents rows)*
+- [~] W [ ] A  Search bar, Scan / Import / Folder actions, recent folders and documents, loading placeholders *(no recents rows)*
 - [ ] W [ ] A  Favourite tools that adapt to use; daily tip
 - [~] W [ ] A  Folder shelf and grid, six sorts, rename / move / delete menu, multi-select to merge *(folder buttons, not a shelf and grid; no per-item menu)*
 - [~] W [ ] A  Folders (create, rename, delete, add documents, export as one PDF or ZIP) *(no add-documents sheet or folder export)*
@@ -33,11 +33,11 @@ License for new code: **Apache-2.0**.
 - [x] W [ ] A  Recently deleted (restore, expiry)
 - [ ] W [ ] A  Phone and tablet layouts, resizable sidebar
 ### Capture
-- [ ] W [ ] A  Camera permission flow, manual capture, torch, grid, tap to focus
-- [ ] W [ ] A  Corner overlay, stability, auto-capture countdown, quality warnings
-- [ ] W [ ] A  Document, ID card (front/back, orientation, sizes, glare) and Book modes
-- [ ] W [ ] A  Multi-page sessions, retake
-- [ ] W [ ] A  Document gate, model choice, automatic selection, benchmark
+- [x] W [ ] A  Camera permission flow, manual capture, torch, grid, tap to focus *(torch and tap to focus depend on the browser; not yet tried on a real phone)*
+- [x] W [ ] A  Corner overlay, stability, auto-capture countdown, quality warnings *(edge detection is basic; needs tuning on real photos)*
+- [x] W [ ] A  Document, ID card (front/back, orientation, sizes, glare) and Book modes
+- [x] W [ ] A  Multi-page sessions, retake
+- [ ] W [ ] A  Document gate, model choice, automatic selection, benchmark *(nothing yet: needs a new detection model and permissive training data)*
 - [x] W [ ] A  Import up to 50 images
 ### Documents and pages
 - [x] W [ ] A  Page grid, reorder, delete, add, split into documents, needs-review flag
@@ -45,7 +45,7 @@ License for new code: **Apache-2.0**.
 - [x] W [ ] A  Crop with four handles, detect, rotate, reset; non-destructive edits
 - [x] W [ ] A  Ten filters, intensity and adjustments, compare, apply to all *(first versions; quality needs tuning on real photos)*
 ### Export and PDF tools
-- [~] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(all but searchable text and the ID card and book layouts)*
+- [~] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(all but searchable text and the book layout)*
 - [x] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
 - [x] W [ ] A  Signatures and initials (draw, import), date / text / checkbox marks
 ### Text, search, QR

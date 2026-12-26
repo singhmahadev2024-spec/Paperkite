@@ -31,6 +31,7 @@ export function Document({ id }: { id: string }) {
     <header><h1>{doc.name}</h1><button onClick={() => go('')}>Back</button></header>
     <div className="actions">
       <button className="primary" disabled={!doc.pages.length} onClick={() => setSheet('export')}>Export PDF</button>
+      <button onClick={() => go(`scan/${id}`)}>Scan pages</button>
       <ImportButton label="Add pages" onPages={pages => change(s => ({ ...s, docs: s.docs.map(d => d.id === id ? { ...d, pages: [...d.pages, ...pages], updated: Date.now() } : d) }))} />
       <button onClick={() => setSheet('name')}>Rename</button>
       <button onClick={() => setSheet('tags')}>Edit tags</button>
@@ -48,7 +49,7 @@ export function Document({ id }: { id: string }) {
         <button aria-label={`Move page ${i + 1} later`} disabled={i === doc.pages.length - 1} onClick={() => reorder(i, i + 1)}>→</button></span>
     </li>)}</ol>
     {sheet === 'name' && <NameSheet title="Rename document" initial={doc.name} hint={suggestTitle(docText(doc))} existing={state.docs.filter(d => d.id !== id).map(d => d.name)} onClose={() => setSheet(null)} onSave={name => change(s => patchDoc(s, id, { name }))} />}
-    {sheet === 'export' && <ExportSheet name={doc.name} pages={doc.pages} onClose={() => setSheet(null)} />}
+    {sheet === 'export' && <ExportSheet name={doc.name} pages={doc.pages} idCard={doc.idCard} onClose={() => setSheet(null)} />}
     {sheet === 'tags' && <Sheet title="Tags" onClose={() => setSheet(null)}>
       {state.settings.tags.map(t => <label className="check" key={t}><input type="checkbox" checked={doc.tags.includes(t)} onChange={() => toggleTag(t)} /> {t}</label>)}
       <form onSubmit={e => {
