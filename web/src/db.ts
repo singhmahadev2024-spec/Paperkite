@@ -3,9 +3,9 @@ import type { Signature } from './marks'
 import type { QrEntry } from './Qr'
 import type { CameraSettings, Draft } from './Scan'
 
-export type Settings = { theme: 'system' | 'light' | 'dark' | 'black'; templates: string[]; defaultTemplate: string; tags: string[]; ocr: string; camera: CameraSettings; onboarded: boolean; kit: boolean; tips: boolean; side: number; uses: Record<string, number> }
+export type Settings = { theme: 'system' | 'light' | 'dark' | 'black'; templates: string[]; defaultTemplate: string; tags: string[]; ocr: string; camera: CameraSettings; onboarded: boolean; kit: boolean; tips: boolean; side: number; grid: boolean; recentDocs: string[]; recentFolders: string[]; uses: Record<string, number> }
 export type State = { docs: Doc[]; folders: Folder[]; settings: Settings; signatures: Signature[]; recent: string[]; qr: QrEntry[]; draft: Draft | null }
-export const emptyState = (): State => ({ docs: [], folders: [], signatures: [], recent: [], qr: [], draft: null, settings: { theme: 'system', templates: [], defaultTemplate: 'Scan {datetime}', tags: [], ocr: 'eng', camera: { auto: true, grid: false }, onboarded: false, kit: true, tips: true, side: 200, uses: {} } })
+export const emptyState = (): State => ({ docs: [], folders: [], signatures: [], recent: [], qr: [], draft: null, settings: { theme: 'system', templates: [], defaultTemplate: 'Scan {datetime}', tags: [], ocr: 'eng', camera: { auto: true, grid: false }, onboarded: false, kit: true, tips: true, side: 200, grid: false, recentDocs: [], recentFolders: [], uses: {} } })
 
 let db: Promise<IDBDatabase> | null = null
 const open = () => db ??= new Promise((resolve, reject) => {

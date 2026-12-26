@@ -9,10 +9,10 @@ import { renderPage, toBlob } from './render'
 import { useStore } from './store'
 import { download, Sheet } from './ui'
 
-export function ExportSheet({ name, pages, idCard, onClose }: { name: string; pages: Page[]; idCard?: Doc['idCard']; onClose: () => void }) {
+export function ExportSheet({ name, pages, idCard, book, onClose }: { name: string; pages: Page[]; idCard?: Doc['idCard']; book?: boolean; onClose: () => void }) {
   const { busy, state } = useStore()
   const [searchable, setSearchable] = useState(true)
-  const [o, setO] = useState<PdfOptions>(DEFAULT_PDF)
+  const [o, setO] = useState<PdfOptions>({ ...DEFAULT_PDF, book })
   const [password, setPassword] = useState(''), [realSize, setRealSize] = useState(!!idCard)
   const set = (patch: Partial<PdfOptions>) => setO({ ...o, ...patch })
   const save = (share: boolean) => busy('Making the PDF', async () => {
@@ -41,12 +41,13 @@ export function ExportSheet({ name, pages, idCard, onClose }: { name: string; pa
   return <Sheet title="Export PDF" onClose={onClose}>
     {idCard && <label className="check"><input type="checkbox" checked={realSize} onChange={e => setRealSize(e.target.checked)} /> Front and back on one A4 sheet at real size</label>}
     {!(idCard && realSize) && <>
+    <label className="check"><input type="checkbox" checked={!!o.book} onChange={e => set({ book: e.target.checked })} /> Book layout: facing pages side by side</label>
     <label>Page size<select value={o.size} onChange={e => set({ size: e.target.value as PdfOptions['size'] })}>
       <option value="a4">A4</option><option value="letter">Letter</option><option value="legal">Legal</option><option value="fit">Fit to page image</option></select></label>
-    <label>Orientation<select value={o.orientation} onChange={e => set({ orientation: e.target.value as PdfOptions['orientation'] })}>
-      <option value="auto">Automatic</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
-    <label>Pages per sheet<select value={o.perSheet} onChange={e => set({ perSheet: Number(e.target.value) as 1 | 2 })}>
-      <option value={1}>One</option><option value={2}>Two</option></select></label>
+    {!o.book && <label>Orientation<select value={o.orientation} onChange={e => set({ orientation: e.target.value as PdfOptions['orientation'] })}>
+      <option value="auto">Automatic</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>}
+    {!o.book && <label>Pages per sheet<select value={o.perSheet} onChange={e => set({ perSheet: Number(e.target.value) as 1 | 2 })}>
+      <option value={1}>One</option><option value={2}>Two</option></select></label>}
     <label>Margin: {o.margin} pt<input type="range" min={0} max={72} value={o.margin} onChange={e => set({ margin: Number(e.target.value) })} /></label>
     <label className="check"><input type="checkbox" checked={o.numbers} onChange={e => set({ numbers: e.target.checked })} /> Page numbers</label>
     <label className="check"><input type="checkbox" checked={searchable} onChange={e => setSearchable(e.target.checked)} /> Searchable text (you can find and copy words)</label>

@@ -5,7 +5,7 @@ import type { Mark } from '../marks'
 import type { PageText } from './search'
 
 export type Page = { id: string; imageId: string; quad: Quad; turns: number; filter: FilterId; adjust: Adjust; needsReview: boolean; marks?: Mark[]; text?: PageText; aspect?: number }
-export type Doc = { id: string; name: string; folderId: string | null; tags: string[]; pages: Page[]; created: number; updated: number; deletedAt: number | null; idCard?: { size: IdSize; portrait: boolean } }
+export type Doc = { id: string; name: string; folderId: string | null; tags: string[]; pages: Page[]; created: number; updated: number; deletedAt: number | null; idCard?: { size: IdSize; portrait: boolean }; book?: boolean }
 export type Folder = { id: string; name: string; created: number }
 
 export const SORTS = [

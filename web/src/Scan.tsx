@@ -86,7 +86,7 @@ export function Scan({ docId }: { docId: string }) {
     return { ...d, pages: [...d.pages, ...cards] }
   })
   const finish = () => {
-    const extra = draft.mode === 'id' ? { idCard: { size: draft.idSize, portrait: draft.portrait } } : {}
+    const extra = draft.mode === 'id' ? { idCard: { size: draft.idSize, portrait: draft.portrait } } : draft.mode === 'book' ? { book: true } : {}
     const existing = state.docs.find(d => d.id === draft.docId && d.deletedAt === null)
     const doc = existing ? { ...existing, ...extra, pages: [...existing.pages, ...draft.pages], updated: Date.now() } : { ...newDoc(state, draft.pages, null), ...extra }
     change(s => ({ ...s, draft: null, docs: existing ? s.docs.map(d => d.id === doc.id ? doc : d) : [...s.docs, doc] }))

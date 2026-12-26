@@ -3,7 +3,7 @@ import { PDFDocument, PDFHexString, PDFName, PDFOperator, PDFOperatorNames, Stan
 import type { Word } from './core/search'
 import { ID_SIZES, type IdSize } from './core/capture'
 
-export type PdfOptions = { size: 'fit' | 'a4' | 'letter' | 'legal'; orientation: 'auto' | 'portrait' | 'landscape'; margin: number; numbers: boolean; perSheet: 1 | 2 }
+export type PdfOptions = { size: 'fit' | 'a4' | 'letter' | 'legal'; orientation: 'auto' | 'portrait' | 'landscape'; margin: number; numbers: boolean; perSheet: 1 | 2; book?: boolean }
 export const DEFAULT_PDF: PdfOptions = { size: 'a4', orientation: 'auto', margin: 24, numbers: false, perSheet: 1 }
 const SIZES = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008] } as const
 
@@ -36,7 +36,9 @@ function drawWords(page: PDFPage, words: Word[], box: { x: number; y: number; wi
   page.pushOperators(setTextRenderingMode(TextRenderingMode.Fill))
 }
 
-export async function buildPdf(jpegs: Uint8Array[], o: PdfOptions, text?: TextLayer) {
+export async function buildPdf(jpegs: Uint8Array[], options: PdfOptions, text?: TextLayer) {
+  // a book is two facing pages on each landscape sheet, meeting at the spine
+  const o: PdfOptions = options.book ? { ...options, perSheet: 2, orientation: 'landscape', size: options.size === 'fit' ? 'a4' : options.size } : options
   const pdf = await PDFDocument.create()
   const font = await pdf.embedFont(StandardFonts.Helvetica)
   const fonts = [font]
@@ -62,7 +64,7 @@ export async function buildPdf(jpegs: Uint8Array[], o: PdfOptions, text?: TextLa
     images.forEach((image, k) => {
       const { width, height } = image.scaleToFit(cw, ch)
       const box = {
-        x: o.margin + (k % columns) * cw + (cw - width) / 2,
+        x: o.margin + (k % columns) * cw + (o.book ? (k ? 0 : cw - width) : (cw - width) / 2),
         y: h - o.margin - (Math.floor(k / columns) + 1) * ch + (ch - height) / 2,
         width, height,
       }

@@ -2,6 +2,7 @@ import { useEffect, useState, type PointerEvent } from 'react'
 import { DEFAULT_ADJUST, FILTERS, type Adjust } from './core/filters'
 import { fullQuad, rotateQuad, type Quad } from './core/geometry'
 import type { Page } from './core/library'
+import { Stage } from './Stage'
 import { detect, source, toBlob } from './render'
 import { patchDoc, useStore } from './store'
 import { download, ImportButton, Preview } from './ui'
@@ -41,7 +42,7 @@ function Crop({ page, onDone }: { page: Page; onDone: (quad: Quad, turns: number
 
 export function PageEditor({ docId, pageId }: { docId: string; pageId: string }) {
   const { state, change, go, busy } = useStore()
-  const [cropping, setCropping] = useState(false), [compare, setCompare] = useState(false), [zoom, setZoom] = useState(false)
+  const [cropping, setCropping] = useState(false), [compare, setCompare] = useState(false), [zoom, setZoom] = useState(1)
   const doc = state.docs.find(d => d.id === docId), index = doc?.pages.findIndex(p => p.id === pageId) ?? -1
   if (!doc || index < 0) return <p className="empty">This page is gone. <button onClick={() => go('')}>Go home</button></p>
   const page = doc.pages[index]
@@ -50,10 +51,10 @@ export function PageEditor({ docId, pageId }: { docId: string; pageId: string })
   return <>
     <header><h1>Page {index + 1} of {doc.pages.length}</h1><button onClick={() => go(`doc/${docId}`)}>Done</button></header>
     {cropping ? <Crop page={page} onDone={(quad, turns) => { update({ quad, turns, needsReview: false }); setCropping(false) }} /> : <>
-      <div className={`stage ${zoom ? 'zoom' : ''}`} onDoubleClick={() => setZoom(!zoom)}><Preview page={shown} size={1100} alt={`Page ${index + 1}`} /></div>
+      <Stage page={pageId} zoom={zoom} onZoom={setZoom} onSwipe={step => { const next = doc.pages[index + step]; if (next) go(`page/${docId}/${next.id}`) }}><Preview page={shown} size={zoom > 1 ? 2000 : 1100} alt={`Page ${index + 1}`} /></Stage>
       <div className="row">
         <button disabled={!index} onClick={() => go(`page/${docId}/${doc.pages[index - 1].id}`)}>Previous page</button>
-        <button aria-pressed={zoom} onClick={() => setZoom(!zoom)}>Zoom</button>
+        <button aria-pressed={zoom > 1} onClick={() => setZoom(zoom > 1 ? 1 : 2)}>Zoom</button>
         <button disabled={index === doc.pages.length - 1} onClick={() => go(`page/${docId}/${doc.pages[index + 1].id}`)}>Next page</button>
       </div>
       <div className="chips" aria-label="Filter">{FILTERS.map(([v, l]) => <button key={v} aria-pressed={page.filter === v} onClick={() => update({ filter: v })}>{l}</button>)}</div>

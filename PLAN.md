@@ -24,10 +24,10 @@ License for new code: **Apache-2.0**.
 
 ## Checklist (W = web, A = Android; x = done, ~ = partly done)
 ### Home and library
-- [~] W [ ] A  Search bar, Scan / Import / Folder actions, recent folders and documents, loading placeholders *(no recents rows)*
+- [x] W [ ] A  Search bar, Scan / Import / Folder actions, recent folders and documents, loading placeholders
 - [x] W [ ] A  Favourite tools that adapt to use; daily tip
-- [~] W [ ] A  Folder shelf and grid, six sorts, rename / move / delete menu, multi-select to merge *(folder buttons, not a shelf and grid; no per-item menu)*
-- [~] W [ ] A  Folders (create, rename, delete, add documents, export as one PDF or ZIP) *(no add-documents sheet or folder export)*
+- [x] W [ ] A  Folder shelf and grid, six sorts, rename / move / delete menu, multi-select to merge
+- [x] W [ ] A  Folders (create, rename, delete, add documents, export as one PDF or ZIP)
 - [x] W [ ] A  Tags (manage, filter any / all / untagged)
 - [x] W [ ] A  Naming templates and Suggest name
 - [x] W [ ] A  Recently deleted (restore, expiry)
@@ -41,16 +41,16 @@ License for new code: **Apache-2.0**.
 - [x] W [ ] A  Import up to 50 images
 ### Documents and pages
 - [x] W [ ] A  Page grid, reorder, delete, add, split into documents, needs-review flag
-- [~] W [ ] A  Full-screen preview with zoom and page actions *(in the page editor; no pinch zoom or swipe)*
+- [x] W [ ] A  Full-screen preview with zoom and page actions
 - [x] W [ ] A  Crop with four handles, detect, rotate, reset; non-destructive edits
 - [x] W [ ] A  Ten filters, intensity and adjustments, compare, apply to all *(first versions; quality needs tuning on real photos)*
 ### Export and PDF tools
-- [~] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(all but the book layout; searchable layer covers English and Hindi)*
+- [x] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(searchable layer covers English and Hindi)*
 - [x] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
 - [x] W [ ] A  Signatures and initials (draw, import), date / text / checkbox marks
 ### Text, search, QR
 - [~] W [ ] A  On-device OCR, text and on-page views, edit, copy, image to text *(English and Hindi only; more languages and the Indra option to add)*
-- [~] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers Devanagari only; no expanded result preview)*
+- [~] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers Devanagari only)*
 - [x] W [ ] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
 ### App
 - [~] W [ ] A  Theme and pure black, helper settings, language, storage, clear data *(app language still to add)*

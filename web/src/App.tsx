@@ -10,6 +10,7 @@ import { ImageToText, Tool, Tools } from './tools/Tools'
 import { PageText } from './PageText'
 import { Qr } from './Qr'
 import { Feedback, Help, Legal } from './Help'
+import { remember } from './core/gesture'
 import { Onboarding } from './Onboarding'
 import { FAVOURITE_CHOICES } from './core/favourites'
 import { Scan } from './Scan'
@@ -36,11 +37,17 @@ export function App() {
     try { await job() } catch { setError(`${label} failed. Check the file and password, or try fewer or smaller pages.`) } finally { setWorking('') }
   }, [])
   useIndexer(state, change)
+  // remember what was opened last for the Home rows
+  useEffect(() => {
+    const [screen, id] = route.split('/')
+    if (screen === 'doc') change(s => ({ ...s, settings: { ...s.settings, recentDocs: remember(s.settings.recentDocs, id) } }))
+    if (screen === 'folder') change(s => ({ ...s, settings: { ...s.settings, recentFolders: remember(s.settings.recentFolders, id) } }))
+  }, [route, change, !!state])
   // count tool visits so Home can offer the ones you use
   useEffect(() => {
     if (FAVOURITE_CHOICES.some(f => f[0] === route)) change(s => ({ ...s, settings: { ...s.settings, uses: { ...s.settings.uses, [route]: (s.settings.uses[route] ?? 0) + 1 } } }))
   }, [route, change])
-  if (!state) return <main><p className="empty">{error || 'Opening your desk…'}</p></main>
+  if (!state) return <main aria-busy={!error}>{error ? <p className="empty">{error}</p> : <><h1>Opening your desk…</h1>{[1, 2, 3, 4].map(i => <div key={i} className="placeholder"><span className="shimmer" /></div>)}</>}</main>
   const [screen, a, b] = route.split('/')
   if (!state.settings.onboarded) return <StoreContext.Provider value={{ state, change, go, busy }}><Onboarding /></StoreContext.Provider>
   return <StoreContext.Provider value={{ state, change, go, busy }}>
