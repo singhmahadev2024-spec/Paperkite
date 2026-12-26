@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { zipSync } from 'fflate'
+import { protect } from './pdftools'
 import type { Page } from './core/library'
 import { buildPdf, DEFAULT_PDF, type PdfOptions } from './pdf'
 import { renderPage, toBlob } from './render'
@@ -8,14 +10,22 @@ import { download, Sheet } from './ui'
 export function ExportSheet({ name, pages, onClose }: { name: string; pages: Page[]; onClose: () => void }) {
   const { busy } = useStore()
   const [o, setO] = useState<PdfOptions>(DEFAULT_PDF)
+  const [password, setPassword] = useState('')
   const set = (patch: Partial<PdfOptions>) => setO({ ...o, ...patch })
   const save = (share: boolean) => busy('Making the PDF', async () => {
     const jpegs: Uint8Array[] = []
     for (const p of pages) jpegs.push(new Uint8Array(await (await toBlob(await renderPage(p, 2000))).arrayBuffer()))
-    const bytes = await buildPdf(jpegs, o)
+    const plain = await buildPdf(jpegs, o)
+    const bytes = password ? await protect(plain, password, false) : plain
     const file = new File([bytes as BlobPart], `${name}.pdf`, { type: 'application/pdf' })
     if (share && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => {})
     else download(file.name, bytes)
+    onClose()
+  })
+  const zip = () => busy('Making the ZIP', async () => {
+    const files: Record<string, Uint8Array> = {}
+    for (const [i, p] of pages.entries()) files[`page-${String(i + 1).padStart(3, '0')}.jpg`] = new Uint8Array(await (await toBlob(await renderPage(p, 2480))).arrayBuffer())
+    download(`${name}.zip`, zipSync(files, { level: 0 }), 'application/zip')
     onClose()
   })
   return <Sheet title="Export PDF" onClose={onClose}>
@@ -27,6 +37,7 @@ export function ExportSheet({ name, pages, onClose }: { name: string; pages: Pag
       <option value={1}>One</option><option value={2}>Two</option></select></label>
     <label>Margin: {o.margin} pt<input type="range" min={0} max={72} value={o.margin} onChange={e => set({ margin: Number(e.target.value) })} /></label>
     <label className="check"><input type="checkbox" checked={o.numbers} onChange={e => set({ numbers: e.target.checked })} /> Page numbers</label>
-    <div className="row"><button className="primary" onClick={() => save(false)}>Save PDF</button><button onClick={() => save(true)}>Share PDF</button></div>
+    <label>Open password (optional)<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
+    <div className="row"><button onClick={zip}>Save images ZIP</button><button className="primary" onClick={() => save(false)}>Save PDF</button><button onClick={() => save(true)}>Share PDF</button></div>
   </Sheet>
 }

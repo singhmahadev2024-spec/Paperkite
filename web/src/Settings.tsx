@@ -53,6 +53,6 @@ export function Settings() {
       change(s => ({ ...emptyState(), settings: { ...s.settings, tags: [] } }))
     }}>Clear all data</button>
     <h2>About</h2>
-    <p>Paperkite is licensed under Apache-2.0. It keeps your files in this browser and uploads nothing. It uses React (MIT) and pdf-lib (MIT).</p>
+    <p>Paperkite is licensed under Apache-2.0. It keeps your files in this browser and uploads nothing. It uses React (MIT), @cantoo/pdf-lib (MIT), PDF.js (Apache-2.0) and fflate (MIT).</p>
   </>
 }

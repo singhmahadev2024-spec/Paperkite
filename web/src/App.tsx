@@ -4,6 +4,9 @@ import { Document } from './Document'
 import { Home } from './Home'
 import { PageEditor } from './PageEditor'
 import { Settings, Trash } from './Settings'
+import { Signatures } from './Signatures'
+import { SignPage } from './SignPage'
+import { Tool, Tools } from './tools/Tools'
 import { StoreContext } from './store'
 
 export function App() {
@@ -22,7 +25,7 @@ export function App() {
   const go = useCallback((to: string) => { location.hash = to }, [])
   const busy = useCallback(async (label: string, job: () => Promise<void>) => {
     setWorking(label); setError('')
-    try { await job() } catch { setError(`${label} failed. Try again with fewer or smaller images.`) } finally { setWorking('') }
+    try { await job() } catch { setError(`${label} failed. Check the file and password, or try fewer or smaller pages.`) } finally { setWorking('') }
   }, [])
   if (!state) return <main><p className="empty">{error || 'Opening your desk…'}</p></main>
   const [screen, a, b] = route.split('/')
@@ -30,9 +33,10 @@ export function App() {
     <main>
       {error && <p role="alert">{error}</p>}
       {screen === 'doc' ? <Document key={a} id={a} /> : screen === 'page' ? <PageEditor key={b} docId={a} pageId={b} />
-        : screen === 'trash' ? <Trash /> : screen === 'settings' ? <Settings /> : <Home key={screen === 'folder' ? a : 'home'} folderId={screen === 'folder' ? a : null} />}
+        : screen === 'sign' ? <SignPage key={b} docId={a} pageId={b} /> : screen === 'tools' ? <Tools /> : screen === 'tool' ? <Tool key={a} id={a} />
+        : screen === 'signatures' ? <Signatures /> : screen === 'trash' ? <Trash /> : screen === 'settings' ? <Settings /> : <Home key={screen === 'folder' ? a : 'home'} folderId={screen === 'folder' ? a : null} />}
     </main>
-    <nav><button aria-current={!screen || undefined} onClick={() => go('')}>Home</button><button aria-current={screen === 'settings' || undefined} onClick={() => go('settings')}>Settings</button></nav>
+    <nav><button aria-current={!screen || undefined} onClick={() => go('')}>Home</button><button aria-current={['tools', 'tool', 'signatures'].includes(screen) || undefined} onClick={() => go('tools')}>Tools</button><button aria-current={screen === 'settings' || undefined} onClick={() => go('settings')}>Settings</button></nav>
     {working && <div className="busy" role="status">{working}…</div>}
   </StoreContext.Provider>
 }

@@ -2,6 +2,7 @@ import { apply, detectQuad, fullQuad, homography, outputSize, type Quad } from '
 import { applyFilter, DEFAULT_ADJUST } from './core/filters'
 import type { Page } from './core/library'
 import { getImage, putImage } from './db'
+import { markImage } from './marks'
 
 const canvas = (w: number, h: number) => Object.assign(document.createElement('canvas'), { width: Math.max(1, w | 0), height: Math.max(1, h | 0) })
 const context = (c: HTMLCanvasElement) => c.getContext('2d', { willReadFrequently: true })!
@@ -45,6 +46,7 @@ export async function renderPage(page: Page, maxSide: number) {
   }
   applyFilter(result.data, out.width, out.height, page.filter, page.adjust)
   oc.putImageData(result, 0, 0)
+  for (const m of page.marks ?? []) oc.drawImage(await markImage(m), m.x * out.width, m.y * out.height, m.w * out.width, m.h * out.height)
   return out
 }
 

@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { move, splitPages } from './core/library'
 import { newDoc, patchDoc, useStore } from './store'
 import { ExportSheet } from './ExportSheet'
+import { PDF_TOOLS } from './tools/Tools'
+import { docToSource, handoff } from './tools/shared'
 import { ImportButton, NameSheet, Preview, Sheet } from './ui'
 
 export function Document({ id }: { id: string }) {
-  const { state, change, go } = useStore()
+  const { state, change, go, busy } = useStore()
   const [sheet, setSheet] = useState<'name' | 'export' | 'tags' | 'split' | null>(null)
   const [drag, setDrag] = useState<number | null>(null), [tag, setTag] = useState('')
   const [cuts, setCuts] = useState<number[]>([]), [keep, setKeep] = useState(true)
@@ -34,6 +36,7 @@ export function Document({ id }: { id: string }) {
       <button disabled={doc.pages.length < 2} onClick={() => { setCuts([]); setSheet('split') }}>Split</button>
       <button onClick={() => { change(s => patchDoc(s, id, { deletedAt: Date.now() })); go('') }}>Delete</button>
     </div>
+    {doc.pages.length > 0 && <details><summary>PDF tools</summary><div className="chips">{PDF_TOOLS.map(([tool, label]) => <button key={tool} onClick={() => busy('Preparing the document', async () => { handoff.files = [await docToSource(doc)]; go(`tool/${tool}`) })}>{label}</button>)}</div></details>}
     <label>Folder<select value={doc.folderId ?? ''} onChange={e => change(s => patchDoc(s, id, { folderId: e.target.value || null }))}>
       <option value="">No folder</option>{state.folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
     {doc.tags.length > 0 && <p>{doc.tags.map(t => `#${t}`).join(' ')}</p>}

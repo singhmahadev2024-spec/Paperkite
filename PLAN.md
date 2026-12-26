@@ -45,16 +45,16 @@ License for new code: **Apache-2.0**.
 - [x] W [ ] A  Crop with four handles, detect, rotate, reset; non-destructive edits
 - [x] W [ ] A  Ten filters, intensity and adjustments, compare, apply to all *(first versions; quality needs tuning on real photos)*
 ### Export and PDF tools
-- [~] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(size, margins, numbers, two-up and share only)*
-- [ ] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
-- [ ] W [ ] A  Signatures and initials (draw, import), date / text / checkbox marks
+- [~] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(all but searchable text and the ID card and book layouts)*
+- [x] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
+- [x] W [ ] A  Signatures and initials (draw, import), date / text / checkbox marks
 ### Text, search, QR
 - [ ] W [ ] A  On-device OCR, text and on-page views, edit, copy, image to text
 - [ ] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration
 - [ ] W [ ] A  QR/barcode scan, typed results, create, history
 ### App
 - [~] W [ ] A  Theme and pure black, helper settings, language, storage, clear data *(theme, storage, clear data)*
-- [~] W [ ] A  Help, feedback, about, licenses, legal pages *(about and library licenses only)*
+- [~] W [ ] A  Help, feedback, about, licenses, legal pages *(about and library licenses only; no help yet)*
 - [ ] W [ ] A  Onboarding, rating prompt, update checks
 - [~] W [ ] A  Accessibility, tests *(labels, keyboard focus, unit and browser tests; not audited)*
 ### Android only

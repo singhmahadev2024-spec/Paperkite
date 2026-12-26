@@ -83,7 +83,7 @@ describe('library', () => {
   it('moves an item', () => expect(move([1, 2, 3], 0, 2)).toEqual([2, 3, 1]))
 })
 
-import { PDFDocument } from 'pdf-lib'
+import { PDFDocument } from '@cantoo/pdf-lib'
 import { buildPdf, DEFAULT_PDF } from './pdf'
 
 describe('pdf export', () => {
