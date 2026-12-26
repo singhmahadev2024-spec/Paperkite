@@ -1,0 +1,38 @@
+import { expired, type Doc, type Folder } from './core/library'
+
+export type Settings = { theme: 'system' | 'light' | 'dark' | 'black'; templates: string[]; defaultTemplate: string; tags: string[] }
+export type State = { docs: Doc[]; folders: Folder[]; settings: Settings }
+export const emptyState = (): State => ({ docs: [], folders: [], settings: { theme: 'system', templates: [], defaultTemplate: 'Scan {datetime}', tags: [] } })
+
+let db: Promise<IDBDatabase> | null = null
+const open = () => db ??= new Promise((resolve, reject) => {
+  const req = indexedDB.open('paperkite', 1)
+  req.onupgradeneeded = () => { req.result.createObjectStore('state'); req.result.createObjectStore('images') }
+  req.onsuccess = () => resolve(req.result)
+  req.onerror = () => reject(req.error)
+})
+
+async function run<T>(store: 'state' | 'images', mode: IDBTransactionMode, op: (s: IDBObjectStore) => IDBRequest<T>) {
+  const tx = (await open()).transaction(store, mode)
+  const req = op(tx.objectStore(store))
+  return new Promise<T>((resolve, reject) => {
+    tx.oncomplete = () => resolve(req.result)
+    tx.onerror = tx.onabort = () => reject(tx.error)
+  })
+}
+
+export async function loadState(): Promise<State> {
+  const saved = await run<State | undefined>('state', 'readonly', s => s.get('main'))
+  const state = saved ?? emptyState()
+  return { ...state, docs: state.docs.filter(d => !expired(d, Date.now())) }
+}
+export const saveState = (state: State) => run('state', 'readwrite', s => s.put(state, 'main'))
+export const putImage = (id: string, blob: Blob) => run('images', 'readwrite', s => s.put(blob, id))
+export const getImage = (id: string) => run<Blob>('images', 'readonly', s => s.get(id))
+export const clearImages = () => run('images', 'readwrite', s => s.clear())
+/** Delete images that no document (including trashed ones) refers to. */
+export async function collectGarbage(state: State) {
+  const used = new Set(state.docs.flatMap(d => d.pages.map(p => p.imageId)))
+  for (const key of await run<IDBValidKey[]>('images', 'readonly', s => s.getAllKeys()))
+    if (!used.has(String(key))) await run('images', 'readwrite', s => s.delete(key))
+}

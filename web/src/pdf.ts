@@ -1,0 +1,36 @@
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib'
+
+export type PdfOptions = { size: 'fit' | 'a4' | 'letter' | 'legal'; orientation: 'auto' | 'portrait' | 'landscape'; margin: number; numbers: boolean; perSheet: 1 | 2 }
+export const DEFAULT_PDF: PdfOptions = { size: 'a4', orientation: 'auto', margin: 24, numbers: false, perSheet: 1 }
+const SIZES = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008] } as const
+
+export async function buildPdf(jpegs: Uint8Array[], o: PdfOptions) {
+  const pdf = await PDFDocument.create()
+  const font = await pdf.embedFont(StandardFonts.Helvetica)
+  for (let i = 0; i < jpegs.length; i += o.perSheet) {
+    const images = await Promise.all(jpegs.slice(i, i + o.perSheet).map(b => pdf.embedJpg(b)))
+    const first = images[0]
+    const foot = o.numbers ? 18 : 0
+    let w: number, h: number
+    if (o.size === 'fit' && o.perSheet === 1) {
+      w = first.width * 0.36 + o.margin * 2; h = first.height * 0.36 + o.margin * 2 + foot
+    } else {
+      const [short, long] = SIZES[o.size === 'fit' ? 'a4' : o.size]
+      const wide = o.orientation === 'landscape' || (o.orientation === 'auto' && o.perSheet === 1 && first.width > first.height)
+      ;[w, h] = wide ? [long, short] : [short, long]
+    }
+    const page = pdf.addPage([w, h])
+    const columns = o.perSheet === 2 && w > h ? 2 : 1, rows = o.perSheet / columns
+    const cw = (w - o.margin * 2) / columns, ch = (h - o.margin * 2 - foot) / rows
+    images.forEach((image, k) => {
+      const { width, height } = image.scaleToFit(cw, ch)
+      page.drawImage(image, {
+        x: o.margin + (k % columns) * cw + (cw - width) / 2,
+        y: h - o.margin - (Math.floor(k / columns) + 1) * ch + (ch - height) / 2,
+        width, height,
+      })
+    })
+    if (o.numbers) page.drawText(String(i / o.perSheet + 1), { x: w / 2 - 3, y: 10, size: 10, font, color: rgb(0.3, 0.3, 0.3) })
+  }
+  return pdf.save()
+}
