@@ -20,7 +20,17 @@ License for new code: **Apache-2.0**.
 1. Web app: library, folders, tags, import, crop, filters, PDF export
 2. Web app: PDF tools, signing, OCR, search, QR
 3. Web app: camera scanning, settings, help, onboarding, languages
-4. Android (Kotlin, Compose): same order. Needs a GitHub repo with Actions, because the Android SDK cannot be downloaded in this workspace.
+4. Android, both ways (built by GitHub Actions, because the Android SDK cannot be downloaded in this workspace):
+   - `android-shell/`: the web app inside an Android app. Done, see below.
+   - `android/`: fully native Kotlin and Compose, same order as above. Not started. The A column below tracks this one.
+
+## Android shell (android-shell/)
+- [x] All web features, offline, with no Internet permission; Android 10 or newer
+- [x] Camera permission, file picking, save to Downloads, share to other apps, open/receive images and PDFs
+- [x] Six widgets, four launcher shortcuts
+- [x] Emulator test: the app loads, reads text from a picture and saves a PDF
+- [ ] Not yet tried on a real phone: camera, sharing, widgets, shortcuts
+- [ ] Signed release build (each test build has a new debug key, so uninstall the old one first)
 
 ## Checklist (W = web, A = Android; x = done, ~ = partly done)
 ### Home and library
