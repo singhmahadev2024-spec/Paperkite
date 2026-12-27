@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_scan">Scan</string>
+    <string name="w_import">Import</string>
+    <string name="w_qr">QR code</string>
+    <string name="w_totext">Image to text</string>
+    <string name="w_tools">PDF tools</string>
+    <string name="w_sign">Signatures</string>
+</resources>

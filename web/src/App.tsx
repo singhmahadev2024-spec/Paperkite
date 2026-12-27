@@ -16,7 +16,11 @@ import { Onboarding } from './Onboarding'
 import { FAVOURITE_CHOICES } from './core/favourites'
 import { Scan } from './Scan'
 import { useIndexer } from './useIndexer'
-import { StoreContext } from './store'
+import { newDoc, StoreContext } from './store'
+import { listen } from './android'
+import { importImage } from './render'
+import { describe, handoff, type Source } from './tools/shared'
+import type { Page } from './core/library'
 
 export function App() {
   const [state, setState] = useState<State | null>(null)
@@ -38,6 +42,27 @@ export function App() {
     try { await job() } catch { setError(t("{0} failed. Check the file and password, or try fewer or smaller pages.", label)) } finally { setWorking('') }
   }, [])
   useIndexer(state, change)
+  // files that another app opened or shared with the Android app
+  const loaded = !!state
+  useEffect(() => {
+    if (loaded) listen(files => busy(t("Importing images"), async () => {
+      const pdfs: Source[] = [], pages: Page[] = []
+      for (const f of files) {
+        if (f.mime === 'application/pdf' || /\.pdf$/i.test(f.name)) pdfs.push(await describe(f.name, f.bytes))
+        else pages.push(await importImage(new Blob([f.bytes as BlobPart], { type: f.mime })))
+      }
+      if (pages.length) change(s => {
+        const doc = newDoc(s, pages, null)
+        queueMicrotask(() => go(`doc/${doc.id}`))
+        return { ...s, docs: [...s.docs, doc] }
+      })
+      if (pdfs.length) {
+        handoff.files = pdfs
+        go('tools')
+        setTimeout(() => go(pdfs.length > 1 ? 'tool/merge' : 'tool/reader'), 50)
+      }
+    }))
+  }, [loaded, busy, change, go])
   // remember what was opened last for the Home rows
   useEffect(() => {
     const [screen, id] = route.split('/')

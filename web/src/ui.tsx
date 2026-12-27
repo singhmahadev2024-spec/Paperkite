@@ -1,5 +1,6 @@
 import { t } from './i18n'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { inAndroid, saveNative } from './android'
 import type { Page } from './core/library'
 import { BUILT_IN_TEMPLATES, fillTemplate, uniqueName } from './core/naming'
 import { renderPage, toBlob, importImage } from './render'
@@ -66,7 +67,10 @@ export function ImportButton({ label, className, onPages }: { label: string; cla
 }
 
 export function download(name: string, bytes: Uint8Array | Blob, type = 'application/pdf') {
-  const url = URL.createObjectURL(bytes instanceof Blob ? bytes : new Blob([bytes as BlobPart], { type }))
-  Object.assign(document.createElement('a'), { href: url, download: name.replace(/[\\/:*?"<>|]/g, ' ') }).click()
+  const blob = bytes instanceof Blob ? bytes : new Blob([bytes as BlobPart], { type })
+  const safe = name.replace(/[\\/:*?"<>|]/g, ' ')
+  if (inAndroid) return void saveNative(safe, blob)
+  const url = URL.createObjectURL(blob)
+  Object.assign(document.createElement('a'), { href: url, download: safe }).click()
   setTimeout(() => URL.revokeObjectURL(url), 10000)
 }

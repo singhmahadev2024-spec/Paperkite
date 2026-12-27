@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_scan">स्कैन</string>
+    <string name="w_import">आयात</string>
+    <string name="w_qr">QR कोड</string>
+    <string name="w_totext">तस्वीर से टेक्स्ट</string>
+    <string name="w_tools">PDF टूल</string>
+    <string name="w_sign">हस्ताक्षर</string>
+</resources>
