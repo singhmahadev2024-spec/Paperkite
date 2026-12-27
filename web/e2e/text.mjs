@@ -75,7 +75,7 @@ await step('image to text tool', async () => {
 })
 await step('Hindi page, found by Latin spelling', async () => {
   await button('Back').click(); await button('Settings').click()
-  await page.getByLabel('Languages on your pages').selectOption('eng+hin')
+  await page.getByRole('checkbox', { name: /Hindi/ }).check()
   await button('Home').click()
   await page.locator('input[type=file]').setInputFiles([await draw(['मासिक किराया रसीद', 'किराया प्राप्त हुआ'])])
   await page.getByRole('button', { name: 'Page 1', exact: true }).click(); await button('Text').click()

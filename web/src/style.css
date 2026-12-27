@@ -113,3 +113,5 @@ dialog>button,dialog>label{margin-bottom:8px}dialog>button{width:100%}dialog hea
 .placeholder{height:66px;margin:10px 0;border-radius:12px;overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}
 label.button:focus-within{outline:3px solid var(--coral);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));column-gap:12px}
+fieldset small{color:var(--mute)}

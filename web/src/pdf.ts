@@ -1,27 +1,29 @@
 import * as fontkit from 'fontkit'
 import { PDFDocument, PDFHexString, PDFName, PDFOperator, PDFOperatorNames, StandardFonts, rgb, setTextRenderingMode, TextRenderingMode, beginText, endText, popGraphicsState, pushGraphicsState, setFontAndSize, setTextMatrix, showText, type PDFFont, type PDFPage } from '@cantoo/pdf-lib'
 import type { Word } from './core/search'
+import { scriptOf, type Script } from './core/languages'
 import { ID_SIZES, type IdSize } from './core/capture'
 
 export type PdfOptions = { size: 'fit' | 'a4' | 'letter' | 'legal'; orientation: 'auto' | 'portrait' | 'landscape'; margin: number; numbers: boolean; perSheet: 1 | 2; book?: boolean }
 export const DEFAULT_PDF: PdfOptions = { size: 'a4', orientation: 'auto', margin: 24, numbers: false, perSheet: 1 }
 const SIZES = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008] } as const
 
-/** Recognised words for one page image. devanagari is the font used for Hindi. */
-export type TextLayer = { words: Word[][]; devanagari?: Uint8Array }
+/** Recognised words for one page image, with a font for each Indic script among them. */
+export type TextLayer = { words: Word[][]; fonts?: Partial<Record<Script, Uint8Array>> }
+type Fonts = { latin: PDFFont } & Partial<Record<Script, PDFFont>>
 
 /** Lay invisible words over the picture so the PDF can be searched and copied. */
-function drawWords(page: PDFPage, words: Word[], box: { x: number; y: number; width: number; height: number }, fonts: PDFFont[]) {
+function drawWords(page: PDFPage, words: Word[], box: { x: number; y: number; width: number; height: number }, fonts: Fonts) {
   page.pushOperators(setTextRenderingMode(TextRenderingMode.Invisible))
   for (const w of words) {
-    const font = /[\u0900-\u097f]/.test(w.t) ? fonts[1] : fonts[0]
+    const script = scriptOf(w.t), font = script ? fonts[script] : fonts.latin
     if (!font) continue
     try {
       const size = Math.max(1, Math.min(w.h * box.height, w.w * box.width / font.widthOfTextAtSize(w.t, 1)))
       const x = box.x + w.x * box.width, y = box.y + box.height - (w.y + w.h * 0.8) * box.height
-      if (font === fonts[0]) page.drawText(`${w.t} `, { x, y, size, font })
+      if (!script) page.drawText(`${w.t} `, { x, y, size, font })
       else {
-        // Hindi glyphs are stored in drawing order, so also record the text as it reads.
+        // Indic glyphs are stored in drawing order, so also record the text as it reads.
         // The label must open and close inside the text block, or readers misplace the word.
         const glyphs = font.encodeText(w.t)
         page.pushOperators(
@@ -41,10 +43,10 @@ export async function buildPdf(jpegs: Uint8Array[], options: PdfOptions, text?: 
   const o: PdfOptions = options.book ? { ...options, perSheet: 2, orientation: 'landscape', size: options.size === 'fit' ? 'a4' : options.size } : options
   const pdf = await PDFDocument.create()
   const font = await pdf.embedFont(StandardFonts.Helvetica)
-  const fonts = [font]
-  if (text?.devanagari) {
+  const fonts: Fonts = { latin: font }
+  if (text?.fonts) {
     pdf.registerFontkit(fontkit as unknown as Parameters<PDFDocument['registerFontkit']>[0])
-    fonts.push(await pdf.embedFont(text.devanagari))
+    for (const [script, bytes] of Object.entries(text.fonts)) fonts[script as Script] = await pdf.embedFont(bytes)
   }
   for (let i = 0; i < jpegs.length; i += o.perSheet) {
     const images = await Promise.all(jpegs.slice(i, i + o.perSheet).map(b => pdf.embedJpg(b)))

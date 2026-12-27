@@ -16,7 +16,7 @@ export const TOPICS: Topic[] = [
   t('Organising', 'names', 'Names and templates', 'Set the default name in Settings using placeholders such as {date} or {n}.', 'Rename can suggest a name from the heading on the page.'),
   t('Organising', 'trash', 'Recover deleted documents', 'Open Settings, then Recently deleted. Documents stay there for 30 days.'),
   t('Search and text', 'search', 'Search', 'Search looks at names, tags and the words on your pages.', 'Use "quotes" for an exact phrase and -word to leave a word out.'),
-  t('Search and text', 'text', 'Copy text from a page', 'Open a page and tap Text. You can copy, share or correct it.', 'Choose your page languages in Settings. English and Hindi are available.'),
+  t('Search and text', 'text', 'Copy text from a page', 'Open a page and tap Text. You can copy, share or correct it.', 'Choose your page languages in Settings. English, nine Indian languages, Spanish, French and German are available.'),
   t('PDF', 'export', 'Export a PDF', 'Open a document and tap Export PDF. Choose size, orientation, margins and page numbers.', 'Searchable text lets PDF readers find and copy words. Recognition can be wrong, so check important figures.'),
   t('PDF', 'tools', 'PDF tools', 'Tools can read, merge, split, compress, watermark, convert to images and sign PDFs.', 'Results are new copies. Your original is not changed.'),
   t('PDF', 'password', 'Password protection', 'Add a password in Tools, Password, or when exporting. Paperkite uses AES-256.', 'A forgotten password cannot be recovered.'),
@@ -40,5 +40,5 @@ export const TERMS = [
 ]
 export const LICENSES = [
   ['React', 'MIT'], ['@cantoo/pdf-lib', 'MIT'], ['PDF.js', 'Apache-2.0'], ['fflate', 'MIT'], ['fontkit', 'MIT'],
-  ['Tesseract.js and Tesseract language data', 'Apache-2.0'], ['zxing-wasm (includes ZXing-C++)', 'MIT and Apache-2.0'], ['Noto Sans Devanagari', 'SIL Open Font License 1.1'],
+  ['Tesseract.js and Tesseract language data', 'Apache-2.0'], ['zxing-wasm (includes ZXing-C++)', 'MIT and Apache-2.0'], ['Noto Sans fonts for nine Indian scripts', 'SIL Open Font License 1.1'],
 ] as const

@@ -45,12 +45,12 @@ License for new code: **Apache-2.0**.
 - [x] W [ ] A  Crop with four handles, detect, rotate, reset; non-destructive edits
 - [x] W [ ] A  Ten filters, intensity and adjustments, compare, apply to all *(first versions; quality needs tuning on real photos)*
 ### Export and PDF tools
-- [x] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(searchable layer covers English and Hindi)*
+- [x] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(Indic text is stored as ActualText: readers that ignore it, including PDF.js, will not find those words)*
 - [x] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
 - [x] W [ ] A  Signatures and initials (draw, import), date / text / checkbox marks
 ### Text, search, QR
-- [~] W [ ] A  On-device OCR, text and on-page views, edit, copy, image to text *(English and Hindi only; more languages and the Indra option to add)*
-- [~] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers Devanagari only)*
+- [~] W [ ] A  On-device OCR, text and on-page views, edit, copy, image to text *(web: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Spanish, French, German; checked on clean printed samples only; more languages and the Indra option to add)*
+- [~] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers the nine Indic scripts above, with a simple letter-by-letter spelling)*
 - [x] W [ ] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
 ### App
 - [~] W [ ] A  Theme and pure black, helper settings, language, storage, clear data *(web: English and Hindi; Hindi wording not yet reviewed by a native speaker; 25 languages in the reference, so more to add)*

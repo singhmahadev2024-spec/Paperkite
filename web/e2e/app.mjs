@@ -24,7 +24,7 @@ await step('favourite tools follow use', async () => {
   if (first !== 'Split') throw new Error(`expected Split first, got ${first}`)
 })
 await step('searchable PDF from a scanned page, English and Hindi', async () => {
-  await nav('Settings').click(); await page.getByLabel('Languages on your pages').selectOption('eng+hin'); await nav('Home').click()
+  await nav('Settings').click(); await page.getByRole('checkbox', { name: /Hindi/ }).check(); await nav('Home').click()
   const jpg = await page.evaluate(() => {
     const c = Object.assign(document.createElement('canvas'), { width: 1000, height: 1300 }), x = c.getContext('2d')
     x.fillStyle = '#333'; x.fillRect(0, 0, 1000, 1300); x.fillStyle = '#f4f1e8'; x.fillRect(80, 80, 840, 1140)
@@ -42,7 +42,7 @@ await step('searchable PDF from a scanned page, English and Hindi', async () => 
 await step('help, legal, feedback', async () => {
   await nav('Settings').click(); await button('Help').click()
   await page.getByLabel('Search help').fill('password'); await button('Password protection').click(); await page.getByText('AES-256', { exact: false }).waitFor()
-  await nav('Settings').click(); await button('Licenses').click(); await page.getByText('Noto Sans Devanagari', { exact: false }).waitFor()
+  await nav('Settings').click(); await button('Licenses').click(); await page.getByText('Noto Sans fonts for nine Indian scripts', { exact: false }).waitFor()
   await nav('Settings').click(); await button('Send feedback').click(); await page.getByLabel('Message').fill('Nice'); await button('Share message').waitFor()
 })
 await step('wide screen uses a sidebar', async () => {

@@ -16,20 +16,32 @@ export const textKey = (p: Page, langs: string) => `${p.imageId}|${p.turns}|${p.
 
 export const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
-const VOWELS: Record<string, string> = { अ: 'a', आ: 'a', इ: 'i', ई: 'i', उ: 'u', ऊ: 'u', ऋ: 'ri', ए: 'e', ऐ: 'ai', ओ: 'o', औ: 'au' }
-const SIGNS: Record<string, string> = { 'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au' }
-const CONSONANTS: Record<string, string> = Object.fromEntries('क:k ख:kh ग:g घ:gh ङ:n च:ch छ:chh ज:j झ:jh ञ:n ट:t ठ:th ड:d ढ:dh ण:n त:t थ:th द:d ध:dh न:n प:p फ:ph ब:b भ:bh म:m य:y र:r ल:l व:v श:sh ष:sh स:s ह:h'.split(' ').map(p => p.split(':')))
+// Indic Unicode blocks share one layout, so a character is looked up by its Devanagari twin.
+const VOWELS: Record<string, string> = { अ: 'a', आ: 'a', इ: 'i', ई: 'i', उ: 'u', ऊ: 'u', ऋ: 'ri', ऍ: 'e', ऎ: 'e', ए: 'e', ऐ: 'ai', ऑ: 'o', ऒ: 'o', ओ: 'o', औ: 'au' }
+const SIGNS: Record<string, string> = { 'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ri', 'ॅ': 'e', 'ॆ': 'e', 'े': 'e', 'ै': 'ai', 'ॉ': 'o', 'ॊ': 'o', 'ो': 'o', 'ौ': 'au' }
+const CONSONANTS: Record<string, string> = Object.fromEntries('क:k ख:kh ग:g घ:gh ङ:n च:ch छ:chh ज:j झ:jh ञ:n ट:t ठ:th ड:d ढ:dh ण:n त:t थ:th द:d ध:dh न:n ऩ:n प:p फ:ph ब:b भ:bh म:m य:y र:r ऱ:r ल:l ळ:l ऴ:zh व:v श:sh ष:sh स:s ह:h'.split(' ').map(p => p.split(':')))
+// letters with no twin: Bengali khanda ta, Gurmukhi tippi and addak, Malayalam chillu forms
+const OWN: Record<string, string> = { 'ৎ': 't', 'ੰ': 'n', 'ੱ': '', 'ൺ': 'n', 'ൻ': 'n', 'ർ': 'r', 'ൽ': 'l', 'ൾ': 'l', 'ൿ': 'k' }
 
-/** Devanagari to casual Latin spelling, so "kiraya" finds किराया. */
+/** Indic text to casual Latin spelling, so "kiraya" finds किराया. */
 export function romanize(s: string) {
-  const chars = [...s.normalize('NFD').replace(/\u093c/g, '')]
+  // NFC keeps two-part vowel signs together; nukta dots are dropped
+  const chars = [...s.normalize('NFC').replace(/[\u093c\u09bc\u0a3c\u0abc\u0b3c\u0cbc]/g, '')]
+  const twin = (c: string | undefined) => {
+    const n = c?.codePointAt(0) ?? 0
+    return n >= 0x900 && n < 0xd80 ? String.fromCharCode(0x900 + n % 128) : ''
+  }
   let out = ''
   chars.forEach((c, i) => {
-    if (c in CONSONANTS) {
-      const next = chars[i + 1]
-      const atEnd = !next || !/[\u0900-\u097f]/.test(next)
-      out += CONSONANTS[c] + (next in SIGNS || next === '\u094d' || atEnd ? '' : 'a')
-    } else out += VOWELS[c] ?? SIGNS[c] ?? (c === 'ं' || c === 'ँ' ? 'n' : c === 'ः' ? 'h' : c === '\u094d' ? '' : c)
+    const d = twin(c)
+    if (c in OWN) out += OWN[c]
+    else if (!d) out += c
+    else if (d in CONSONANTS) {
+      const next = twin(chars[i + 1])
+      // northern scripts drop the last inherent vowel; southern ones say it
+      const dropped = !next && c.codePointAt(0)! < 0xb00
+      out += CONSONANTS[d] + (next in SIGNS || next === '\u094d' || dropped ? '' : 'a')
+    } else out += VOWELS[d] ?? SIGNS[d] ?? (d === 'ं' || d === 'ँ' ? 'n' : d === 'ः' ? 'h' : d === '\u094d' ? '' : c)
   })
   return out
 }

@@ -1,6 +1,7 @@
 import { t } from './i18n'
 import { useEffect, useState } from 'react'
 import { TRASH_DAYS } from './core/library'
+import { OCR_LANGUAGES, toggleLanguage } from './core/languages'
 import { fillTemplate } from './core/naming'
 import { clearImages, emptyState, type Settings as S } from './db'
 import { patchDoc, useStore } from './store'
@@ -36,8 +37,11 @@ export function Settings() {
     <label className="check"><input type="checkbox" checked={settings.kit} onChange={e => set({ kit: e.target.checked })} />{" "}{t("Show Kit")}</label>
     <label className="check"><input type="checkbox" checked={settings.tips} onChange={e => set({ tips: e.target.checked })} />{" "}{t("Daily tip on Home")}</label>
     <h2>{t("Text recognition")}</h2>
-    <label>{t("Languages on your pages")}<select value={settings.ocr} onChange={e => set({ ocr: e.target.value })}>
-      <option value="eng">{t("English")}</option><option value="hin">{t("Hindi")}</option><option value="eng+hin">{t("English and Hindi")}</option></select></label>
+    <fieldset><legend>{t("Languages on your pages")}</legend>
+      {OCR_LANGUAGES.map(l => <label className="check" key={l.id}><input type="checkbox" checked={settings.ocr.split('+').includes(l.id)} onChange={() => set({ ocr: toggleLanguage(settings.ocr, l.id) })} />
+        <span lang={l.code}>{l.native}</span>{l.native !== t(l.name) && <small>{t(l.name)}</small>}</label>)}
+    </fieldset>
+    <p>{t("Choose only the ones you need: each one makes reading slower.")}</p>
     <p>{t("Pages are read on this device. Changing the language reads them again.")}</p>
     <h2>{t("Naming templates")}</h2>
     <p>{t("Use {0}.", '{date} {time} {datetime} {iso} {year} {month} {day} {weekday} {n}')}</p>

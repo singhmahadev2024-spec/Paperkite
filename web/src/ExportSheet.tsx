@@ -4,6 +4,7 @@ import { zipSync } from 'fflate'
 import { textKey, type Word } from './core/search'
 import { readPage } from './ocr'
 import { protect } from './pdftools'
+import { scriptOf } from './core/languages'
 import type { Doc, Page } from './core/library'
 import { buildIdSheet, buildPdf, DEFAULT_PDF, type PdfOptions, type TextLayer } from './pdf'
 import { renderPage, toBlob } from './render'
@@ -23,8 +24,10 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     if (searchable && !(idCard && realSize)) {
       const langs = state.settings.ocr, words: Word[][] = []
       for (const p of pages) words.push((p.text?.key === textKey(p, langs) ? p.text : await readPage(p, langs)).words)
-      const hindi = words.some(list => list.some(w => /[\u0900-\u097f]/.test(w.t)))
-      text = { words, devanagari: hindi ? new Uint8Array(await (await fetch(new URL('ocr/devanagari.ttf', document.baseURI))).arrayBuffer()) : undefined }
+      const fonts: TextLayer['fonts'] = {}
+      for (const script of new Set(words.flat().map(w => scriptOf(w.t))))
+        if (script) fonts[script] = new Uint8Array(await (await fetch(new URL(`ocr/${script}.ttf`, document.baseURI))).arrayBuffer())
+      text = { words, fonts }
     }
     const plain = idCard && realSize ? await buildIdSheet(jpegs, idCard.size, idCard.portrait) : await buildPdf(jpegs, o, text)
     const bytes = password ? await protect(plain, password, false) : plain
