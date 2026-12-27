@@ -1,0 +1,107 @@
+package app.paperkite.nativeapp
+
+import android.app.Application
+import android.net.Uri
+import android.widget.Toast
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import app.paperkite.nativeapp.core.Doc
+import app.paperkite.nativeapp.core.Mode
+import app.paperkite.nativeapp.core.Page
+import app.paperkite.nativeapp.core.idAspect
+import app.paperkite.nativeapp.core.scanName
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.UUID
+
+sealed interface Screen {
+    data object Home : Screen
+    data object Scan : Screen
+    data class Document(val id: String) : Screen
+    data class Editor(val doc: String, val page: String) : Screen
+}
+
+class AppModel(app: Application) : AndroidViewModel(app) {
+    val store = Store(app)
+    val images = Images(app, store.images)
+    val stack = mutableStateListOf<Screen>(Screen.Home)
+    var busy by mutableStateOf(false)
+        private set
+
+    fun go(screen: Screen) { stack.add(screen) }
+    fun back() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
+    fun toast(text: Int) = Toast.makeText(getApplication(), text, Toast.LENGTH_SHORT).show()
+
+    /** Run slow work off the main thread while the screen shows that it is busy. */
+    fun <T> run(failure: Int, work: () -> T, done: (T) -> Unit) {
+        busy = true
+        viewModelScope.launch {
+            try {
+                done(withContext(Dispatchers.Default) { work() })
+            } catch (e: Exception) {
+                toast(failure)
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    fun import(uris: List<Uri>, use: (List<Page>) -> Unit) {
+        if (uris.isEmpty()) return
+        run(R.string.import_failed, {
+            uris.take(50).mapNotNull { runCatching { images.import(it) }.getOrNull() }
+        }) { pages ->
+            if (pages.size < minOf(uris.size, 50)) toast(R.string.import_failed)
+            if (pages.isNotEmpty()) use(pages)
+        }
+    }
+
+    fun newDoc(pages: List<Page>): Doc {
+        val now = System.currentTimeMillis()
+        val name = scanName(getApplication<Application>().getString(R.string.scan_name), now, store.library.docs.map { it.name })
+        return Doc(UUID.randomUUID().toString(), name, pages, now)
+    }
+
+    fun addDoc(doc: Doc) = store.change { it.copy(docs = listOf(doc) + it.docs) }
+
+    fun startScan(into: String?) {
+        // an unfinished scan is resumed rather than lost
+        store.change { l -> if (l.draft.pages.isEmpty()) l.copy(draft = l.draft.copy(into = into)) else l }
+        go(Screen.Scan)
+    }
+
+    /** Cards keep their true shape and are not filtered. */
+    fun addToDraft(pages: List<Page>, replaceAt: Int? = null, replaceCount: Int = 1) = store.change { l ->
+        val d = l.draft
+        val made = if (d.mode == Mode.IdCard) pages.map { it.copy(filter = app.paperkite.nativeapp.core.Filter.Original, aspect = idAspect(d.idSize, d.portrait)) } else pages
+        val all = if (replaceAt == null) d.pages + made else d.pages.take(replaceAt) + made + d.pages.drop(replaceAt + replaceCount)
+        l.copy(draft = d.copy(pages = all))
+    }
+
+    fun finishScan() {
+        val draft = store.library.draft
+        if (draft.pages.isEmpty()) return
+        val existing = draft.into?.let(store::doc)
+        val extra: (Doc) -> Doc = {
+            when (draft.mode) {
+                Mode.IdCard -> it.copy(idSize = draft.idSize, idPortrait = draft.portrait)
+                Mode.Book -> it.copy(book = true)
+                Mode.Document -> it
+            }
+        }
+        val id = if (existing != null) {
+            store.update(existing.id) { extra(it.copy(pages = it.pages + draft.pages)) }
+            existing.id
+        } else {
+            extra(newDoc(draft.pages)).also(::addDoc).id
+        }
+        store.change { it.copy(draft = app.paperkite.nativeapp.core.Draft()) }
+        stack.removeAll { it != Screen.Home }
+        go(Screen.Document(id))
+    }
+}

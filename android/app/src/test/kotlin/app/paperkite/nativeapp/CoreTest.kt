@@ -1,0 +1,84 @@
+package app.paperkite.nativeapp
+
+import app.paperkite.nativeapp.core.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+private fun grey(v: Int) = (255 shl 24) or (v shl 16) or (v shl 8) or v
+private fun flat(v: Int, size: Int = 1600) = IntArray(size) { grey(v) }
+private fun checker() = IntArray(1600) { grey(if ((it + it / 40) % 2 == 1) 80 else 200) }
+
+class CoreTest {
+    @Test fun findsABrightSheetOnADarkDesk() {
+        val px = IntArray(100 * 100) { grey(if (it % 100 in 20..79 && it / 100 in 10..89) 230 else 30) }
+        val q = detectQuad(px, 100, 100)
+        assertNotNull(q)
+        assertEquals(0.2, q!![0].x, 0.01)
+        assertEquals(0.9, q[2].y, 0.01)
+        assertNull(detectQuad(flat(50), 40, 40))
+    }
+
+    @Test fun mapsCornersAndRotates() {
+        val q = listOf(Point(10.0, 20.0), Point(90.0, 25.0), Point(80.0, 120.0), Point(15.0, 110.0))
+        val m = homography(50.0, 60.0, q)
+        assertEquals(q[2].x, m.map(50.0, 60.0).x, 1e-6)
+        assertEquals(q[3].y, m.map(0.0, 60.0).y, 1e-6)
+        assertEquals(fullQuad(), rotateQuad(fullQuad(), 1))
+        assertEquals(q, rotateQuad(rotateQuad(q, 1), -1).map { Point(Math.round(it.x * 1e6) / 1e6, Math.round(it.y * 1e6) / 1e6) })
+    }
+
+    @Test fun spotsBadFrames() {
+        assertTrue(quality(flat(20), 40, 40).let { it.dark && it.blurry })
+        assertEquals(Quality(dark = false, blurry = false, glare = false), quality(checker(), 40, 40))
+        assertTrue(quality(flat(255), 40, 40).glare)
+    }
+
+    @Test fun autoCaptureFiresOnce() {
+        val q = fullQuad()
+        val a = signature(checker(), 40, 40)
+        var r = step(Auto(), q, a, true, 0)
+        r = step(r.auto, q, a, true, HOLD_MS / 2)
+        assertEquals(0.5f, r.progress, 0.01f)
+        r = step(r.auto, q, a, true, HOLD_MS)
+        assertTrue(r.fire)
+        r = step(r.auto, q, a, true, HOLD_MS * 3)
+        assertTrue(!r.fire && r.progress == 0f)
+        val b = signature(flat(120), 40, 40)
+        r = step(r.auto, q, b, true, HOLD_MS * 4)
+        assertTrue(step(r.auto, q, b, true, HOLD_MS * 5).fire)
+    }
+
+    @Test fun filtersChangePixels() {
+        val bw = checker()
+        applyFilter(bw, 40, 40, Filter.Bw, Adjust())
+        assertTrue(bw.all { it == grey(0) || it == grey(255) })
+        val same = checker()
+        applyFilter(same, 40, 40, Filter.Original, Adjust())
+        assertTrue(same.contentEquals(checker()))
+        val bright = flat(100)
+        applyFilter(bright, 40, 40, Filter.Original, Adjust(brightness = 20))
+        assertEquals(grey(120), bright[0])
+    }
+
+    @Test fun booksNamesAndOrder() {
+        assertEquals(0.5, splitBook(fullQuad()).first[1].x, 1e-9)
+        assertEquals("a (2)", uniqueName("a", listOf("A")))
+        assertEquals(listOf(2, 1, 3), listOf(1, 2, 3).moved(0, 1))
+    }
+
+    private val jpeg = Jpeg(byteArrayOf(-1, -40, -1, -39), 300, 400)
+    private fun String.count(what: String) = windowed(what.length).count { it == what }
+
+    @Test fun writesOnePageEachOrTwoPerSheet() {
+        val three = listOf(jpeg, jpeg, jpeg)
+        fun pages(bytes: ByteArray) = String(bytes, Charsets.ISO_8859_1).count("/Type /Page ")
+        assertEquals(3, pages(buildPdf(three)))
+        assertEquals(2, pages(buildPdf(three, PdfOptions(perSheet = 2))))
+        assertEquals(2, pages(buildPdf(three, PdfOptions(book = true))))
+        assertEquals(2, pages(buildIdSheet(three, IdSize.Id1, false)))
+        assertTrue(String(buildPdf(three), Charsets.ISO_8859_1).startsWith("%PDF-"))
+    }
+}

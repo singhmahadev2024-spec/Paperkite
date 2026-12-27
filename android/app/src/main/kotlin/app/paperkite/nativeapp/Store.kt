@@ -1,0 +1,110 @@
+package app.paperkite.nativeapp
+
+import android.content.Context
+import android.util.AtomicFile
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.paperkite.nativeapp.core.Adjust
+import app.paperkite.nativeapp.core.Doc
+import app.paperkite.nativeapp.core.Draft
+import app.paperkite.nativeapp.core.Filter
+import app.paperkite.nativeapp.core.IdSize
+import app.paperkite.nativeapp.core.Mode
+import app.paperkite.nativeapp.core.Page
+import app.paperkite.nativeapp.core.Point
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.Executors
+
+data class Settings(val autoCapture: Boolean = true, val grid: Boolean = false)
+data class Library(val docs: List<Doc> = emptyList(), val draft: Draft = Draft(), val settings: Settings = Settings())
+
+/** Everything the app remembers, kept in one JSON file beside a folder of photos. */
+class Store(context: Context) {
+    val images = File(context.filesDir, "images").apply { mkdirs() }
+    private val file = AtomicFile(File(context.filesDir, "library.json"))
+    private val writer = Executors.newSingleThreadExecutor()
+
+    var library by mutableStateOf(load())
+        private set
+
+    init { collectGarbage() }
+
+    fun change(edit: (Library) -> Library) {
+        val next = edit(library)
+        library = next
+        writer.execute {
+            val out = file.startWrite()
+            try {
+                out.write(encode(next).toString().toByteArray())
+                file.finishWrite(out)
+            } catch (e: Exception) {
+                file.failWrite(out)
+            }
+        }
+    }
+
+    fun doc(id: String) = library.docs.firstOrNull { it.id == id }
+
+    fun update(id: String, edit: (Doc) -> Doc) = change { l ->
+        l.copy(docs = l.docs.map { if (it.id == id) edit(it).copy(updated = System.currentTimeMillis()) else it })
+    }
+
+    /** Photos that no document or unfinished scan refers to. */
+    private fun collectGarbage() {
+        val used = (library.docs.flatMap { it.pages } + library.draft.pages).map { it.image }.toSet()
+        images.listFiles()?.filter { it.name !in used }?.forEach { it.delete() }
+    }
+
+    private fun load(): Library = try {
+        decode(JSONObject(String(file.readFully())))
+    } catch (e: java.io.FileNotFoundException) {
+        Library()
+    }
+
+    private fun <T> JSONArray.list(item: (JSONObject) -> T) = List(length()) { item(getJSONObject(it)) }
+
+    private fun encode(p: Page) = JSONObject()
+        .put("id", p.id).put("image", p.image).put("turns", p.turns).put("filter", p.filter.name).put("review", p.needsReview)
+        .put("aspect", p.aspect ?: 0.0)
+        .put("quad", JSONArray(p.quad.flatMap { listOf(it.x, it.y) }))
+        .put("adjust", JSONArray(listOf(p.adjust.intensity, p.adjust.brightness, p.adjust.contrast, p.adjust.saturation, p.adjust.sharpness)))
+
+    private fun page(o: JSONObject): Page {
+        val q = o.getJSONArray("quad")
+        val a = o.getJSONArray("adjust")
+        return Page(
+            o.getString("id"), o.getString("image"), List(4) { Point(q.getDouble(it * 2), q.getDouble(it * 2 + 1)) },
+            o.getInt("turns"), Filter.valueOf(o.getString("filter")), Adjust(a.getInt(0), a.getInt(1), a.getInt(2), a.getInt(3), a.getInt(4)),
+            o.getDouble("aspect").takeIf { it > 0 }, o.getBoolean("review"),
+        )
+    }
+
+    private fun encode(l: Library) = JSONObject()
+        .put("docs", JSONArray(l.docs.map { d ->
+            JSONObject().put("id", d.id).put("name", d.name).put("updated", d.updated).put("idSize", d.idSize?.name ?: "")
+                .put("idPortrait", d.idPortrait).put("book", d.book).put("pages", JSONArray(d.pages.map(::encode)))
+        }))
+        .put("draft", JSONObject().put("mode", l.draft.mode.name).put("idSize", l.draft.idSize.name).put("portrait", l.draft.portrait)
+            .put("into", l.draft.into ?: "").put("pages", JSONArray(l.draft.pages.map(::encode))))
+        .put("auto", l.settings.autoCapture).put("grid", l.settings.grid)
+
+    private fun decode(o: JSONObject): Library {
+        val draft = o.getJSONObject("draft")
+        return Library(
+            o.getJSONArray("docs").list { d ->
+                Doc(
+                    d.getString("id"), d.getString("name"), d.getJSONArray("pages").list(::page), d.getLong("updated"),
+                    d.getString("idSize").takeIf { it.isNotEmpty() }?.let(IdSize::valueOf), d.getBoolean("idPortrait"), d.getBoolean("book"),
+                )
+            },
+            Draft(
+                draft.getJSONArray("pages").list(::page), Mode.valueOf(draft.getString("mode")), IdSize.valueOf(draft.getString("idSize")),
+                draft.getBoolean("portrait"), draft.getString("into").takeIf { it.isNotEmpty() },
+            ),
+            Settings(o.getBoolean("auto"), o.getBoolean("grid")),
+        )
+    }
+}
