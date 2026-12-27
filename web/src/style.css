@@ -111,3 +111,5 @@ h2.small{font-size:1rem;margin:16px 0 0;color:var(--mute)}
 dialog>button,dialog>label{margin-bottom:8px}dialog>button{width:100%}dialog header button{width:auto}
 .found{position:absolute;background:#ff6b4a55;border:1px solid var(--coral)}
 .placeholder{height:66px;margin:10px 0;border-radius:12px;overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%)}
+label.button:focus-within{outline:3px solid var(--coral);outline-offset:2px}

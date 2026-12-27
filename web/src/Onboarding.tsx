@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useState } from 'react'
 import { Kit } from './Kit'
 import { useStore } from './store'
@@ -15,9 +16,9 @@ export function Onboarding() {
   const done = () => change(s => ({ ...s, settings: { ...s.settings, onboarded: true } }))
   return <main className="onboarding">
     <Kit size={140} />
-    <h1>{SLIDES[i][0]}</h1><p>{SLIDES[i][1]}</p>
-    <p aria-label={`Step ${i + 1} of ${SLIDES.length}`}>{SLIDES.map((_, k) => k === i ? '●' : '○').join(' ')}</p>
-    <div className="actions"><button onClick={done}>Skip</button>{i > 0 && <button onClick={() => setI(i - 1)}>Back</button>}
-      <button className="primary" onClick={() => i === SLIDES.length - 1 ? done() : setI(i + 1)}>{i === SLIDES.length - 1 ? 'Get started' : 'Next'}</button></div>
+    <h1>{t(SLIDES[i][0])}</h1><p>{t(SLIDES[i][1])}</p>
+    <p aria-label={t("Step {0} of {1}", i + 1, SLIDES.length)}>{SLIDES.map((_, k) => k === i ? '●' : '○').join(' ')}</p>
+    <div className="actions"><button onClick={done}>{t("Skip")}</button>{i > 0 && <button onClick={() => setI(i - 1)}>{t("Back")}</button>}
+      <button className="primary" onClick={() => i === SLIDES.length - 1 ? done() : setI(i + 1)}>{i === SLIDES.length - 1 ? t("Get started") : t("Next")}</button></div>
   </main>
 }

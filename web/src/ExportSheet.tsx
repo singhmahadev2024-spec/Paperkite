@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useState } from 'react'
 import { zipSync } from 'fflate'
 import { textKey, type Word } from './core/search'
@@ -15,7 +16,7 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
   const [o, setO] = useState<PdfOptions>({ ...DEFAULT_PDF, book })
   const [password, setPassword] = useState(''), [realSize, setRealSize] = useState(!!idCard)
   const set = (patch: Partial<PdfOptions>) => setO({ ...o, ...patch })
-  const save = (share: boolean) => busy('Making the PDF', async () => {
+  const save = (share: boolean) => busy(t("Making the PDF"), async () => {
     const jpegs: Uint8Array[] = []
     for (const p of pages) jpegs.push(new Uint8Array(await (await toBlob(await renderPage(p, 2000))).arrayBuffer()))
     let text: TextLayer | undefined
@@ -32,27 +33,27 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     else download(file.name, bytes)
     onClose()
   })
-  const zip = () => busy('Making the ZIP', async () => {
+  const zip = () => busy(t("Making the ZIP"), async () => {
     const files: Record<string, Uint8Array> = {}
     for (const [i, p] of pages.entries()) files[`page-${String(i + 1).padStart(3, '0')}.jpg`] = new Uint8Array(await (await toBlob(await renderPage(p, 2480))).arrayBuffer())
     download(`${name}.zip`, zipSync(files, { level: 0 }), 'application/zip')
     onClose()
   })
-  return <Sheet title="Export PDF" onClose={onClose}>
-    {idCard && <label className="check"><input type="checkbox" checked={realSize} onChange={e => setRealSize(e.target.checked)} /> Front and back on one A4 sheet at real size</label>}
+  return <Sheet title={t("Export PDF")} onClose={onClose}>
+    {idCard && <label className="check"><input type="checkbox" checked={realSize} onChange={e => setRealSize(e.target.checked)} />{" "}{t("Front and back on one A4 sheet at real size")}</label>}
     {!(idCard && realSize) && <>
-    <label className="check"><input type="checkbox" checked={!!o.book} onChange={e => set({ book: e.target.checked })} /> Book layout: facing pages side by side</label>
-    <label>Page size<select value={o.size} onChange={e => set({ size: e.target.value as PdfOptions['size'] })}>
-      <option value="a4">A4</option><option value="letter">Letter</option><option value="legal">Legal</option><option value="fit">Fit to page image</option></select></label>
-    {!o.book && <label>Orientation<select value={o.orientation} onChange={e => set({ orientation: e.target.value as PdfOptions['orientation'] })}>
-      <option value="auto">Automatic</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>}
-    {!o.book && <label>Pages per sheet<select value={o.perSheet} onChange={e => set({ perSheet: Number(e.target.value) as 1 | 2 })}>
-      <option value={1}>One</option><option value={2}>Two</option></select></label>}
-    <label>Margin: {o.margin} pt<input type="range" min={0} max={72} value={o.margin} onChange={e => set({ margin: Number(e.target.value) })} /></label>
-    <label className="check"><input type="checkbox" checked={o.numbers} onChange={e => set({ numbers: e.target.checked })} /> Page numbers</label>
-    <label className="check"><input type="checkbox" checked={searchable} onChange={e => setSearchable(e.target.checked)} /> Searchable text (you can find and copy words)</label>
+    <label className="check"><input type="checkbox" checked={!!o.book} onChange={e => set({ book: e.target.checked })} />{" "}{t("Book layout: facing pages side by side")}</label>
+    <label>{t("Page size")}<select value={o.size} onChange={e => set({ size: e.target.value as PdfOptions['size'] })}>
+      <option value="a4">A4</option><option value="letter">{t("Letter")}</option><option value="legal">{t("Legal")}</option><option value="fit">{t("Fit to page image")}</option></select></label>
+    {!o.book && <label>{t("Orientation")}<select value={o.orientation} onChange={e => set({ orientation: e.target.value as PdfOptions['orientation'] })}>
+      <option value="auto">{t("Automatic")}</option><option value="portrait">{t("Portrait")}</option><option value="landscape">{t("Landscape")}</option></select></label>}
+    {!o.book && <label>{t("Pages per sheet")}<select value={o.perSheet} onChange={e => set({ perSheet: Number(e.target.value) as 1 | 2 })}>
+      <option value={1}>{t("One")}</option><option value={2}>{t("Two")}</option></select></label>}
+    <label>{t("Margin: {0} pt", o.margin)}<input type="range" min={0} max={72} value={o.margin} onChange={e => set({ margin: Number(e.target.value) })} /></label>
+    <label className="check"><input type="checkbox" checked={o.numbers} onChange={e => set({ numbers: e.target.checked })} />{" "}{t("Page numbers")}</label>
+    <label className="check"><input type="checkbox" checked={searchable} onChange={e => setSearchable(e.target.checked)} />{" "}{t("Searchable text (you can find and copy words)")}</label>
     </>}
-    <label>Open password (optional)<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
-    <div className="row"><button onClick={zip}>Save images ZIP</button><button className="primary" onClick={() => save(false)}>Save PDF</button><button onClick={() => save(true)}>Share PDF</button></div>
+    <label>{t("Open password (optional)")}<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
+    <div className="row"><button onClick={zip}>{t("Save images ZIP")}</button><button className="primary" onClick={() => save(false)}>{t("Save PDF")}</button><button onClick={() => save(true)}>{t("Share PDF")}</button></div>
   </Sheet>
 }

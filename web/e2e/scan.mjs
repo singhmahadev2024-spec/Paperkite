@@ -31,6 +31,11 @@ await step('manual capture, retake, remove', async () => {
   await button('Remove page 2').click(); await count(1)
 })
 await step('unfinished scan survives a reload', async () => {
+  // saving is asynchronous: reload only once the removal has reached storage
+  await page.waitForFunction(() => new Promise(done => {
+    const r = indexedDB.open('paperkite')
+    r.onsuccess = () => { const g = r.result.transaction('state').objectStore('state').get('main'); g.onsuccess = () => { r.result.close(); done(g.result.draft?.pages.length === 1) } }
+  }))
   await page.reload(); await page.locator('.strip li').waitFor(); await count(1)
   await page.getByRole('button', { name: 'Done (1 page)' }).click(); await page.getByRole('img', { name: 'Page 1' }).waitFor()
 })

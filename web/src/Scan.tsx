@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ID_SIZES, idAspect, quality, signature, splitBook, startAuto, step, type IdSize, type Mode, type Quality } from './core/capture'
 import { detectQuad, type Quad } from './core/geometry'
@@ -42,7 +43,7 @@ export function Scan({ docId }: { docId: string }) {
       setDraft(d => ({ ...d, pages: retake === null ? [...d.pages, ...made] : [...d.pages.slice(0, retake), ...made, ...d.pages.slice(retake + count)] }))
       setRetake(null)
       navigator.vibrate?.(40)
-    } catch { setError('Could not save that photo. Free some space and try again.') } finally { shooting.current = false }
+    } catch { setError(t("Could not save that photo. Free some space and try again.")) } finally { shooting.current = false }
   }
   live.current.capture = capture
   live.current.on = camera.auto
@@ -71,7 +72,7 @@ export function Scan({ docId }: { docId: string }) {
       setError(''); track.current = s.getVideoTracks()[0]
       setTorch((track.current.getCapabilities?.() as { torch?: boolean } | undefined)?.torch ? false : null)
       video.current!.srcObject = s; video.current!.play().catch(() => {}); frame()
-    }).catch((e: Error) => setError(e?.name === 'NotAllowedError' ? 'Camera access is off. Allow it for this site in your browser settings, then try again. You can also import photos.' : 'No camera is available here. You can import photos instead.'))
+    }).catch((e: Error) => setError(e?.name === 'NotAllowedError' ? t("Camera access is off. Allow it for this site in your browser settings, then try again. You can also import photos.") : t("No camera is available here. You can import photos instead.")))
     return () => { running = false; clearTimeout(timer); stream?.getTracks().forEach(t => t.stop()) }
   }, [attempt])
 
@@ -92,19 +93,19 @@ export function Scan({ docId }: { docId: string }) {
     change(s => ({ ...s, draft: null, docs: existing ? s.docs.map(d => d.id === doc.id ? doc : d) : [...s.docs, doc] }))
     go(`doc/${doc.id}`)
   }
-  const discard = () => { if (!draft.pages.length || confirm('Discard the pages in this scan?')) { change(s => ({ ...s, draft: null })); go(docId ? `doc/${docId}` : '') } }
+  const discard = () => { if (!draft.pages.length || confirm(t("Discard the pages in this scan?"))) { change(s => ({ ...s, draft: null })); go(docId ? `doc/${docId}` : '') } }
 
-  const hint = full ? 'Both sides captured. Tap Done.' : error ? '' : warn.dark ? 'Too dark. Add light or use the torch.' : warn.glare && draft.mode === 'id' ? 'Glare on the card. Tilt it slightly.'
-    : !quad ? 'Place the page on a darker surface.' : warn.blurry ? 'Hold steady or move closer.' : !camera.auto ? 'Ready. Tap Capture.' : progress > 0 ? 'Hold still…' : 'Ready.'
-  const side = draft.mode === 'id' ? (retake ?? draft.pages.length) === 0 ? 'Front side' : 'Back side' : draft.mode === 'book' ? 'Both facing pages' : `Page ${(retake ?? draft.pages.length) + 1}`
+  const hint = full ? t('Both sides captured. Tap Done.') : error ? '' : warn.dark ? t('Too dark. Add light or use the torch.') : warn.glare && draft.mode === 'id' ? t('Glare on the card. Tilt it slightly.')
+    : !quad ? t('Place the page on a darker surface.') : warn.blurry ? t('Hold steady or move closer.') : !camera.auto ? t('Ready. Tap Capture.') : progress > 0 ? t('Hold still…') : t('Ready.')
+  const side = draft.mode === 'id' ? (retake ?? draft.pages.length) === 0 ? t('Front side') : t('Back side') : draft.mode === 'book' ? t('Both facing pages') : t('Page {0}', (retake ?? draft.pages.length) + 1)
 
   return <>
-    <header><h1>Scan</h1><button onClick={discard}>Cancel</button></header>
-    <div className="chips" aria-label="Scan mode">{([['document', 'Document'], ['id', 'ID card'], ['book', 'Book']] as const).map(([v, l]) => <button key={v} aria-pressed={draft.mode === v} disabled={draft.pages.length > 0 && draft.mode !== v} onClick={() => set({ mode: v })}>{l}</button>)}</div>
+    <header><h1>{t("Scan")}</h1><button onClick={discard}>{t("Cancel")}</button></header>
+    <div className="chips" aria-label={t("Scan mode")}>{([['document', 'Document'], ['id', 'ID card'], ['book', 'Book']] as const).map(([v, l]) => <button key={v} aria-pressed={draft.mode === v} disabled={draft.pages.length > 0 && draft.mode !== v} onClick={() => set({ mode: v })}>{t(l)}</button>)}</div>
     {draft.mode === 'id' && draft.pages.length === 0 && <div className="row">
-      <select aria-label="Card size" value={draft.idSize} onChange={e => set({ idSize: e.target.value as IdSize })}>{Object.entries(ID_SIZES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select>
-      <button aria-pressed={draft.portrait} onClick={() => set({ portrait: !draft.portrait })}>Portrait card</button></div>}
-    {error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>Try camera again</button></> :
+      <select aria-label={t("Card size")} value={draft.idSize} onChange={e => set({ idSize: e.target.value as IdSize })}>{Object.entries(ID_SIZES).map(([k, v]) => <option key={k} value={k}>{t(v.label)}</option>)}</select>
+      <button aria-pressed={draft.portrait} onClick={() => set({ portrait: !draft.portrait })}>{t("Portrait card")}</button></div>}
+    {error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>{t("Try camera again")}</button></> :
       <div className="viewfinder" style={{ aspectRatio: ratio, maxWidth: `${55 * ratio}vh` }} onPointerDown={tap}>
         <video ref={video} muted playsInline />
         <svg viewBox="0 0 1 1" preserveAspectRatio="none">
@@ -115,19 +116,19 @@ export function Scan({ docId }: { docId: string }) {
         {focus && <span className="focus" style={{ left: `${focus.x * 100}%`, top: `${focus.y * 100}%` }} />}
       </div>}
     <p role="status" className="hint">{!full && <b>{side}. </b>}{hint}</p>
-    <progress aria-label="Auto capture countdown" max={1} value={progress} style={{ visibility: progress > 0 ? 'visible' : 'hidden' }} />
+    <progress aria-label={t("Auto capture countdown")} max={1} value={progress} style={{ visibility: progress > 0 ? 'visible' : 'hidden' }} />
     <div className="actions">
-      <button className="primary" disabled={!!error || full} onClick={capture}>Capture</button>
-      <button aria-pressed={camera.auto} onClick={() => setCamera({ auto: !camera.auto })}>Auto</button>
-      <button aria-pressed={camera.grid} onClick={() => setCamera({ grid: !camera.grid })}>Grid</button>
-      {torch !== null && <button aria-pressed={torch} onClick={() => track.current?.applyConstraints({ advanced: [{ torch: !torch } as MediaTrackConstraintSet] }).then(() => setTorch(!torch))}>Torch</button>}
-      <ImportButton label="Import" onPages={add} />
+      <button className="primary" disabled={!!error || full} onClick={capture}>{t("Capture")}</button>
+      <button aria-pressed={camera.auto} onClick={() => setCamera({ auto: !camera.auto })}>{t("Auto")}</button>
+      <button aria-pressed={camera.grid} onClick={() => setCamera({ grid: !camera.grid })}>{t("Grid")}</button>
+      {torch !== null && <button aria-pressed={torch} onClick={() => track.current?.applyConstraints({ advanced: [{ torch: !torch } as MediaTrackConstraintSet] }).then(() => setTorch(!torch))}>{t("Torch")}</button>}
+      <ImportButton label={t("Import")} onPages={add} />
     </div>
     {draft.pages.length > 0 && <>
       <ol className="strip">{draft.pages.map((p, i) => <li key={p.id}>
-        <span className="thumb"><Preview page={p} size={160} alt={`Captured page ${i + 1}`} /></span>
-        <button aria-pressed={retake === i} aria-label={`Retake page ${i + 1}`} onClick={() => setRetake(retake === i ? null : draft.mode === 'book' ? i - (i % 2) : i)}>Retake</button>
-        <button aria-label={`Remove page ${i + 1}`} onClick={() => { set({ pages: draft.pages.filter(x => x.id !== p.id) }); setRetake(null) }}>Remove</button></li>)}</ol>
-      <button className="primary" onClick={finish}>Done ({draft.pages.length} {draft.pages.length === 1 ? 'page' : 'pages'})</button></>}
+        <span className="thumb"><Preview page={p} size={160} alt={t("Captured page {0}", i + 1)} /></span>
+        <button aria-pressed={retake === i} aria-label={t("Retake page {0}", i + 1)} onClick={() => setRetake(retake === i ? null : draft.mode === 'book' ? i - (i % 2) : i)}>{t("Retake")}</button>
+        <button aria-label={t("Remove page {0}", i + 1)} onClick={() => { set({ pages: draft.pages.filter(x => x.id !== p.id) }); setRetake(null) }}>{t("Remove")}</button></li>)}</ol>
+      <button className="primary" onClick={finish}>{draft.pages.length === 1 ? t("Done (1 page)") : t("Done ({0} pages)", draft.pages.length)}</button></>}
   </>
 }

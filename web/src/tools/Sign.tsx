@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { useEffect, useState } from 'react'
 import { MarksEditor } from '../MarksEditor'
 import { markImage, pngBytes, type Mark } from '../marks'
@@ -20,15 +21,15 @@ export function Sign({ files: [file] }: { files: Source[] }) {
     openPdf(file.bytes).then(async pdf => { const c = await drawPdfPage(pdf, page + 1, 1200); await pdf.loadingTask.destroy(); if (live) setView({ url: c.toDataURL('image/jpeg', 0.9), w: c.width, h: c.height, page }) })
     return () => { live = false }
   }, [file, page])
-  if (file.locked) return <p role="alert">This PDF is password protected. Remove the password first.</p>
-  if (output) return <Done outputs={[output]} summary={`Added ${marks.length} marks to a new copy.`} onAgain={() => setOutput(null)} />
+  if (file.locked) return <p role="alert">{t("This PDF is password protected. Remove the password first.")}</p>
+  if (output) return <Done outputs={[output]} summary={t("Added {0} marks to a new copy.", marks.length)} onAgain={() => setOutput(null)} />
   return <>
-    <div className="row"><button disabled={!page} onClick={() => setPage(page - 1)}>Previous page</button><b>Page {page + 1} of {file.pages}</b><button disabled={page >= file.pages - 1} onClick={() => setPage(page + 1)}>Next page</button></div>
-    {view?.page === page ? <MarksEditor background={view.url} page={page} size={view} marks={marks} onChange={m => { drafts.set(file, m); setMarks(m) }} /> : <p>Loading page…</p>}
-    <div className="actions"><button className="primary" disabled={!marks.length} onClick={() => busy('Signing the PDF', async () => {
+    <div className="row"><button disabled={!page} onClick={() => setPage(page - 1)}>{t("Previous page")}</button><b>{t("Page {0} of {1}", page + 1, file.pages)}</b><button disabled={page >= file.pages - 1} onClick={() => setPage(page + 1)}>{t("Next page")}</button></div>
+    {view?.page === page ? <MarksEditor background={view.url} page={page} size={view} marks={marks} onChange={m => { drafts.set(file, m); setMarks(m) }} /> : <p>{t("Loading page…")}</p>}
+    <div className="actions"><button className="primary" disabled={!marks.length} onClick={() => busy(t("Signing the PDF"), async () => {
       const stamps = []
       for (const m of marks) stamps.push({ ...m, png: await pngBytes(await markImage(m)) })
       setOutput({ name: `${file.name} signed`, bytes: await stampAll(file.bytes, stamps), type: 'application/pdf' })
-    })}>Save signed PDF</button></div>
+    })}>{t("Save signed PDF")}</button></div>
   </>
 }

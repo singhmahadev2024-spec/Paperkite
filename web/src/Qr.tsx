@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useRef, useState } from 'react'
 import { prepareZXingModule, readBarcodes, writeBarcode } from 'zxing-wasm/full'
 import wasm from 'zxing-wasm/full/zxing_full.wasm?url'
@@ -11,18 +12,18 @@ export type QrEntry = { id: string; raw: string; format: string; from: 'scanned'
 
 function Result({ data, raw }: { data: QrData; raw: string }) {
   const [note, setNote] = useState(''), f = data.fields
-  const copy = (value: string) => navigator.clipboard.writeText(value).then(() => setNote('Copied.'), () => setNote('Could not copy.'))
+  const copy = (value: string) => navigator.clipboard.writeText(value).then(() => setNote(t("Copied.")), () => setNote(t("Could not copy.")))
   const title = { link: 'Link', upi: 'UPI payment', wifi: 'Wi-Fi network', contact: 'Contact', email: 'Email', phone: 'Phone number', text: 'Text' }[data.kind]
-  return <section className="card" aria-label="Result">
-    <h2>{title}</h2>
-    {data.kind === 'link' && <><p><b>{f.domain}</b></p>{f.insecure && <p role="alert">This link is not encrypted (http). Open it only if you trust it.</p>}<a className="button primary" href={f.url} target="_blank" rel="noopener noreferrer">Open link</a></>}
-    {data.kind === 'upi' && <><p>{f.payee}<br />{f.id}{f.amount && <><br />Amount: ₹{f.amount}</>}</p><p>Check the payee before you pay. Paperkite never pays for you.</p><a className="button primary" href={f.url}>Open UPI app</a></>}
-    {data.kind === 'wifi' && <><p>{f.network}</p><button className="primary" onClick={() => copy(f.password)} disabled={!f.password}>Copy password</button></>}
-    {data.kind === 'contact' && <><p>{f.name}<br />{f.phone}<br />{f.email}</p><button className="primary" onClick={() => download(`${f.name || 'contact'}.vcf`, new Blob([f.card || vcard(f.name, f.phone, f.email)]), 'text/vcard')}>Save contact</button>{f.phone && <a className="button" href={`tel:${f.phone}`}>Call</a>}</>}
-    {data.kind === 'email' && <><p>{f.address}</p><a className="button primary" href={f.url}>Write email</a></>}
-    {data.kind === 'phone' && <><p>{f.number}</p><a className="button primary" href={f.url}>Call</a></>}
+  return <section className="card" aria-label={t("Result")}>
+    <h2>{t(title)}</h2>
+    {data.kind === 'link' && <><p><b>{f.domain}</b></p>{f.insecure && <p role="alert">{t("This link is not encrypted (http). Open it only if you trust it.")}</p>}<a className="button primary" href={f.url} target="_blank" rel="noopener noreferrer">{t("Open link")}</a></>}
+    {data.kind === 'upi' && <><p>{f.payee}<br />{f.id}{f.amount && <><br />{t("Amount: ₹{0}", f.amount)}</>}</p><p>{t("Check the payee before you pay. Paperkite never pays for you.")}</p><a className="button primary" href={f.url}>{t("Open UPI app")}</a></>}
+    {data.kind === 'wifi' && <><p>{f.network}</p><button className="primary" onClick={() => copy(f.password)} disabled={!f.password}>{t("Copy password")}</button></>}
+    {data.kind === 'contact' && <><p>{f.name}<br />{f.phone}<br />{f.email}</p><button className="primary" onClick={() => download(`${f.name || 'contact'}.vcf`, new Blob([f.card || vcard(f.name, f.phone, f.email)]), 'text/vcard')}>{t("Save contact")}</button>{f.phone && <a className="button" href={`tel:${f.phone}`}>{t("Call")}</a>}</>}
+    {data.kind === 'email' && <><p>{f.address}</p><a className="button primary" href={f.url}>{t("Write email")}</a></>}
+    {data.kind === 'phone' && <><p>{f.number}</p><a className="button primary" href={f.url}>{t("Call")}</a></>}
     <pre className="text">{raw}</pre>
-    <button onClick={() => copy(raw)}>Copy raw content</button><p role="status">{note}</p>
+    <button onClick={() => copy(raw)}>{t("Copy raw content")}</button><p role="status">{note}</p>
   </section>
 }
 
@@ -57,23 +58,23 @@ function Scan({ onFound }: { onFound: (raw: string, format: string) => void }) {
       setError(''); track.current = s.getVideoTracks()[0]
       setTorch((track.current.getCapabilities?.() as { torch?: boolean } | undefined)?.torch ? false : null)
       video.current!.srcObject = s; video.current!.play().catch(() => {}); loop()
-    }).catch(() => setError('The camera is not available. Allow camera access in your browser, or use a photo.'))
+    }).catch(() => setError(t("The camera is not available. Allow camera access in your browser, or use a photo.")))
     return () => { live = false; clearTimeout(timer); stream?.getTracks().forEach(t => t.stop()) }
   }, [attempt, found === null])
   return <>
-    {found === null && <>{error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>Try camera again</button></> : <video ref={video} className="camera" muted playsInline />}</>}
+    {found === null && <>{error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>{t("Try camera again")}</button></> : <video ref={video} className="camera" muted playsInline />}</>}
     <div className="actions">
-      {torch !== null && found === null && <button aria-pressed={torch} onClick={() => track.current?.applyConstraints({ advanced: [{ torch: !torch } as MediaTrackConstraintSet] }).then(() => setTorch(!torch))}>Torch</button>}
-      <label className="button">From photo<input type="file" accept="image/*" hidden onChange={async e => {
+      {torch !== null && found === null && <button aria-pressed={torch} onClick={() => track.current?.applyConstraints({ advanced: [{ torch: !torch } as MediaTrackConstraintSet] }).then(() => setTorch(!torch))}>{t("Torch")}</button>}
+      <label className="button">{t("From photo")}<input type="file" accept="image/*" className="sr-only" onChange={async e => {
         const file = e.target.files?.[0]; e.target.value = ''
         if (!file) return
         try {
           const image = await createImageBitmap(file), hit = await decode(image, image.width, image.height)
-          setNote(hit ? '' : 'No code found in that photo. Try a sharper, closer one.')
+          setNote(hit ? '' : t("No code found in that photo. Try a sharper, closer one."))
           if (hit) report(hit.raw, hit.format)
-        } catch { setNote('Could not read that image. Try JPEG or PNG.') }
+        } catch { setNote(t("Could not read that image. Try JPEG or PNG.")) }
       }} /></label>
-      {found !== null && <button onClick={() => setFound(null)}>Scan another</button>}
+      {found !== null && <button onClick={() => setFound(null)}>{t("Scan another")}</button>}
     </div>
     <p role="status">{note}</p>
     {found !== null && <Result data={parseQr(found)} raw={found} />}
@@ -104,7 +105,7 @@ function Create({ onMade }: { onMade: (raw: string) => void }) {
   useEffect(() => {
     let live = true
     setImage(''); setError('')
-    if (raw) qrCanvas(raw, INK[ink], caption).then(c => { if (live) setImage(c.toDataURL()) }).catch(() => { if (live) setError('That is too long for a QR code. Shorten it.') })
+    if (raw) qrCanvas(raw, INK[ink], caption).then(c => { if (live) setImage(c.toDataURL()) }).catch(() => { if (live) setError(t("That is too long for a QR code. Shorten it.")) })
     return () => { live = false }
   }, [raw, ink, caption])
   const save = async (share: boolean) => {
@@ -113,13 +114,13 @@ function Create({ onMade }: { onMade: (raw: string) => void }) {
     if (share && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => {}); else download(file.name, file)
   }
   return <>
-    <div className="chips" aria-label="Code type">{([['link', 'Link'], ['text', 'Text'], ['wifi', 'Wi-Fi'], ['upi', 'UPI'], ['contact', 'Contact']] as const).map(([v, l]) => <button key={v} aria-pressed={kind === v} onClick={() => { setKind(v); setFields({}) }}>{l}</button>)}</div>
-    {KINDS[kind].map(k => <label key={k}>{LABELS[k]}<input type={k === 'password' ? 'password' : 'text'} value={fields[k] ?? ''} onChange={e => setFields({ ...fields, [k]: e.target.value })} /></label>)}
-    <label>Caption (optional)<input value={caption} onChange={e => setCaption(e.target.value)} /></label>
-    <div className="chips" aria-label="Code colour">{(Object.keys(INK) as (keyof typeof INK)[]).map(i => <button key={i} aria-pressed={ink === i} onClick={() => setInk(i)}>{i}</button>)}</div>
+    <div className="chips" aria-label={t("Code type")}>{([['link', 'Link'], ['text', 'Text'], ['wifi', 'Wi-Fi'], ['upi', 'UPI'], ['contact', 'Contact']] as const).map(([v, l]) => <button key={v} aria-pressed={kind === v} onClick={() => { setKind(v); setFields({}) }}>{t(l)}</button>)}</div>
+    {KINDS[kind].map(k => <label key={k}>{t(LABELS[k])}<input type={k === 'password' ? 'password' : 'text'} value={fields[k] ?? ''} onChange={e => setFields({ ...fields, [k]: e.target.value })} /></label>)}
+    <label>{t("Caption (optional)")}<input value={caption} onChange={e => setCaption(e.target.value)} /></label>
+    <div className="chips" aria-label={t("Code colour")}>{(Object.keys(INK) as (keyof typeof INK)[]).map(i => <button key={i} aria-pressed={ink === i} onClick={() => setInk(i)}>{t(i)}</button>)}</div>
     {error && <p role="alert">{error}</p>}
-    {image ? <img className="qr" src={image} alt="Your QR code" /> : !error && <p className="empty">Fill in the fields to see your code.</p>}
-    <div className="actions"><button className="primary" disabled={!image} onClick={() => save(false)}>Save image</button><button disabled={!image} onClick={() => save(true)}>Share code</button></div>
+    {image ? <img className="qr" src={image} alt={t("Your QR code")} /> : !error && <p className="empty">{t("Fill in the fields to see your code.")}</p>}
+    <div className="actions"><button className="primary" disabled={!image} onClick={() => save(false)}>{t("Save image")}</button><button disabled={!image} onClick={() => save(true)}>{t("Share code")}</button></div>
   </>
 }
 
@@ -130,16 +131,16 @@ export function Qr() {
   const add = (raw: string, format: string, source: QrEntry['from']) => change(s => ({ ...s, qr: [{ id: crypto.randomUUID(), raw, format, from: source, at: Date.now() }, ...s.qr.filter(e => e.raw !== raw || e.from !== source)].slice(0, 200) }))
   const list = state.qr.filter(e => (from === 'all' || e.from === from) && e.raw.toLowerCase().includes(query.toLowerCase()))
   return <>
-    <header><h1>QR &amp; barcode</h1><button onClick={() => go('tools')}>Back</button></header>
-    <div className="chips" role="tablist">{([['scan', 'Scan'], ['create', 'Create'], ['history', 'History']] as const).map(([v, l]) => <button key={v} role="tab" aria-selected={tab === v} aria-pressed={tab === v} onClick={() => { setTab(v); setOpen(null) }}>{l}</button>)}</div>
+    <header><h1>{t("QR & barcode")}</h1><button onClick={() => go('tools')}>{t("Back")}</button></header>
+    <div className="chips">{([['scan', 'Scan'], ['create', 'Create'], ['history', 'History']] as const).map(([v, l]) => <button key={v} aria-pressed={tab === v} onClick={() => { setTab(v); setOpen(null) }}>{t(l)}</button>)}</div>
     {tab === 'scan' && <Scan onFound={(raw, format) => add(raw, format, 'scanned')} />}
     {tab === 'create' && <Create onMade={raw => add(raw, 'QRCode', 'created')} />}
-    {tab === 'history' && (open ? <><button onClick={() => setOpen(null)}>Back to history</button><Result data={parseQr(open.raw)} raw={open.raw} /></> : <>
-      <input type="search" aria-label="Search history" placeholder="Search history" value={query} onChange={e => setQuery(e.target.value)} />
-      <div className="chips">{(['all', 'scanned', 'created'] as const).map(v => <button key={v} aria-pressed={from === v} onClick={() => setFrom(v)}>{v[0].toUpperCase() + v.slice(1)}</button>)}</div>
-      {!list.length && <p className="empty">No codes here yet.</p>}
-      <ul className="list">{list.map(e => <li key={e.id}><button onClick={() => setOpen(e)}><span><b>{e.raw.slice(0, 60)}</b><small>{e.from} · {new Date(e.at).toLocaleString()}</small></span></button></li>)}</ul>
-      {state.qr.length > 0 && <button onClick={() => { if (confirm('Clear all code history?')) change(s => ({ ...s, qr: [] })) }}>Clear history</button>}
+    {tab === 'history' && (open ? <><button onClick={() => setOpen(null)}>{t("Back to history")}</button><Result data={parseQr(open.raw)} raw={open.raw} /></> : <>
+      <input type="search" aria-label={t("Search history")} placeholder={t("Search history")} value={query} onChange={e => setQuery(e.target.value)} />
+      <div className="chips">{(['all', 'scanned', 'created'] as const).map(v => <button key={v} aria-pressed={from === v} onClick={() => setFrom(v)}>{t(v[0].toUpperCase() + v.slice(1))}</button>)}</div>
+      {!list.length && <p className="empty">{t("No codes here yet.")}</p>}
+      <ul className="list">{list.map(e => <li key={e.id}><button onClick={() => setOpen(e)}><span><b>{e.raw.slice(0, 60)}</b><small>{t(e.from)} · {new Date(e.at).toLocaleString()}</small></span></button></li>)}</ul>
+      {state.qr.length > 0 && <button onClick={() => { if (confirm(t("Clear all code history?"))) change(s => ({ ...s, qr: [] })) }}>{t("Clear history")}</button>}
     </>)}
   </>
 }

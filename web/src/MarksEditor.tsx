@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useState, type PointerEvent } from 'react'
 import { INKS, markImage, markSize, type Ink, type Mark, type MarkKind } from './marks'
 import { useStore } from './store'
@@ -29,27 +30,27 @@ export function MarksEditor({ background, page, size, marks, onChange }: { backg
   const signatures = [...state.signatures].sort((a, b) => Number(b.first) - Number(a.first))
   return <>
     <div className="crop">
-      <img src={background} alt={`Page ${page + 1}`} draggable={false} />
-      {marks.filter(m => m.page === page).map(m => <button key={m.id} className="mark" aria-label={`${m.kind} mark`} aria-pressed={m.id === picked}
+      <img src={background} alt={t("Page {0}", page + 1)} draggable={false} />
+      {marks.filter(m => m.page === page).map(m => <button key={m.id} className="mark" aria-label={t("{0} mark", t(m.kind))} aria-pressed={m.id === picked}
         style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }}
         onPointerDown={e => { setPicked(m.id); e.currentTarget.setPointerCapture(e.pointerId) }} onPointerMove={drag(m)}
         onKeyDown={e => { const d: Record<string, [number, number]> = { ArrowLeft: [-0.01, 0], ArrowRight: [0.01, 0], ArrowUp: [0, -0.01], ArrowDown: [0, 0.01] }; if (d[e.key]) { e.preventDefault(); patch(m.id, { x: m.x + d[e.key][0], y: m.y + d[e.key][1] }) } }}>
         <MarkView mark={m} /></button>)}
     </div>
-    <div className="chips" aria-label="Add a mark">
-      {signatures.map(s => <button key={s.id} className="signature" aria-label={s.initials ? 'Add initials' : 'Add signature'} onClick={() => add(s.initials ? 'initials' : 'signature', s.png)}><img src={s.png} alt="" /></button>)}
-      <button onClick={() => add('text', 'Text')}>Add text</button>
-      <button onClick={() => add('date', new Date().toLocaleDateString())}>Add date</button>
-      <button onClick={() => add('checkbox', 'on')}>Add checkbox</button>
-      <button onClick={() => go('signatures')}>My signatures</button>
+    <div className="chips" role="group" aria-label={t("Add a mark")}>
+      {signatures.map(s => <button key={s.id} className="signature" aria-label={s.initials ? t("Add initials") : t("Add signature")} onClick={() => add(s.initials ? 'initials' : 'signature', s.png)}><img src={s.png} alt="" /></button>)}
+      <button onClick={() => add('text', 'Text')}>{t("Add text")}</button>
+      <button onClick={() => add('date', new Date().toLocaleDateString())}>{t("Add date")}</button>
+      <button onClick={() => add('checkbox', 'on')}>{t("Add checkbox")}</button>
+      <button onClick={() => go('signatures')}>{t("My signatures")}</button>
     </div>
-    <div className="chips" aria-label="Ink colour">{(Object.keys(INKS) as Ink[]).map(i => <button key={i} aria-pressed={(current?.ink ?? ink) === i} onClick={() => { setInk(i); if (current) patch(current.id, { ink: i }) }}>{i}</button>)}</div>
+    <div className="chips" aria-label={t("Ink colour")}>{(Object.keys(INKS) as Ink[]).map(i => <button key={i} aria-pressed={(current?.ink ?? ink) === i} onClick={() => { setInk(i); if (current) patch(current.id, { ink: i }) }}>{t(i)}</button>)}</div>
     {current && <div className="row">
-      {(current.kind === 'text' || current.kind === 'date') && <input aria-label="Mark text" value={current.value} onChange={e => retype(e.target.value)} />}
-      {current.kind === 'checkbox' && <button onClick={() => patch(current.id, { value: current.value === 'on' ? 'off' : 'on' })}>Tick or untick</button>}
-      <button onClick={() => scale(1 / 1.15)}>Smaller</button><button onClick={() => scale(1.15)}>Larger</button>
-      <button onClick={() => { const copy = { ...current, id: crypto.randomUUID(), x: current.x + 0.03, y: current.y + 0.03 }; onChange([...marks, copy]); setPicked(copy.id) }}>Duplicate</button>
-      <button onClick={() => onChange(marks.filter(m => m.id !== current.id))}>Delete mark</button>
+      {(current.kind === 'text' || current.kind === 'date') && <input aria-label={t("Mark text")} value={current.value} onChange={e => retype(e.target.value)} />}
+      {current.kind === 'checkbox' && <button onClick={() => patch(current.id, { value: current.value === 'on' ? 'off' : 'on' })}>{t("Tick or untick")}</button>}
+      <button onClick={() => scale(1 / 1.15)}>{t("Smaller")}</button><button onClick={() => scale(1.15)}>{t("Larger")}</button>
+      <button onClick={() => { const copy = { ...current, id: crypto.randomUUID(), x: current.x + 0.03, y: current.y + 0.03 }; onChange([...marks, copy]); setPicked(copy.id) }}>{t("Duplicate")}</button>
+      <button onClick={() => onChange(marks.filter(m => m.id !== current.id))}>{t("Delete mark")}</button>
     </div>}
   </>
 }

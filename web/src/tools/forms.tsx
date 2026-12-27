@@ -1,3 +1,4 @@
+import { t } from '../i18n'
 import { useEffect, useState, type ReactNode } from 'react'
 import { PDFDocument } from '@cantoo/pdf-lib'
 import { textImage, pngBytes } from '../marks'
@@ -19,7 +20,7 @@ function Frame({ action, disabled, run, children }: { action: string; disabled?:
   return <>{children}<div className="actions"><button className="primary" disabled={disabled} onClick={() => busy(action, async () => setResult(await run()))}>{action}</button></div></>
 }
 
-const Locked = ({ file }: { file: Source }) => <p role="alert">{file.name} is password protected. Remove the password with the Password tool first.</p>
+const Locked = ({ file }: { file: Source }) => <p role="alert">{t("{0} is password protected. Remove the password with the Password tool first.", file.name)}</p>
 const size = (n: number) => n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.ceil(n / 1024)} KB`
 
 export function Merge({ files }: Props) {
@@ -27,10 +28,10 @@ export function Merge({ files }: Props) {
   const locked = files.find(f => f.locked)
   if (locked) return <Locked file={locked} />
   const total = files.reduce((n, f) => n + f.pages, 0)
-  return <Frame action="Merge PDFs" disabled={files.length < 2} run={async () => ({ outputs: [pdfOut(name || 'Merged', await merge(files.map(f => f.bytes)))], summary: `Merged ${files.length} files, ${total} pages.` })}>
-    <ol>{files.map((f, i) => <li key={i}>{f.name}: {f.pages} pages</li>)}</ol>
-    {files.length < 2 && <p>Choose at least two files.</p>}
-    <p>{total} pages in total</p><label>Output name<input value={name} onChange={e => setName(e.target.value)} /></label>
+  return <Frame action={t("Merge PDFs")} disabled={files.length < 2} run={async () => ({ outputs: [pdfOut(name || 'Merged', await merge(files.map(f => f.bytes)))], summary: t('Merged {0} files, {1} pages.', files.length, total) })}>
+    <ol>{files.map((f, i) => <li key={i}>{t("{0}: {1} pages", f.name, f.pages)}</li>)}</ol>
+    {files.length < 2 && <p>{t("Choose at least two files.")}</p>}
+    <p>{t("{0} pages in total", total)}</p><label>{t("Output name")}<input value={name} onChange={e => setName(e.target.value)} /></label>
   </Frame>
 }
 
@@ -47,17 +48,17 @@ export function Split({ files: [file] }: Props) {
     groups = [...(perPage ? chosen.map(p => [p]) : [chosen]), ...(rest && others.length ? [others] : [])]
   }
   const included = new Set(groups.flat())
-  return <Frame action="Split PDF" disabled={!groups.length} run={async () => ({ outputs: (await split(file.bytes, groups)).map((b, i) => pdfOut(`${file.name} part ${i + 1}`, b)), summary: `Made ${groups.length} ${groups.length === 1 ? 'file' : 'files'}.` })}>
-    <p>{file.name}: {file.pages} pages</p>
-    <div className="chips">{([['custom', 'Custom ranges'], ['every', 'Every N pages'], ['extract', 'Extract']] as const).map(([v, l]) => <button key={v} aria-pressed={mode === v} onClick={() => setMode(v)}>{l}</button>)}</div>
-    {mode === 'every' ? <label>Pages in each part<input type="number" min={1} max={file.pages} value={n} onChange={e => setN(Math.max(1, Number(e.target.value)))} /></label>
-      : <label>Pages, for example 1-3, 6-8<input value={text} onChange={e => setText(e.target.value)} /></label>}
-    {mode !== 'every' && !ranges && <p role="alert">Use numbers from 1 to {file.pages}.</p>}
-    {mode === 'custom' && <label className="check"><input type="checkbox" checked={joined} onChange={e => setJoined(e.target.checked)} /> Merge the ranges into one PDF</label>}
-    {mode === 'extract' && <><label className="check"><input type="checkbox" checked={perPage} onChange={e => setPerPage(e.target.checked)} /> One PDF per page</label>
-      <label className="check"><input type="checkbox" checked={rest} onChange={e => setRest(e.target.checked)} /> Also save the other pages</label></>}
-    <p>Parts: {groups.map(g => g.join(', ')).join(' | ') || 'none'}</p>
-    <div className="chips" aria-label="Pages included">{all.slice(0, 200).map(p => <button key={p} aria-pressed={included.has(p)} onClick={() => { setMode(m => m === 'every' ? 'custom' : m); setText(t => mode !== 'every' && parseRanges(t, file.pages) ? `${t}, ${p}` : String(p)) }}>{p}</button>)}</div>
+  return <Frame action={t("Split PDF")} disabled={!groups.length} run={async () => ({ outputs: (await split(file.bytes, groups)).map((b, i) => pdfOut(`${file.name} part ${i + 1}`, b)), summary: groups.length === 1 ? t('Made 1 file.') : t('Made {0} files.', groups.length) })}>
+    <p>{t("{0}: {1} pages", file.name, file.pages)}</p>
+    <div className="chips">{([['custom', 'Custom ranges'], ['every', 'Every N pages'], ['extract', 'Extract']] as const).map(([v, l]) => <button key={v} aria-pressed={mode === v} onClick={() => setMode(v)}>{t(l)}</button>)}</div>
+    {mode === 'every' ? <label>{t("Pages in each part")}<input type="number" min={1} max={file.pages} value={n} onChange={e => setN(Math.max(1, Number(e.target.value)))} /></label>
+      : <label>{t("Pages, for example 1-3, 6-8")}<input value={text} onChange={e => setText(e.target.value)} /></label>}
+    {mode !== 'every' && !ranges && <p role="alert">{t("Use numbers from 1 to {0}.", file.pages)}</p>}
+    {mode === 'custom' && <label className="check"><input type="checkbox" checked={joined} onChange={e => setJoined(e.target.checked)} />{" "}{t("Merge the ranges into one PDF")}</label>}
+    {mode === 'extract' && <><label className="check"><input type="checkbox" checked={perPage} onChange={e => setPerPage(e.target.checked)} />{" "}{t("One PDF per page")}</label>
+      <label className="check"><input type="checkbox" checked={rest} onChange={e => setRest(e.target.checked)} />{" "}{t("Also save the other pages")}</label></>}
+    <p>{t("Parts:")}{" "}{groups.map(g => g.join(', ')).join(' | ') || t("none")}</p>
+    <div className="chips" aria-label={t("Pages included")}>{all.slice(0, 200).map(p => <button key={p} aria-pressed={included.has(p)} onClick={() => { setMode(m => m === 'every' ? 'custom' : m); setText(t => mode !== 'every' && parseRanges(t, file.pages) ? `${t}, ${p}` : String(p)) }}>{p}</button>)}</div>
   </Frame>
 }
 
@@ -66,7 +67,7 @@ const QUALITY = { high: ['High', 2200, 0.85], balanced: ['Balanced', 1600, 0.7],
 export function Compress({ files: [file] }: Props) {
   const [quality, setQuality] = useState<keyof typeof QUALITY>('balanced')
   if (file.locked) return <Locked file={file} />
-  return <Frame action="Compress PDF" run={async () => {
+  return <Frame action={t("Compress PDF")} run={async () => {
     const [label, side, q] = QUALITY[quality]
     const pdf = await openPdf(file.bytes)
     const out = await PDFDocument.create()
@@ -77,25 +78,25 @@ export function Compress({ files: [file] }: Props) {
     }
     await pdf.loadingTask.destroy()
     const bytes = await out.save(), change = Math.round((1 - bytes.length / file.bytes.length) * 100)
-    return { outputs: [pdfOut(`${file.name} compressed`, bytes)], summary: `${label} quality: ${size(file.bytes.length)} to ${size(bytes.length)}, ${change > 0 ? `${change}% smaller` : 'not smaller, so keep the original or try Smallest'}.` }
+    return { outputs: [pdfOut(`${file.name} compressed`, bytes)], summary: t('{0} quality: {1} to {2}, {3}.', t(label), size(file.bytes.length), size(bytes.length), change > 0 ? t('{0}% smaller', change) : t('not smaller, so keep the original or try Smallest')) }
   }}>
     <p>{file.name}: {size(file.bytes.length)}</p>
-    <label>Quality<select value={quality} onChange={e => setQuality(e.target.value as keyof typeof QUALITY)}>{Object.entries(QUALITY).map(([k, v]) => <option key={k} value={k}>{v[0]}</option>)}</select></label>
-    <p>Pages are saved as pictures, so text in the result cannot be selected or searched.</p>
+    <label>{t("Quality")}<select value={quality} onChange={e => setQuality(e.target.value as keyof typeof QUALITY)}>{Object.entries(QUALITY).map(([k, v]) => <option key={k} value={k}>{t(v[0])}</option>)}</select></label>
+    <p>{t("Pages are saved as pictures, so text in the result cannot be selected or searched.")}</p>
   </Frame>
 }
 
 export function Password({ files: [file] }: Props) {
   const [password, setPassword] = useState(''), [again, setAgain] = useState(''), [restrict, setRestrict] = useState(false)
   const strength = [password.length >= 8, /[A-Z]/.test(password) && /[a-z]/.test(password), /\d/.test(password), /[^A-Za-z0-9]/.test(password), password.length >= 14].filter(Boolean).length
-  if (file.locked) return <Frame key="remove" action="Remove password" disabled={!password} run={async () => ({ outputs: [pdfOut(`${file.name} unlocked`, await unlock(file.bytes, password))], summary: 'Password removed.' })}>
-    <label>Current password<input type="password" value={password} onChange={e => setPassword(e.target.value)} /></label><p>A wrong password makes this step fail.</p></Frame>
-  return <Frame key="add" action="Add password" disabled={!password || password !== again} run={async () => ({ outputs: [pdfOut(`${file.name} protected`, await protect(file.bytes, password, restrict))], password, summary: `Protected with AES-256${restrict ? ', editing restricted' : ''}.` })}>
-    <label>New password<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
-    <label>Strength: {['very weak', 'weak', 'fair', 'good', 'strong', 'very strong'][strength]}<meter min={0} max={5} low={2} high={4} optimum={5} value={strength} /></label>
-    <label>Type it again<input type="password" autoComplete="new-password" value={again} onChange={e => setAgain(e.target.value)} /></label>
-    {again && <p role="status">{again === password ? 'Passwords match.' : 'Passwords do not match yet.'}</p>}
-    <label className="check"><input type="checkbox" checked={restrict} onChange={e => setRestrict(e.target.checked)} /> Restrict editing</label>
+  if (file.locked) return <Frame key="remove" action={t("Remove password")} disabled={!password} run={async () => ({ outputs: [pdfOut(`${file.name} unlocked`, await unlock(file.bytes, password))], summary: t('Password removed.') })}>
+    <label>{t("Current password")}<input type="password" value={password} onChange={e => setPassword(e.target.value)} /></label><p>{t("A wrong password makes this step fail.")}</p></Frame>
+  return <Frame key="add" action={t("Add password")} disabled={!password || password !== again} run={async () => ({ outputs: [pdfOut(`${file.name} protected`, await protect(file.bytes, password, restrict))], password, summary: restrict ? t('Protected with AES-256, editing restricted.') : t('Protected with AES-256.') })}>
+    <label>{t("New password")}<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
+    <label>{t("Strength: {0}", t(['very weak', 'weak', 'fair', 'good', 'strong', 'very strong'][strength]))}<meter min={0} max={5} low={2} high={4} optimum={5} value={strength} /></label>
+    <label>{t("Type it again")}<input type="password" autoComplete="new-password" value={again} onChange={e => setAgain(e.target.value)} /></label>
+    {again && <p role="status">{again === password ? t("Passwords match.") : t("Passwords do not match yet.")}</p>}
+    <label className="check"><input type="checkbox" checked={restrict} onChange={e => setRestrict(e.target.checked)} />{" "}{t("Restrict editing")}</label>
   </Frame>
 }
 
@@ -114,17 +115,17 @@ export function Watermark({ files: [file] }: Props) {
     return () => { live = false; clearTimeout(timer) }
   }, [file, text, date, color, o])
   if (file.locked) return <Locked file={file} />
-  return <Frame action="Add watermark" disabled={!text.trim()} run={async () => ({ outputs: [pdfOut(`${file.name} watermarked`, await apply(file.bytes))], summary: `Watermarked ${o.firstOnly ? 'the first page' : 'all pages'}.` })}>
+  return <Frame action={t("Add watermark")} disabled={!text.trim()} run={async () => ({ outputs: [pdfOut(`${file.name} watermarked`, await apply(file.bytes))], summary: o.firstOnly ? t('Watermarked the first page.') : t('Watermarked all pages.') })}>
     <div className="preview">{preview && <Thumb bytes={preview} size={700} />}</div>
     <div className="chips">{['CONFIDENTIAL', 'DRAFT', 'COPY', 'For KYC use only'].map(p => <button key={p} aria-pressed={text === p} onClick={() => setText(p)}>{p}</button>)}</div>
-    <label>Text<input value={text} onChange={e => setText(e.target.value)} /></label>
-    <label className="check"><input type="checkbox" checked={date} onChange={e => setDate(e.target.checked)} /> Add today's date</label>
-    <label className="check"><input type="checkbox" checked={o.tiled} onChange={e => set({ tiled: e.target.checked })} /> Tiled</label>
-    <label className="check"><input type="checkbox" checked={o.diagonal} onChange={e => set({ diagonal: e.target.checked })} /> Diagonal</label>
-    <label className="check"><input type="checkbox" checked={o.firstOnly} onChange={e => set({ firstOnly: e.target.checked })} /> First page only</label>
-    <label>Size: {o.size}%<input type="range" min={10} max={90} value={o.size} onChange={e => set({ size: Number(e.target.value) })} /></label>
-    <label>Opacity: {o.opacity}%<input type="range" min={5} max={100} value={o.opacity} onChange={e => set({ opacity: Number(e.target.value) })} /></label>
-    <div className="chips">{(Object.keys(COLORS) as (keyof typeof COLORS)[]).map(c => <button key={c} aria-pressed={color === c} onClick={() => setColor(c)}>{c}</button>)}</div>
+    <label>{t("Text")}<input value={text} onChange={e => setText(e.target.value)} /></label>
+    <label className="check"><input type="checkbox" checked={date} onChange={e => setDate(e.target.checked)} />{" "}{t("Add today's date")}</label>
+    <label className="check"><input type="checkbox" checked={o.tiled} onChange={e => set({ tiled: e.target.checked })} />{" "}{t("Tiled")}</label>
+    <label className="check"><input type="checkbox" checked={o.diagonal} onChange={e => set({ diagonal: e.target.checked })} />{" "}{t("Diagonal")}</label>
+    <label className="check"><input type="checkbox" checked={o.firstOnly} onChange={e => set({ firstOnly: e.target.checked })} />{" "}{t("First page only")}</label>
+    <label>{t("Size: {0}%", o.size)}<input type="range" min={10} max={90} value={o.size} onChange={e => set({ size: Number(e.target.value) })} /></label>
+    <label>{t("Opacity: {0}%", o.opacity)}<input type="range" min={5} max={100} value={o.opacity} onChange={e => set({ opacity: Number(e.target.value) })} /></label>
+    <div className="chips">{(Object.keys(COLORS) as (keyof typeof COLORS)[]).map(c => <button key={c} aria-pressed={color === c} onClick={() => setColor(c)}>{t(c)}</button>)}</div>
   </Frame>
 }
 
@@ -132,7 +133,7 @@ export function ToImages({ files: [file] }: Props) {
   const [text, setText] = useState(`1-${file.pages}`), [type, setType] = useState<'image/jpeg' | 'image/png'>('image/jpeg'), [side, setSide] = useState(1240)
   if (file.locked) return <Locked file={file} />
   const pages = parseRanges(text, file.pages)?.flat()
-  return <Frame action="Make images" disabled={!pages} run={async () => {
+  return <Frame action={t("Make images")} disabled={!pages} run={async () => {
     const pdf = await openPdf(file.bytes), outputs: Output[] = []
     for (const n of pages!) {
       const canvas = await drawPdfPage(pdf, n, side)
@@ -140,11 +141,11 @@ export function ToImages({ files: [file] }: Props) {
       outputs.push({ name: `${file.name} page ${n}`, bytes: new Uint8Array(await blob.arrayBuffer()), type })
     }
     await pdf.loadingTask.destroy()
-    return { outputs, summary: `Made ${outputs.length} images, ${side} px on the long side.` }
+    return { outputs, summary: t('Made {0} images, {1} px on the long side.', outputs.length, side) }
   }}>
-    <label>Pages<input value={text} onChange={e => setText(e.target.value)} /></label>
-    {!pages && <p role="alert">Use numbers from 1 to {file.pages}.</p>}
-    <label>Format<select value={type} onChange={e => setType(e.target.value as typeof type)}><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></label>
-    <label>Size<select value={side} onChange={e => setSide(Number(e.target.value))}><option value={1240}>Sharing (1240 px)</option><option value={2480}>Print (2480 px)</option></select></label>
+    <label>{t("Pages")}<input value={text} onChange={e => setText(e.target.value)} /></label>
+    {!pages && <p role="alert">{t("Use numbers from 1 to {0}.", file.pages)}</p>}
+    <label>{t("Format")}<select value={type} onChange={e => setType(e.target.value as typeof type)}><option value="image/jpeg">{t("JPG")}</option><option value="image/png">{t("PNG")}</option></select></label>
+    <label>{t("Size")}<select value={side} onChange={e => setSide(Number(e.target.value))}><option value={1240}>{t("Sharing (1240 px)")}</option><option value={2480}>{t("Print (2480 px)")}</option></select></label>
   </Frame>
 }

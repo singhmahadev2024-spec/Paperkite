@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Page } from './core/library'
 import { BUILT_IN_TEMPLATES, fillTemplate, uniqueName } from './core/naming'
@@ -8,7 +9,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { ref.current?.showModal() }, [])
   return <dialog ref={ref} onClose={onClose} aria-label={title}>
-    <header><h2>{title}</h2><button onClick={onClose}>Close</button></header>{children}
+    <header><h2>{title}</h2><button onClick={onClose}>{t("Close")}</button></header>{children}
   </dialog>
 }
 
@@ -19,13 +20,13 @@ export function NameSheet({ title, initial, existing, hint, onSave, onClose }: {
   const taken = existing.some(e => e.toLowerCase() === value.trim().toLowerCase())
   return <Sheet title={title} onClose={onClose}>
     <form onSubmit={e => { e.preventDefault(); if (value.trim() && !taken) { onSave(value.trim()); onClose() } }}>
-      <label>Name<input autoFocus value={value} onFocus={e => e.target.select()} onChange={e => setValue(e.target.value)} /></label>
-      {taken && <p role="alert">That name is in use. Choose another.</p>}
+      <label>{t("Name")}<input autoFocus value={value} onFocus={e => e.target.select()} onChange={e => setValue(e.target.value)} /></label>
+      {taken && <p role="alert">{t("That name is in use. Choose another.")}</p>}
       <div className="row">
-        <button type="button" onClick={() => setValue('')}>Clear name</button>
-        {hint && <button type="button" onClick={() => setValue(uniqueName(hint, existing))}>Use heading: {hint}</button>}
-        <button type="button" onClick={() => { setValue(fillTemplate(templates[n % templates.length], new Date(), existing)); setN(n + 1) }}>Suggest name</button>
-        <button className="primary">Save name</button>
+        <button type="button" onClick={() => setValue('')}>{t("Clear name")}</button>
+        {hint && <button type="button" onClick={() => setValue(uniqueName(hint, existing))}>{t("Use heading: {0}", hint)}</button>}
+        <button type="button" onClick={() => { setValue(fillTemplate(templates[n % templates.length], new Date(), existing)); setN(n + 1) }}>{t("Suggest name")}</button>
+        <button className="primary">{t("Save name")}</button>
       </div>
     </form>
   </Sheet>
@@ -47,18 +48,18 @@ export function Preview({ page, size, alt }: { page: Page; size: number; alt: st
 export function ImportButton({ label, className, onPages }: { label: string; className?: string; onPages: (pages: Page[]) => void }) {
   const { busy } = useStore()
   return <label className={`button ${className ?? ''}`}>{label}
-    <input type="file" accept="image/*" multiple hidden onChange={e => {
+    <input type="file" accept="image/*" multiple className="sr-only" onChange={e => {
       const all = [...(e.target.files ?? [])]
       e.target.value = ''
       if (!all.length) return
-      busy('Importing images', async () => {
+      busy(t("Importing images"), async () => {
         const pages: Page[] = [], failed: string[] = []
         for (const file of all.slice(0, 50)) {
           try { pages.push(await importImage(file)) } catch { failed.push(file.name) }
         }
         if (pages.length) onPages(pages)
-        if (all.length > 50) alert('Only the first 50 images were imported.')
-        if (failed.length) alert(`Could not read: ${failed.join(', ')}. Try JPEG or PNG.`)
+        if (all.length > 50) alert(t("Only the first 50 images were imported."))
+        if (failed.length) alert(t("Could not read: {0}. Try JPEG or PNG.", failed.join(', ')))
       })
     }} />
   </label>

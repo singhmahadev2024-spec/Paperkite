@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react'
 import { fillTemplate } from './core/naming'
+import { t } from './i18n'
 import type { Doc, Page } from './core/library'
 import type { State } from './db'
 
@@ -16,6 +17,6 @@ export const patchDoc = (s: State, id: string, patch: Partial<Doc>): State =>
   ({ ...s, docs: s.docs.map(d => d.id === id ? { ...d, ...patch, updated: Date.now() } : d) })
 
 export const newDoc = (s: State, pages: Page[], folderId: string | null): Doc => ({
-  id: crypto.randomUUID(), name: fillTemplate(s.settings.defaultTemplate, new Date(), s.docs.map(d => d.name)),
+  id: crypto.randomUUID(), name: fillTemplate(s.settings.defaultTemplate === 'Scan {datetime}' ? t('Scan {datetime}') : s.settings.defaultTemplate, new Date(), s.docs.map(d => d.name)),
   folderId, tags: [], pages, created: Date.now(), updated: Date.now(), deletedAt: null,
 })

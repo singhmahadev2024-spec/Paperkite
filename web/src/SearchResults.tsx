@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useState } from 'react'
 import { classify, didYouMean, docText, highlight, KINDS, search, type Kind, type Scope } from './core/search'
 import type { Doc } from './core/library'
@@ -15,19 +16,19 @@ export function SearchResults({ docs, query, onQuery }: { docs: Doc[]; query: st
   const hits = search(pool, query, scope), suggestion = hits.length ? null : didYouMean(pool, query), waiting = pending(state).length
   const remember = () => change(s => ({ ...s, recent: [query.trim(), ...s.recent.filter(r => r !== query.trim())].slice(0, 8) }))
   return <>
-    <div className="chips" aria-label="Where to search">{([['everywhere', 'Everywhere'], ['names', 'Names'], ['text', 'Text in pages']] as const).map(([v, l]) => <button key={v} aria-pressed={scope === v} onClick={() => setScope(v)}>{l}</button>)}
-      <select aria-label="Document type" value={kind} onChange={e => setKind(e.target.value as Kind | 'all')}><option value="all">All types</option>{KINDS.map(k => <option key={k}>{k}</option>)}</select></div>
-    {waiting > 0 && <p role="status">Still reading {waiting} {waiting === 1 ? 'page' : 'pages'}. Results may be incomplete.</p>}
-    {suggestion && <p>Did you mean <button onClick={() => onQuery(suggestion)}>{suggestion}</button>?</p>}
-    {!hits.length && <p className="empty">Nothing matches. Try fewer words or another filter.</p>}
+    <div className="chips" aria-label={t("Where to search")}>{([['everywhere', 'Everywhere'], ['names', 'Names'], ['text', 'Text in pages']] as const).map(([v, l]) => <button key={v} aria-pressed={scope === v} onClick={() => setScope(v)}>{t(l)}</button>)}
+      <select aria-label={t("Document type")} value={kind} onChange={e => setKind(e.target.value as Kind | 'all')}><option value="all">{t("All types")}</option>{KINDS.map(k => <option key={k} value={k}>{t(k)}</option>)}</select></div>
+    {waiting > 0 && <p role="status">{waiting === 1 ? t("Still reading 1 page. Results may be incomplete.") : t("Still reading {0} pages. Results may be incomplete.", waiting)}</p>}
+    {suggestion && <p>{t("Did you mean")}{" "}<button onClick={() => onQuery(suggestion)}>{suggestion}</button>?</p>}
+    {!hits.length && <p className="empty">{t("Nothing matches. Try fewer words or another filter.")}</p>}
     <ul className="list">{hits.map(({ doc, page, snippet }) => <li key={doc.id}><button onClick={() => { remember(); go(page === null ? `doc/${doc.id}` : `page/${doc.id}/${doc.pages[page].id}`) }}>
       <span className="thumb">{doc.pages[page ?? 0] && <Preview page={doc.pages[page ?? 0]} size={160} alt="" />}</span>
-      <span><b><Marked text={doc.name} query={query} /></b><small>{page === null ? 'Name match' : <>Page {page + 1}: <Marked text={snippet} query={query} /></>}</small></span>
-    </button>{page !== null && <button className="more" aria-label={`Preview ${doc.name}`} onClick={() => setPeek({ doc, page })}>Preview</button>}</li>)}</ul>
-    {peek && <Sheet title={`${peek.doc.name}, page ${peek.page + 1}`} onClose={() => setPeek(null)}>
-      <div className="crop"><Preview page={peek.doc.pages[peek.page]} size={900} alt="Matching page" />
+      <span><b><Marked text={doc.name} query={query} /></b><small>{page === null ? t("Name match") : <>{t("Page {0}:", page + 1)}{" "}<Marked text={snippet} query={query} /></>}</small></span>
+    </button>{page !== null && <button className="more" aria-label={t("Preview {0}", doc.name)} onClick={() => setPeek({ doc, page })}>{t("Preview")}</button>}</li>)}</ul>
+    {peek && <Sheet title={t("{0}, page {1}", peek.doc.name, peek.page + 1)} onClose={() => setPeek(null)}>
+      <div className="crop"><Preview page={peek.doc.pages[peek.page]} size={900} alt={t("Matching page")} />
         {peek.doc.pages[peek.page].text?.words.filter(w => highlight(w.t, query).some(r => r.hit)).map((w, i) => <span key={i} className="found" style={{ left: `${w.x * 100}%`, top: `${w.y * 100}%`, width: `${w.w * 100}%`, height: `${w.h * 100}%` }} />)}</div>
-      <button className="primary" onClick={() => { remember(); go(`page/${peek.doc.id}/${peek.doc.pages[peek.page].id}`) }}>Open page</button>
+      <button className="primary" onClick={() => { remember(); go(`page/${peek.doc.id}/${peek.doc.pages[peek.page].id}`) }}>{t("Open page")}</button>
     </Sheet>}
   </>
 }

@@ -53,10 +53,10 @@ License for new code: **Apache-2.0**.
 - [~] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers Devanagari only)*
 - [x] W [ ] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
 ### App
-- [~] W [ ] A  Theme and pure black, helper settings, language, storage, clear data *(app language still to add)*
+- [~] W [ ] A  Theme and pure black, helper settings, language, storage, clear data *(web: English and Hindi; Hindi wording not yet reviewed by a native speaker; 25 languages in the reference, so more to add)*
 - [x] W [ ] A  Help, feedback, about, licenses, legal pages *(legal text is a draft to review; feedback has no destination address yet)*
 - [~] W [ ] A  Onboarding, rating prompt, update checks *(onboarding done; rating prompt and update checks belong to the Android build)*
-- [~] W [ ] A  Accessibility, tests *(labels, keyboard focus, unit and browser tests; not audited)*
+- [~] W [ ] A  Accessibility, tests *(web: axe-core scan passes on the screens in e2e/a11y.mjs, light, dark and black; file buttons reachable by keyboard; unit and browser tests. Not yet tried with a real screen reader)*
 ### Android only
 - [ ] A  Six widgets, launcher shortcuts, open/share PDFs and images from other apps, GitHub and Play builds
 ### Also in the Scanly repo (confirm if wanted)

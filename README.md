@@ -9,4 +9,4 @@ Offline document scanner. Licensed under Apache-2.0. Progress is tracked in [PLA
     npm test         # unit tests
     npm run build    # static site in web/dist
 
-Browser check: `npx vite preview --port 4173` in one terminal, `node e2e/flow.mjs` (also tools, text, scan, app, library) in another (needs Chrome). The scan test needs `CAMERA=page.y4m`.
+Browser check: `npx vite preview --port 4173` in one terminal, `node e2e/flow.mjs` (also tools, text, scan, app, library, a11y) in another (needs Chrome). The scan test needs `CAMERA=page.y4m`.
