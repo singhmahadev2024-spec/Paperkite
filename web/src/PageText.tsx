@@ -38,6 +38,8 @@ export function PageText({ docId, pageId }: { docId: string; pageId: string }) {
     {ready && editing === null && <div className="actions">
       <button className="primary" disabled={!text} onClick={() => navigator.clipboard.writeText(text).then(() => setNote(t("Copied.")), () => setNote(t("Could not copy. Select the text and copy it.")))}>{t("Copy text")}</button>
       <button disabled={!text} onClick={share}>{t("Share text")}</button>
+      {doc.pages.length > 1 && <button onClick={() => navigator.clipboard.writeText(doc.pages.map(p => plainText(p.text)).filter(Boolean).join('\n\n')).then(
+        () => setNote(doc.pages.every(p => p.text) ? t("Copied.") : t("Copied. Some pages are not read yet.")), () => setNote(t("Could not copy. Select the text and copy it.")))}>{t("Copy all pages")}</button>}
       <button onClick={() => setEditing(text)}>{t("Edit text")}</button>
       <button onClick={() => update(undefined)}>{t("Read again")}</button>
     </div>}

@@ -10,6 +10,8 @@ import { Kit } from './Kit'
 import { SearchResults } from './SearchResults'
 import { ImportButton, NameSheet, Preview } from './ui'
 
+const today = () => Math.floor(Date.now() / 864e5)
+
 export function Home({ folderId }: { folderId: string | null }) {
   const { state, change, go } = useStore()
   const [query, setQuery] = useState(''), [sort, setSort] = useState<Sort>('updated-desc')
@@ -31,9 +33,12 @@ export function Home({ folderId }: { folderId: string | null }) {
     <header><h1>{folder ? folder.name : t("Your desk")}</h1>{folder && <button onClick={() => go('')}>{t("Back")}</button>}</header>
     <input type="search" aria-label={t("Search names and page text")} placeholder={t("Search names and page text")} value={query} onChange={e => setQuery(e.target.value)} />
     {!query && state.recent.length > 0 && <details><summary>{t("Recent searches")}</summary><div className="chips">{state.recent.map(r => <button key={r} onClick={() => setQuery(r)}>{r}</button>)}<button onClick={() => change(s => ({ ...s, recent: [] }))}>{t("Clear searches")}</button></div></details>}
+    {state.settings.tags.length > 0 && <div className="chips" aria-label={t("Filter by tag")}>
+      {state.settings.tags.map(t => <button key={t} aria-pressed={tags.includes(t)} onClick={() => setTags(tags.includes(t) ? tags.filter(x => x !== t) : [...tags, t])}>#{t}</button>)}
+      <select aria-label={t("Tag match")} value={tagMode} onChange={e => setTagMode(e.target.value as typeof tagMode)}><option value="any">{t("Any tag")}</option><option value="all">{t("All tags")}</option><option value="untagged">{t("Untagged")}</option></select></div>}
     {query.trim() ? <SearchResults docs={docs} query={query} onQuery={setQuery} /> : <>
     <div className="actions">
-      <button className="primary" onClick={() => go('scan')}>{state.draft?.pages.length ? t("Resume scan ({0})", state.draft.pages.length) : t("Scan")}</button>
+      <button className="primary" onClick={() => go(folder ? `scan//${folder.id}` : 'scan')}>{state.draft?.pages.length ? t("Resume scan ({0})", state.draft.pages.length) : t("Scan")}</button>
       <ImportButton label={t("Import images")} onPages={pages => { const d = newDoc(state, pages, folderId); change(s => ({ ...s, docs: [...s.docs, d] })); go(`doc/${d.id}`) }} />
       {folder ? <button onClick={() => setMenu(folder.id)}>{t("Folder options")}</button> : <button onClick={() => setNaming(true)}>{t("New folder")}</button>}
     </div>
@@ -43,13 +48,10 @@ export function Home({ folderId }: { folderId: string | null }) {
       {recentDocs.length > 0 && <><h2 className="small">{t("Recent")}</h2><div className="shelf" aria-label={t("Recent")}>
         {recentFolders.map(f => <button key={f.id} className="card folder" onClick={() => go(`folder/${f.id}`)}>{f.name}</button>)}
         {recentDocs.map(d => <button key={d.id} className="card" onClick={() => go(`doc/${d.id}`)}><span className="thumb">{d.pages[0] && <Preview page={d.pages[0]} size={160} alt="" />}</span>{d.name}</button>)}</div></>}
-      {state.settings.tips && <p className="tip">{state.settings.kit && <Kit size={36} />}<span>{t(dailyTip(Date.now()))}</span></p>}
+      {state.settings.tips && state.settings.tipDay !== today() && <p className="tip">{state.settings.kit && <Kit size={36} />}<span>{t(dailyTip(Date.now()))}</span><button aria-label={t("Close tip")} onClick={() => change(s => ({ ...s, settings: { ...s.settings, tipDay: today() } }))}>×</button></p>}
     </>}
     {!folder && state.folders.length > 0 && <><h2 className="small">{t("Folders")}</h2><div className="shelf" aria-label={t("Folders")}>
       {state.folders.map(f => <span key={f.id} className="card folder"><button onClick={() => go(`folder/${f.id}`)}>{f.name} ({state.docs.filter(d => d.folderId === f.id && d.deletedAt === null).length})</button><button aria-label={t("Options for folder {0}", f.name)} onClick={() => setMenu(f.id)}>⋯</button></span>)}</div></>}
-    {state.settings.tags.length > 0 && <div className="chips" aria-label={t("Filter by tag")}>
-      {state.settings.tags.map(t => <button key={t} aria-pressed={tags.includes(t)} onClick={() => setTags(tags.includes(t) ? tags.filter(x => x !== t) : [...tags, t])}>#{t}</button>)}
-      <select aria-label={t("Tag match")} value={tagMode} onChange={e => setTagMode(e.target.value as typeof tagMode)}><option value="any">{t("Any tag")}</option><option value="all">{t("All tags")}</option><option value="untagged">{t("Untagged")}</option></select></div>}
     <div className="row">
       <select aria-label={t("Sort")} value={sort} onChange={e => setSort(e.target.value as Sort)}>{SORTS.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}</select>
       <button aria-pressed={state.settings.grid} onClick={() => change(s => ({ ...s, settings: { ...s.settings, grid: !s.settings.grid } }))}>{t("Grid view")}</button>

@@ -15,8 +15,9 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
   const { busy, state } = useStore()
   const [searchable, setSearchable] = useState(true)
   const [o, setO] = useState<PdfOptions>({ ...DEFAULT_PDF, book })
-  const [password, setPassword] = useState(''), [realSize, setRealSize] = useState(!!idCard)
+  const [password, setPassword] = useState(''), [again, setAgain] = useState(''), [realSize, setRealSize] = useState(!!idCard)
   const set = (patch: Partial<PdfOptions>) => setO({ ...o, ...patch })
+  const problem = !password ? '' : password.length < 4 ? t("Use at least 4 characters.") : password !== again ? t("The passwords do not match.") : ''
   const save = (share: boolean) => busy(t("Making the PDF"), async () => {
     const jpegs: Uint8Array[] = []
     for (const p of pages) jpegs.push(new Uint8Array(await (await toBlob(await renderPage(p, 2000))).arrayBuffer()))
@@ -47,16 +48,20 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     {!(idCard && realSize) && <>
     <label className="check"><input type="checkbox" checked={!!o.book} onChange={e => set({ book: e.target.checked })} />{" "}{t("Book layout: facing pages side by side")}</label>
     <label>{t("Page size")}<select value={o.size} onChange={e => set({ size: e.target.value as PdfOptions['size'] })}>
-      <option value="a4">A4</option><option value="letter">{t("Letter")}</option><option value="legal">{t("Legal")}</option><option value="fit">{t("Fit to page image")}</option></select></label>
+      <option value="a4">A4</option><option value="letter">{t("Letter")}</option><option value="legal">{t("Legal")}</option><option value="a3">A3</option><option value="a5">A5</option><option value="b4">B4</option><option value="b5">B5</option><option value="tabloid">{t("Tabloid")}</option><option value="executive">{t("Executive")}</option><option value="fit">{t("Fit to page image")}</option></select></label>
     {!o.book && <label>{t("Orientation")}<select value={o.orientation} onChange={e => set({ orientation: e.target.value as PdfOptions['orientation'] })}>
       <option value="auto">{t("Automatic")}</option><option value="portrait">{t("Portrait")}</option><option value="landscape">{t("Landscape")}</option></select></label>}
     {!o.book && <label>{t("Pages per sheet")}<select value={o.perSheet} onChange={e => set({ perSheet: Number(e.target.value) as 1 | 2 })}>
       <option value={1}>{t("One")}</option><option value={2}>{t("Two")}</option></select></label>}
     <label>{t("Margin: {0} pt", o.margin)}<input type="range" min={0} max={72} value={o.margin} onChange={e => set({ margin: Number(e.target.value) })} /></label>
     <label className="check"><input type="checkbox" checked={o.numbers} onChange={e => set({ numbers: e.target.checked })} />{" "}{t("Page numbers")}</label>
+    {o.numbers && <label>{t("Number position")}<select value={o.numberAt ?? 'center'} onChange={e => set({ numberAt: e.target.value as PdfOptions['numberAt'] })}>
+      <option value="left">{t("Bottom left")}</option><option value="center">{t("Bottom centre")}</option><option value="right">{t("Bottom right")}</option></select></label>}
     <label className="check"><input type="checkbox" checked={searchable} onChange={e => setSearchable(e.target.checked)} />{" "}{t("Searchable text (you can find and copy words)")}</label>
     </>}
     <label>{t("Open password (optional)")}<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
-    <div className="row"><button onClick={zip}>{t("Save images ZIP")}</button><button className="primary" onClick={() => save(false)}>{t("Save PDF")}</button><button onClick={() => save(true)}>{t("Share PDF")}</button></div>
+    {password && <label>{t("Type the password again")}<input type="password" autoComplete="new-password" value={again} onChange={e => setAgain(e.target.value)} /></label>}
+    {problem && <p role="status">{problem}</p>}
+    <div className="row"><button onClick={zip}>{t("Save images ZIP")}</button><button className="primary" disabled={!!problem} onClick={() => save(false)}>{t("Save PDF")}</button><button disabled={!!problem} onClick={() => save(true)}>{t("Share PDF")}</button></div>
   </Sheet>
 }

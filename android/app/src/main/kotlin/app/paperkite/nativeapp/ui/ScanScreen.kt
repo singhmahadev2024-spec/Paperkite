@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -231,7 +232,8 @@ fun ScanScreen(model: AppModel) {
         } else if (failed) {
             Text(stringResource(R.string.no_camera))
         } else {
-            Box(Modifier.height(400.dp).aspectRatio(frame, matchHeightConstraintsFirst = true)) {
+            // short screens keep the Capture button in view
+            Box(Modifier.height((LocalConfiguration.current.screenHeightDp * 0.45f).dp).aspectRatio(frame, matchHeightConstraintsFirst = true)) {
                 AndroidView({ scanner.view }, Modifier.fillMaxSize())
                 Canvas(Modifier.fillMaxSize().pointerInput(Unit) {
                     detectTapGestures { at ->

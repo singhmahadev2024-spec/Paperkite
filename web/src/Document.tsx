@@ -2,6 +2,8 @@ import { t } from './i18n'
 import { useState } from 'react'
 import { docText, suggestTitle } from './core/search'
 import { move, splitPages } from './core/library'
+import { uniqueName } from './core/naming'
+import { NewFolderFor } from './menus'
 import { newDoc, patchDoc, useStore } from './store'
 import { ExportSheet } from './ExportSheet'
 import { PDF_TOOLS } from './tools/Tools'
@@ -10,7 +12,7 @@ import { ImportButton, NameSheet, Preview, Sheet } from './ui'
 
 export function Document({ id }: { id: string }) {
   const { state, change, go, busy } = useStore()
-  const [sheet, setSheet] = useState<'name' | 'export' | 'tags' | 'split' | null>(null)
+  const [sheet, setSheet] = useState<'name' | 'export' | 'tags' | 'split' | 'folder' | null>(null)
   const [drag, setDrag] = useState<number | null>(null), [tag, setTag] = useState('')
   const [cuts, setCuts] = useState<number[]>([]), [keep, setKeep] = useState(true)
   const doc = state.docs.find(d => d.id === id && d.deletedAt === null)
@@ -20,8 +22,8 @@ export function Document({ id }: { id: string }) {
   const split = () => {
     change(s => {
       let next = s
-      for (const pages of splitPages(doc.pages, cuts)) {
-        const part = { ...newDoc(next, pages.map(p => ({ ...p, id: crypto.randomUUID() })), doc.folderId), tags: doc.tags }
+      for (const [i, pages] of splitPages(doc.pages, cuts).entries()) {
+        const part = { ...newDoc(next, pages.map(p => ({ ...p, id: crypto.randomUUID() })), doc.folderId), name: uniqueName(`${doc.name} (${i + 1})`, next.docs.map(d => d.name)), tags: doc.tags, idCard: doc.idCard, book: doc.book }
         next = { ...next, docs: [...next.docs, part] }
       }
       return keep ? next : patchDoc(next, id, { deletedAt: Date.now() })
@@ -42,6 +44,8 @@ export function Document({ id }: { id: string }) {
     {doc.pages.length > 0 && <details><summary>{t("PDF tools")}</summary><div className="chips">{PDF_TOOLS.map(([tool, label]) => <button key={tool} onClick={() => busy(t("Preparing the document"), async () => { handoff.files = [await docToSource(doc)]; go(`tool/${tool}`) })}>{t(label)}</button>)}</div></details>}
     <label>{t("Folder")}<select value={doc.folderId ?? ''} onChange={e => change(s => patchDoc(s, id, { folderId: e.target.value || null }))}>
       <option value="">{t("No folder")}</option>{state.folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
+    <button onClick={() => setSheet('folder')}>{t("Move to a new folder")}</button>
+    {sheet === 'folder' && <NewFolderFor docId={id} onClose={() => setSheet(null)} />}
     {doc.tags.length > 0 && <p>{doc.tags.map(t => `#${t}`).join(' ')}</p>}
     <ol className="grid">{doc.pages.map((p, i) => <li key={p.id} draggable onDragStart={() => setDrag(i)} onDragOver={e => e.preventDefault()} onDrop={() => { if (drag !== null) reorder(drag, i); setDrag(null) }}>
       <button className="tile" onClick={() => go(`page/${id}/${p.id}`)}><Preview page={p} size={320} alt={t("Page {0}", i + 1)} /></button>
@@ -64,6 +68,8 @@ export function Document({ id }: { id: string }) {
     </Sheet>}
     {sheet === 'split' && <Sheet title={t("Split into documents")} onClose={() => setSheet(null)}>
       {doc.pages.slice(1).map((p, i) => <label className="check" key={p.id}><input type="checkbox" checked={cuts.includes(i + 1)} onChange={() => setCuts(cuts.includes(i + 1) ? cuts.filter(c => c !== i + 1) : [...cuts, i + 1])} />{" "}{t("Cut between page {0} and {1}", i + 1, i + 2)}</label>)}
+      <div className="row"><button onClick={() => setCuts(doc.pages.slice(1).map((_, i) => i + 1))}>{t("Every page")}</button><button onClick={() => setCuts([])}>{t("Clear cuts")}</button></div>
+      {cuts.length > 0 && <p role="status">{t("You will get: {0}", splitPages(doc.pages.map((_, i) => i + 1), cuts).map(p => p.length > 1 ? `${p[0]}–${p[p.length - 1]}` : p[0]).join(', '))}</p>}
       <label className="check"><input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)} />{" "}{t("Keep the original")}</label>
       <button className="primary" disabled={!cuts.length} onClick={split}>{t("Split into {0} documents", cuts.length + 1)}</button>
     </Sheet>}

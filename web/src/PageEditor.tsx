@@ -72,6 +72,11 @@ export function PageEditor({ docId, pageId }: { docId: string; pageId: string })
         <button onClick={() => change(s => patchDoc(s, docId, { pages: doc.pages.map(p => ({ ...p, filter: page.filter, adjust: { ...page.adjust } })) }))}>{t("Apply look to all pages")}</button>
         <ImportButton label={t("Replace image")} onPages={([first]) => update({ ...first, id: pageId })} />
         <button onClick={() => busy(t("Saving the image"), async () => download(`${doc.name} page ${index + 1}.jpg`, await toBlob(await renderPage(page, 2480))))}>{t("Save image")}</button>
+        <button onClick={() => busy(t("Saving the image"), async () => {
+          const file = new File([await toBlob(await renderPage(page, 2480))], `${doc.name} page ${index + 1}.jpg`, { type: 'image/jpeg' })
+          if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => {})
+          else download(file.name, file)
+        })}>{t("Share page")}</button>
         <button onClick={() => { if (confirm(t("Delete this page?"))) { change(s => patchDoc(s, docId, { pages: doc.pages.filter(p => p.id !== pageId) })); go(`doc/${docId}`) } }}>{t("Delete page")}</button>
       </div>
     </>}

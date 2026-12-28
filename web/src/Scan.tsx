@@ -7,13 +7,38 @@ import { importImage, toBlob } from './render'
 import { newDoc, useStore } from './store'
 import { ImportButton, Preview } from './ui'
 
-export type Draft = { pages: Page[]; mode: Mode; docId: string; idSize: IdSize; portrait: boolean }
+export type Draft = { pages: Page[]; mode: Mode; docId: string; folderId?: string; idSize: IdSize; portrait: boolean }
 export type CameraSettings = { auto: boolean; grid: boolean }
 
-export function Scan({ docId }: { docId: string }) {
+/** Where a scan was asked for: an existing document, a folder, or a mode from Tools. */
+type Target = { docId: string; folderId: string; mode: '' | Mode }
+const scanRoute = (d: Draft) => d.docId ? `scan/${d.docId}` : d.folderId ? `scan//${d.folderId}` : 'scan'
+
+export function Scan(target: Target) {
   const { state, change, go } = useStore()
-  const draft: Draft = state.draft ?? { pages: [], mode: 'document', docId, idSize: 'id1', portrait: false }
-  const setDraft = (fn: (d: Draft) => Draft) => change(s => ({ ...s, draft: fn(s.draft ?? draft) }))
+  const { docId, folderId, mode } = target, old = state.draft
+  const elsewhere = !!old && !!(docId || folderId || mode) && (old.docId !== docId || (old.folderId ?? '') !== folderId || (!!mode && old.mode !== mode))
+  // never add a new scan's pages to an unfinished one without asking
+  if (old && elsewhere && old.pages.length) {
+    const name = state.docs.find(d => d.id === old.docId)?.name ?? state.folders.find(f => f.id === old.folderId)?.name
+    return <>
+      <header><h1>{t("Scan")}</h1></header>
+      <p role="alert">{name ? t("You have an unfinished scan for {0}.", name) : t("You have an unfinished scan.")}</p>
+      <div className="actions"><button className="primary" onClick={() => go(scanRoute(old))}>{t("Continue that scan")}</button>
+        <button onClick={() => { if (confirm(t("Discard the pages in this scan?"))) change(s => ({ ...s, draft: null })) }}>{t("Discard it and start a new one")}</button></div>
+    </>
+  }
+  return <Camera {...target} stale={elsewhere} />
+}
+
+function Camera({ docId, folderId, mode, stale }: Target & { stale: boolean }) {
+  const { state, change, go } = useStore()
+  const target = state.docs.find(d => d.id === docId && d.deletedAt === null)
+  // adding to a document keeps the way it was first scanned
+  const fresh: Draft = { pages: [], mode: mode || (target?.idCard ? 'id' : target?.book ? 'book' : 'document'), docId, folderId, idSize: target?.idCard?.size ?? 'id1', portrait: target?.idCard?.portrait ?? false }
+  const draft: Draft = state.draft && !stale ? state.draft : fresh
+  const setDraft = (fn: (d: Draft) => Draft) => change(s => ({ ...s, draft: fn(s.draft && !stale ? s.draft : draft) }))
+  const adding = state.docs.find(d => d.id === draft.docId && d.deletedAt === null)
   const set = (patch: Partial<Draft>) => setDraft(d => ({ ...d, ...patch }))
   const camera = state.settings.camera
   const setCamera = (patch: Partial<CameraSettings>) => change(s => ({ ...s, settings: { ...s.settings, camera: { ...s.settings.camera, ...patch } } }))
@@ -49,7 +74,11 @@ export function Scan({ docId }: { docId: string }) {
   live.current.on = camera.auto
 
   useEffect(() => {
-    let stream: MediaStream | null = null, running = true, timer = 0
+    let stream: MediaStream | null = null, running = true, timer = 0, awake: WakeLockSentinel | null = null
+    // keep the screen on while the camera is open
+    const stayAwake = () => { navigator.wakeLock?.request('screen').then(l => { if (running) awake = l; else l.release() }).catch(() => {}) }
+    stayAwake()
+    document.addEventListener('visibilitychange', stayAwake)
     const small = document.createElement('canvas'), x = small.getContext('2d', { willReadFrequently: true })!
     const frame = () => {
       const v = video.current
@@ -73,7 +102,7 @@ export function Scan({ docId }: { docId: string }) {
       setTorch((track.current.getCapabilities?.() as { torch?: boolean } | undefined)?.torch ? false : null)
       video.current!.srcObject = s; video.current!.play().catch(() => {}); frame()
     }).catch((e: Error) => setError(e?.name === 'NotAllowedError' ? t("Camera access is off. Allow it for this site in your browser settings, then try again. You can also import photos.") : t("No camera is available here. You can import photos instead.")))
-    return () => { running = false; clearTimeout(timer); stream?.getTracks().forEach(t => t.stop()) }
+    return () => { running = false; clearTimeout(timer); document.removeEventListener('visibilitychange', stayAwake); awake?.release().catch(() => {}); stream?.getTracks().forEach(t => t.stop()) }
   }, [attempt])
 
   const tap = (e: PointerEvent<HTMLDivElement>) => {
@@ -89,11 +118,12 @@ export function Scan({ docId }: { docId: string }) {
   const finish = () => {
     const extra = draft.mode === 'id' ? { idCard: { size: draft.idSize, portrait: draft.portrait } } : draft.mode === 'book' ? { book: true } : {}
     const existing = state.docs.find(d => d.id === draft.docId && d.deletedAt === null)
-    const doc = existing ? { ...existing, ...extra, pages: [...existing.pages, ...draft.pages], updated: Date.now() } : { ...newDoc(state, draft.pages, null), ...extra }
+    const folder = state.folders.some(f => f.id === draft.folderId) ? draft.folderId! : null
+    const doc = existing ? { ...existing, ...extra, pages: [...existing.pages, ...draft.pages], updated: Date.now() } : { ...newDoc(state, draft.pages, folder), ...extra }
     change(s => ({ ...s, draft: null, docs: existing ? s.docs.map(d => d.id === doc.id ? doc : d) : [...s.docs, doc] }))
     go(`doc/${doc.id}`)
   }
-  const discard = () => { if (!draft.pages.length || confirm(t("Discard the pages in this scan?"))) { change(s => ({ ...s, draft: null })); go(docId ? `doc/${docId}` : '') } }
+  const discard = () => { if (!draft.pages.length || confirm(t("Discard the pages in this scan?"))) { change(s => ({ ...s, draft: null })); go(draft.docId ? `doc/${draft.docId}` : draft.folderId ? `folder/${draft.folderId}` : '') } }
 
   const hint = full ? t('Both sides captured. Tap Done.') : error ? '' : warn.dark ? t('Too dark. Add light or use the torch.') : warn.glare && draft.mode === 'id' ? t('Glare on the card. Tilt it slightly.')
     : !quad ? t('Place the page on a darker surface.') : warn.blurry ? t('Hold steady or move closer.') : !camera.auto ? t('Ready. Tap Capture.') : progress > 0 ? t('Hold still…') : t('Ready.')
@@ -101,6 +131,7 @@ export function Scan({ docId }: { docId: string }) {
 
   return <>
     <header><h1>{t("Scan")}</h1><button onClick={discard}>{t("Cancel")}</button></header>
+    {adding && <p>{t("Adding to {0}", adding.name)}</p>}
     <div className="chips" aria-label={t("Scan mode")}>{([['document', 'Document'], ['id', 'ID card'], ['book', 'Book']] as const).map(([v, l]) => <button key={v} aria-pressed={draft.mode === v} disabled={draft.pages.length > 0 && draft.mode !== v} onClick={() => set({ mode: v })}>{t(l)}</button>)}</div>
     {draft.mode === 'id' && draft.pages.length === 0 && <div className="row">
       <select aria-label={t("Card size")} value={draft.idSize} onChange={e => set({ idSize: e.target.value as IdSize })}>{Object.entries(ID_SIZES).map(([k, v]) => <option key={k} value={k}>{t(v.label)}</option>)}</select>

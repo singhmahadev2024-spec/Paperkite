@@ -74,7 +74,7 @@ export function App() {
     if (FAVOURITE_CHOICES.some(f => f[0] === route)) change(s => ({ ...s, settings: { ...s.settings, uses: { ...s.settings.uses, [route]: (s.settings.uses[route] ?? 0) + 1 } } }))
   }, [route, change])
   if (!state) return <main aria-busy={!error}>{error ? <p className="empty">{error}</p> : <><h1>{t("Opening your desk…")}</h1>{[1, 2, 3, 4].map(i => <div key={i} className="placeholder"><span className="shimmer" /></div>)}</>}</main>
-  const [screen, a, b] = route.split('/')
+  const [screen, a, b, c] = route.split('/')
   setLang(state.settings.lang)
   document.documentElement.lang = state.settings.lang
   if (!state.settings.onboarded) return <StoreContext.Provider value={{ state, change, go, busy }}><Onboarding /></StoreContext.Provider>
@@ -82,7 +82,7 @@ export function App() {
     <main key={state.settings.lang}>
       {error && <p role="alert">{error}</p>}
       {screen === 'doc' ? <Document key={a} id={a} /> : screen === 'page' ? <PageEditor key={b} docId={a} pageId={b} />
-        : screen === 'help' ? <Help id={a ?? ''} /> : screen === 'feedback' ? <Feedback /> : screen === 'legal' ? <Legal page={a} /> : screen === 'scan' ? <Scan docId={a ?? ''} /> : screen === 'text' ? <PageText key={b} docId={a} pageId={b} /> : screen === 'qr' ? <Qr /> : screen === 'totext' ? <ImageToText />
+        : screen === 'help' ? <Help id={a ?? ''} /> : screen === 'feedback' ? <Feedback /> : screen === 'legal' ? <Legal page={a} /> : screen === 'scan' ? <Scan docId={a ?? ''} folderId={b ?? ''} mode={c === 'document' || c === 'id' || c === 'book' ? c : ''} /> : screen === 'text' ? <PageText key={b} docId={a} pageId={b} /> : screen === 'qr' ? <Qr /> : screen === 'totext' ? <ImageToText />
         : screen === 'sign' ? <SignPage key={b} docId={a} pageId={b} /> : screen === 'tools' ? <Tools /> : screen === 'tool' ? <Tool key={a} id={a} />
         : screen === 'signatures' ? <Signatures /> : screen === 'trash' ? <Trash /> : screen === 'settings' ? <Settings /> : <Home key={screen === 'folder' ? a : 'home'} folderId={screen === 'folder' ? a : null} />}
     </main>

@@ -1,3 +1,5 @@
+import type { State } from './db'
+import type { Doc } from './core/library'
 import { t } from './i18n'
 import { useEffect, useState } from 'react'
 import { TRASH_DAYS } from './core/library'
@@ -6,6 +8,8 @@ import { fillTemplate } from './core/naming'
 import { clearImages, emptyState, type Settings as S } from './db'
 import { patchDoc, useStore } from './store'
 
+const restore = (s: State, d: Doc) => patchDoc(s, d.id, { deletedAt: null, folderId: s.folders.some(f => f.id === d.folderId) ? d.folderId : null })
+
 export function Trash() {
   const { state, change } = useStore()
   const gone = state.docs.filter(d => d.deletedAt !== null)
@@ -13,8 +17,10 @@ export function Trash() {
     <header><h1>{t("Recently deleted")}</h1></header>
     <p>{t("Documents are removed for good after {0} days.", TRASH_DAYS)}</p>
     {!gone.length && <p className="empty">{t("Nothing here.")}</p>}
-    <ul className="list">{gone.map(d => <li key={d.id} className="row"><b>{d.name}</b>
-      <button onClick={() => change(s => patchDoc(s, d.id, { deletedAt: null, folderId: s.folders.some(f => f.id === d.folderId) ? d.folderId : null }))}>{t("Restore")}</button>
+    {gone.length > 1 && <div className="row"><button onClick={() => change(s => gone.reduce((acc, d) => restore(acc, d), s))}>{t("Restore all")}</button>
+      <button onClick={() => { if (confirm(t("Delete all {0} documents for good?", gone.length))) change(s => ({ ...s, docs: s.docs.filter(d => d.deletedAt === null) })) }}>{t("Empty Recently deleted")}</button></div>}
+    <ul className="list">{gone.map(d => <li key={d.id} className="row"><b>{d.name}</b><small>{t("Days left: {0}", Math.max(0, Math.ceil(TRASH_DAYS - (Date.now() - d.deletedAt!) / 864e5)))}</small>
+      <button onClick={() => change(s => restore(s, d))}>{t("Restore")}</button>
       <button onClick={() => { if (confirm(t("Delete \"{0}\" for good?", d.name))) change(s => ({ ...s, docs: s.docs.filter(x => x.id !== d.id) })) }}>{t("Delete for good")}</button></li>)}</ul>
   </>
 }
@@ -33,6 +39,12 @@ export function Settings() {
       <option value="system">{t("System")}</option><option value="light">{t("Light")}</option><option value="dark">{t("Dark")}</option><option value="black">{t("Pure black")}</option></select></label>
     <label className="wide-only">{t("Sidebar width: {0}px", settings.side)}<input type="range" min={140} max={320} step={10} value={settings.side} onChange={e => set({ side: Number(e.target.value) })} /></label>
     <button onClick={() => go('trash')}>{t("Recently deleted")}</button>
+    <button onClick={() => {
+      const docs = state.docs.filter(d => d.deletedAt === null && !d.pages.length), folders = state.folders.filter(f => !state.docs.some(d => d.folderId === f.id && d.pages.length))
+      if (!docs.length && !folders.length) alert(t("Nothing to remove."))
+      else if (confirm(t("Remove empty items? Documents: {0}. Folders: {1}.", docs.length, folders.length)))
+        change(s => ({ ...s, folders: s.folders.filter(f => !folders.some(x => x.id === f.id)), docs: s.docs.filter(d => !docs.some(x => x.id === d.id)) }))
+    }}>{t("Remove empty documents and folders")}</button>
     <h2>{t("Helper")}</h2>
     <label className="check"><input type="checkbox" checked={settings.kit} onChange={e => set({ kit: e.target.checked })} />{" "}{t("Show Kit")}</label>
     <label className="check"><input type="checkbox" checked={settings.tips} onChange={e => set({ tips: e.target.checked })} />{" "}{t("Daily tip on Home")}</label>

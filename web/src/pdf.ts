@@ -4,9 +4,9 @@ import type { Word } from './core/search'
 import { scriptOf, type Script } from './core/languages'
 import { ID_SIZES, type IdSize } from './core/capture'
 
-export type PdfOptions = { size: 'fit' | 'a4' | 'letter' | 'legal'; orientation: 'auto' | 'portrait' | 'landscape'; margin: number; numbers: boolean; perSheet: 1 | 2; book?: boolean }
+export type PdfOptions = { size: 'fit' | keyof typeof SIZES; orientation: 'auto' | 'portrait' | 'landscape'; margin: number; numbers: boolean; perSheet: 1 | 2; book?: boolean; numberAt?: 'left' | 'center' | 'right' }
 export const DEFAULT_PDF: PdfOptions = { size: 'a4', orientation: 'auto', margin: 24, numbers: false, perSheet: 1 }
-const SIZES = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008] } as const
+export const SIZES = { a4: [595.28, 841.89], letter: [612, 792], legal: [612, 1008], a3: [841.89, 1190.55], a5: [419.53, 595.28], b4: [708.66, 1000.63], b5: [498.9, 708.66], tabloid: [792, 1224], executive: [522, 756] } as const
 
 /** Recognised words for one page image, with a font for each Indic script among them. */
 export type TextLayer = { words: Word[][]; fonts?: Partial<Record<Script, Uint8Array>> }
@@ -73,7 +73,7 @@ export async function buildPdf(jpegs: Uint8Array[], options: PdfOptions, text?: 
       page.drawImage(image, box)
       if (text?.words[i + k]?.length) drawWords(page, text.words[i + k], box, fonts)
     })
-    if (o.numbers) page.drawText(String(i / o.perSheet + 1), { x: w / 2 - 3, y: 10, size: 10, font, color: rgb(0.3, 0.3, 0.3) })
+    if (o.numbers) page.drawText(String(i / o.perSheet + 1), { x: o.numberAt === 'left' ? Math.max(12, o.margin) : o.numberAt === 'right' ? w - Math.max(12, o.margin) - 8 : w / 2 - 3, y: 10, size: 10, font, color: rgb(0.3, 0.3, 0.3) })
   }
   return pdf.save()
 }

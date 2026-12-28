@@ -22,7 +22,7 @@ License for new code: **Apache-2.0**.
 3. Web app: camera scanning, settings, help, onboarding, languages
 4. Android, both ways (built by GitHub Actions, because the Android SDK cannot be downloaded in this workspace):
    - `android-shell/`: the web app inside an Android app. Done, see below.
-   - `android/`: fully native Kotlin and Compose, same order as above. Not started. The A column below tracks this one.
+   - `android/`: fully native Kotlin and Compose, same order as above. Stage 1 done: scan, crop, filters, PDF export. The A column below tracks this one.
 
 ## Android shell (android-shell/)
 - [x] All web features, offline, with no Internet permission; Android 10 or newer
@@ -34,40 +34,58 @@ License for new code: **Apache-2.0**.
 
 ## Checklist (W = web, A = Android; x = done, ~ = partly done)
 ### Home and library
-- [x] W [ ] A  Search bar, Scan / Import / Folder actions, recent folders and documents, loading placeholders
-- [x] W [ ] A  Favourite tools that adapt to use; daily tip
-- [x] W [ ] A  Folder shelf and grid, six sorts, rename / move / delete menu, multi-select to merge
-- [x] W [ ] A  Folders (create, rename, delete, add documents, export as one PDF or ZIP)
-- [x] W [ ] A  Tags (manage, filter any / all / untagged)
+- [~] W [ ] A  Search bar, Scan / Import / Folder actions, recent folders and documents, loading placeholders
+- [~] W [ ] A  Favourite tools that adapt to use; daily tip
+- [~] W [ ] A  Folder shelf and grid, six sorts, rename / move / delete menu, multi-select to merge
+- [~] W [ ] A  Folders (create, rename, delete, add documents, export as one PDF or ZIP)
+- [~] W [ ] A  Tags (manage, filter any / all / untagged)
 - [x] W [ ] A  Naming templates and Suggest name
-- [x] W [ ] A  Recently deleted (restore, expiry)
-- [x] W [ ] A  Phone and tablet layouts, resizable sidebar *(sidebar width is set in Settings)*
+- [~] W [ ] A  Recently deleted (restore, expiry)
+- [~] W [ ] A  Phone and tablet layouts, resizable sidebar *(sidebar width is set in Settings)*
 ### Capture
-- [x] W [ ] A  Camera permission flow, manual capture, torch, grid, tap to focus *(torch and tap to focus depend on the browser; not yet tried on a real phone)*
-- [x] W [ ] A  Corner overlay, stability, auto-capture countdown, quality warnings *(edge detection is basic; needs tuning on real photos)*
-- [x] W [ ] A  Document, ID card (front/back, orientation, sizes, glare) and Book modes
-- [x] W [ ] A  Multi-page sessions, retake
+- [~] W [~] A  Camera permission flow, manual capture, torch, grid, tap to focus *(torch and tap to focus depend on the browser; not yet tried on a real phone)*
+- [~] W [~] A  Corner overlay, stability, auto-capture countdown, quality warnings *(edge detection is basic; needs tuning on real photos)*
+- [~] W [~] A  Document, ID card (front/back, orientation, sizes, glare) and Book modes
+- [~] W [x] A  Multi-page sessions, retake
 - [ ] W [ ] A  Document gate, model choice, automatic selection, benchmark *(nothing yet: needs a new detection model and permissive training data)*
-- [x] W [ ] A  Import up to 50 images
+- [x] W [x] A  Import up to 50 images
 ### Documents and pages
-- [x] W [ ] A  Page grid, reorder, delete, add, split into documents, needs-review flag
-- [x] W [ ] A  Full-screen preview with zoom and page actions
-- [x] W [ ] A  Crop with four handles, detect, rotate, reset; non-destructive edits
-- [x] W [ ] A  Ten filters, intensity and adjustments, compare, apply to all *(first versions; quality needs tuning on real photos)*
+- [~] W [~] A  Page grid, reorder, delete, add, split into documents, needs-review flag
+- [~] W [ ] A  Full-screen preview with zoom and page actions
+- [x] W [x] A  Crop with four handles, detect, rotate, reset; non-destructive edits
+- [x] W [~] A  Ten filters, intensity and adjustments, compare, apply to all *(first versions; quality needs tuning on real photos)*
 ### Export and PDF tools
-- [x] W [ ] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(Indic text is stored as ActualText: readers that ignore it, including PDF.js, will not find those words)*
-- [x] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
+- [~] W [~] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(Indic text is stored as ActualText: readers that ignore it, including PDF.js, will not find those words)*
+- [~] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
 - [x] W [ ] A  Signatures and initials (draw, import), date / text / checkbox marks
 ### Text, search, QR
 - [~] W [ ] A  On-device OCR, text and on-page views, edit, copy, image to text *(web: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Spanish, French, German; checked on clean printed samples only; more languages and the Indra option to add)*
 - [~] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers the nine Indic scripts above, with a simple letter-by-letter spelling)*
-- [x] W [ ] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
+- [~] W [ ] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
 ### App
 - [~] W [ ] A  Theme and pure black, helper settings, language, storage, clear data *(web: English and Hindi; Hindi wording not yet reviewed by a native speaker; 25 languages in the reference, so more to add)*
-- [x] W [ ] A  Help, feedback, about, licenses, legal pages *(legal text is a draft to review; feedback has no destination address yet)*
+- [~] W [ ] A  Help, feedback, about, licenses, legal pages *(legal text is a draft to review; feedback has no destination address yet)*
 - [~] W [ ] A  Onboarding, rating prompt, update checks *(onboarding done; rating prompt and update checks belong to the Android build)*
 - [~] W [ ] A  Accessibility, tests *(web: axe-core scan passes on the screens in e2e/a11y.mjs, light, dark and black; file buttons reachable by keyboard; unit and browser tests. Not yet tried with a real screen reader)*
 ### Android only
 - [ ] A  Six widgets, launcher shortcuts, open/share PDFs and images from other apps, GitHub and Play builds
 ### Also in the Scanly repo (confirm if wanted)
 - [ ] Marketing website (separate checkout, not part of the app repo)
+
+## Gaps found by the audit of 2026-12-28
+The web rows marked ~ above work, but miss parts of the reference behaviour.
+
+Fixed since: folder scans stay in the folder; unfinished scans are no longer mixed; tag filters show during search; screen stays on while scanning; Tools can start document / ID / book scans; folders appear in search; new folder while moving; delete folder with documents; restore all, empty and days left in Recently deleted; remove empty items; numbered split names and preview; more paper sizes, number position, password confirmation; share one page; copy all text; close the daily tip.
+
+### Web, still open
+- Capture: retake a saved page with the camera; on-screen ID card guide and automatic card orientation; one book page per capture with the facing page trimmed; open-settings help when the camera is blocked; lens-blocked and framing warnings; much stronger edge detection; name a scan before starting
+- Search: date and folder filters, sort, OR, suggestions while typing, browse by type
+- Home and library: tool tiles with art, view all, hold for help; richer "Add documents" rows; Recently deleted for folders, undo, multi-select
+- Viewing: tap to hide controls in preview and reader; reader pinch zoom; picture preview per filter; sign several pages of a scan at once
+- Export: preview of sheets; ID layouts on any paper and for any two-page document; share page images; PDF options, search text and share for folder export; progress with cancel; PDF tools on a scan keep its text
+- Tools and QR: hold a tool for help and open a tool from help; back returns to where the tool was opened; join Wi-Fi and save contacts
+- Settings and help: more languages (2 of 25) and follow system; language and camera steps in onboarding; storage breakdown; About and version; tags and templates editing; help categories; feedback address and images; helper coaching and switches; more OCR languages
+- Tablet: two-pane layouts, draggable sidebar, landscape camera
+
+### Android shell, still open
+Add shared images to an existing document; recent-documents, favourite-tools, action-bar and ID widgets; Import widget and Import / Library shortcuts; choose a save folder; files over 40 MB.

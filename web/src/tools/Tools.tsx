@@ -19,6 +19,7 @@ export function Tools() {
   return <>
     <header><h1>{t("Tools")}</h1></header>
     <h2>{t("Scan")}</h2>
+    <div className="tools">{([['document', 'Scan a document'], ['id', 'Scan ID card'], ['book', 'Scan book']] as const).map(([mode, label]) => <button key={mode} onClick={() => go(`scan///${mode}`)}>{t(label)}</button>)}</div>
     <ImportButton label={t("Images to PDF")} onPages={pages => { const d = newDoc(state, pages, null); change(s => ({ ...s, docs: [...s.docs, d] })); go(`doc/${d.id}`) }} />
     <h2>{t("PDF")}</h2>
     <div className="tools">{PDF_TOOLS.map(([id, label]) => <button key={id} onClick={() => { handoff.files = []; go(`tool/${id}`) }}>{t(label)}</button>)}</div>
