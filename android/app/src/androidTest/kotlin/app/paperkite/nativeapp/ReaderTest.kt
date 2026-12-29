@@ -8,12 +8,15 @@ import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.paperkite.nativeapp.core.Filter
+import app.paperkite.nativeapp.core.Jpeg
 import app.paperkite.nativeapp.core.Mark
+import app.paperkite.nativeapp.core.buildPdf
 import app.paperkite.nativeapp.core.fold
 import app.paperkite.nativeapp.core.fullQuad
 import app.paperkite.nativeapp.core.plainText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
@@ -55,5 +58,40 @@ class ReaderTest {
         val drawn = images.render(page, 600)
         assertEquals(Color.RED, drawn.getPixel(drawn.width / 2, drawn.height / 2))
         assertTrue(Color.green(drawn.getPixel(5, 5)) > 240)
+    }
+
+    @Test
+    fun pdfToolsWorkOnRealFiles() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val white = Bitmap.createBitmap(200, 300, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+        val jpeg = Jpeg(white.jpeg(), 200, 300)
+        fun open(bytes: ByteArray, name: String, password: String = "") =
+            PdfTools.open(context, File(context.cacheDir, name).apply { writeBytes(bytes) }, name, password)
+
+        val two = open(buildPdf(listOf(jpeg, jpeg)), "two")
+        assertEquals(4, open(PdfTools.merge(context, listOf(two, two)), "merged").pages)
+        assertEquals(listOf(1, 1), PdfTools.split(two, listOf(listOf(2), listOf(1))).mapIndexed { i, b -> open(b, "part$i").pages })
+        assertEquals(2, open(PdfTools.compress(context, two, 100, 50), "small").pages)
+
+        val locked = PdfTools.protect(two, "secret", true)
+        try {
+            open(locked, "locked")
+            fail("opened without the password")
+        } catch (e: PasswordNeeded) {
+        }
+        val opened = open(locked, "locked", "secret")
+        assertEquals(2, open(PdfTools.unlock(opened), "unlocked").pages)
+
+        val red = Bitmap.createBitmap(40, 20, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.RED) }
+        val signed = open(PdfTools.sign(two, 0, red, 0.25, 0.25, 0.5), "signed")
+        PdfTools.Pictures(context, signed).use {
+            val page = it.draw(0, 72)!!
+            assertTrue(Color.green(page.getPixel(page.width / 2, (page.height * 0.3).toInt())) < 80)
+        }
+        val marked = open(PdfTools.watermark(two, red, 50, 100, false, false, true), "marked")
+        PdfTools.Pictures(context, marked).use {
+            val page = it.draw(0, 72)!!
+            assertTrue(Color.green(page.getPixel(page.width / 2, page.height / 2)) < 80)
+        }
     }
 }

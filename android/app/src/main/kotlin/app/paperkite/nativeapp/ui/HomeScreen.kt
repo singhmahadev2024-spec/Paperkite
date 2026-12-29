@@ -83,6 +83,7 @@ fun HomeScreen(model: AppModel, folderId: String?) {
                 OutlinedButton(onClick = pick) { Text(stringResource(R.string.import_images)) }
                 if (folder == null) {
                     OutlinedButton(onClick = { naming = true }) { Text(stringResource(R.string.new_folder)) }
+                    OutlinedButton(onClick = { model.go(Screen.Tools) }) { Text(stringResource(R.string.tools)) }
                     OutlinedButton(onClick = { model.go(Screen.Qr) }) { Text(stringResource(R.string.qr)) }
                     OutlinedButton(onClick = { model.go(Screen.Trash) }) { Text(stringResource(R.string.trash)) }
                 } else {

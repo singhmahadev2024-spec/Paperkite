@@ -106,6 +106,9 @@ class Images(private val context: Context, private val folder: File) {
         return name
     }
 
+    /** Keep a finished JPEG as a new photo and return its name. */
+    fun add(jpeg: ByteArray): String = UUID.randomUUID().toString().also { File(folder, it).writeBytes(jpeg) }
+
     fun picture(name: String): Bitmap? = BitmapFactory.decodeFile(File(folder, name).path)
 
     /** A picture from elsewhere, turned the right way and no larger than 2480 pixels. */

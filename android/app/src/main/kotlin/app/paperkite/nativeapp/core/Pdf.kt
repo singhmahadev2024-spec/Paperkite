@@ -17,6 +17,8 @@ data class PdfOptions(
     val numbers: Boolean = false,
     val perSheet: Int = 1,
     val book: Boolean = false,
+    /** Points for each picture pixel when the sheet fits the picture. */
+    val scale: Double = 0.36,
 )
 
 private class Placed(val image: Int, val x: Double, val y: Double, val w: Double, val h: Double)
@@ -113,8 +115,8 @@ fun buildPdf(images: List<Jpeg>, options: PdfOptions = PdfOptions()): ByteArray 
         var w: Double
         var h: Double
         if (o.size == PageSize.Fit && o.perSheet == 1) {
-            w = first.width * 0.36 + margin * 2
-            h = first.height * 0.36 + margin * 2 + foot
+            w = first.width * o.scale + margin * 2
+            h = first.height * o.scale + margin * 2 + foot
         } else {
             val size = if (o.size == PageSize.Fit) PageSize.A4 else o.size
             val wide = o.orientation == Orientation.Landscape || (o.orientation == Orientation.Auto && o.perSheet == 1 && first.width > first.height)

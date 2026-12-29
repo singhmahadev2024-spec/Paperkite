@@ -1,6 +1,7 @@
 package app.paperkite.nativeapp
 
 import android.app.Application
+import android.graphics.Bitmap
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.runtime.getValue
@@ -11,6 +12,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.paperkite.nativeapp.core.Doc
 import app.paperkite.nativeapp.core.Folder
+import app.paperkite.nativeapp.core.Signature
 import app.paperkite.nativeapp.core.freshText
 import app.paperkite.nativeapp.core.uniqueName
 import app.paperkite.nativeapp.core.Mode
@@ -22,6 +24,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
+enum class Tool { Read, Merge, Split, Compress, Password, Watermark, Images, Sign }
+
 sealed interface Screen {
     data object Home : Screen
     data class FolderView(val id: String) : Screen
@@ -32,6 +36,8 @@ sealed interface Screen {
     data class Text(val doc: String) : Screen
     data class Sign(val doc: String, val page: String) : Screen
     data object Qr : Screen
+    data object Tools : Screen
+    data class PdfTool(val tool: Tool, val start: Uri? = null) : Screen
 }
 
 class AppModel(app: Application) : AndroidViewModel(app) {
@@ -92,6 +98,13 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         val folder = Folder(UUID.randomUUID().toString(), uniqueName(name.trim(), store.library.folders.map { it.name }))
         store.change { it.copy(folders = it.folders + folder) }
         return folder
+    }
+
+    /** Keep a signature for later and return the name of its picture. */
+    fun addSignature(picture: Bitmap): String {
+        val image = images.save(picture)
+        store.change { it.copy(signatures = it.signatures + Signature(UUID.randomUUID().toString(), image)) }
+        return image
     }
 
     fun addDoc(doc: Doc) = store.change { it.copy(docs = listOf(doc) + it.docs) }

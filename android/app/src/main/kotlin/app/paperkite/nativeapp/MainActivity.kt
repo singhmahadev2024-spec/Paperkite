@@ -23,7 +23,9 @@ import app.paperkite.nativeapp.ui.DocumentScreen
 import app.paperkite.nativeapp.ui.EditorScreen
 import app.paperkite.nativeapp.ui.HomeScreen
 import app.paperkite.nativeapp.ui.PaperkiteTheme
+import app.paperkite.nativeapp.ui.PdfToolScreen
 import app.paperkite.nativeapp.ui.QrScreen
+import app.paperkite.nativeapp.ui.ToolsScreen
 import app.paperkite.nativeapp.ui.SignScreen
 import app.paperkite.nativeapp.ui.ScanScreen
 import app.paperkite.nativeapp.ui.TextScreen
@@ -50,6 +52,8 @@ class MainActivity : ComponentActivity() {
                             is Screen.Text -> TextScreen(model, screen.doc)
                             is Screen.Sign -> SignScreen(model, screen.doc, screen.page)
                             Screen.Qr -> QrScreen(model)
+                            Screen.Tools -> ToolsScreen(model)
+                            is Screen.PdfTool -> PdfToolScreen(model, screen.tool, screen.start)
                         }
                     }
                     if (model.busy) {

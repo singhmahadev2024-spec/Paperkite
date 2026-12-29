@@ -160,4 +160,20 @@ class CoreTest {
         assertEquals(1.0, mark.resized(99.0).w, 1e-9)
         assertEquals(0.03, mark.resized(0.0001).w, 1e-9)
     }
+
+    @Test
+    fun pageRangesAndStamps() {
+        assertEquals(listOf(listOf(1, 2, 3), listOf(6), listOf(8, 7)), parseRanges("1-3, 6, 8-7", 8))
+        assertEquals(null, parseRanges("9", 8))
+        assertEquals(null, parseRanges("", 8))
+        assertEquals(listOf(listOf(1, 2), listOf(3)), everyN(3, 2))
+        val spot = watermarkSpots(600.0, 800.0, 4.0, 100, false, false).single()
+        assertEquals(600.0, spot.w, 1e-9)
+        assertTrue(watermarkSpots(600.0, 800.0, 4.0, 30, true, true).size > 4)
+        // on a page turned a quarter, the stamp starts from the other side and turns with it
+        val (x, y, angle) = placement(800.0, 600.0, 90, Spot(100.0, 50.0, 20.0, 10.0, 0.0))
+        assertEquals(755.0, x, 1e-9)
+        assertEquals(90.0, y, 1e-9)
+        assertEquals(Math.PI / 2, angle, 1e-9)
+    }
 }

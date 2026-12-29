@@ -47,6 +47,7 @@ val ocrData = tasks.register<OcrData>("ocrData") {
 androidComponents.onVariants { it.sources.assets?.addGeneratedSourceDirectory(ocrData, OcrData::output) }
 
 dependencies {
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation("com.google.zxing:core:3.5.3")
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
     val compose = platform("androidx.compose:compose-bom:2026.08.00")

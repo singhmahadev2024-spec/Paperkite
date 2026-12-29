@@ -77,7 +77,7 @@ import kotlin.math.min
 private val INKS = listOf(0xFF14225C.toInt() to R.string.ink_navy, 0xFF111111.toInt() to R.string.ink_black, 0xFF1550D8.toInt() to R.string.ink_blue, 0xFFC3202C.toInt() to R.string.ink_red)
 
 /** Text drawn as a picture, so every script the phone can show also reaches the PDF. */
-private fun textPicture(text: String, ink: Int): Bitmap {
+internal fun textPicture(text: String, ink: Int): Bitmap {
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 96f; color = ink; typeface = Typeface.DEFAULT_BOLD }
     val metrics = paint.fontMetrics
     val bitmap = Bitmap.createBitmap(ceil(paint.measureText(text)).toInt() + 16, ceil(metrics.bottom - metrics.top).toInt(), Bitmap.Config.ARGB_8888)
@@ -98,7 +98,7 @@ private fun boxPicture(ticked: Boolean, ink: Int): Bitmap {
 }
 
 /** A signature drawn with a finger, cut to its ink; null when nothing was drawn. */
-private fun inkPicture(strokes: List<List<Offset>>, ink: Int, pad: IntSize): Bitmap? {
+internal fun inkPicture(strokes: List<List<Offset>>, ink: Int, pad: IntSize): Bitmap? {
     val points = strokes.flatten()
     if (points.isEmpty() || pad.width == 0) return null
     val margin = 8f
@@ -119,7 +119,7 @@ private fun inkPicture(strokes: List<List<Offset>>, ink: Int, pad: IntSize): Bit
 }
 
 @Composable
-private fun SignaturePad(onClose: () -> Unit, onSave: (List<List<Offset>>, IntSize) -> Unit) {
+internal fun SignaturePad(onClose: () -> Unit, onSave: (List<List<Offset>>, IntSize) -> Unit) {
     val strokes = remember { mutableStateListOf<List<Offset>>() }
     var size by remember { mutableStateOf(IntSize.Zero) }
     val label = stringResource(R.string.draw_here)
@@ -240,8 +240,7 @@ fun SignScreen(model: AppModel, docId: String, pageId: String) {
     }
     if (drawing) SignaturePad({ drawing = false }) { strokes, size ->
         val picture = inkPicture(strokes, ink, size) ?: return@SignaturePad
-        val image = model.images.save(picture)
-        model.store.change { it.copy(signatures = it.signatures + Signature(UUID.randomUUID().toString(), image)) }
+        val image = model.addSignature(picture)
         place(picture, image, 0.3)
     }
     if (writing) NameDialog("", { writing = false }) { place(textPicture(it.trim(), ink), null, min(0.8, 0.025 * it.trim().length)) }
