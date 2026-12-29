@@ -14,7 +14,7 @@ import { Feedback, Help, Legal } from './Help'
 import { remember } from './core/gesture'
 import { Onboarding } from './Onboarding'
 import { FAVOURITE_CHOICES } from './core/favourites'
-import { Scan } from './Scan'
+import { Retake, Scan } from './Scan'
 import { useIndexer } from './useIndexer'
 import { newDoc, StoreContext } from './store'
 import { listen } from './android'
@@ -82,7 +82,7 @@ export function App() {
     <main key={state.settings.lang}>
       {error && <p role="alert">{error}</p>}
       {screen === 'doc' ? <Document key={a} id={a} /> : screen === 'page' ? <PageEditor key={b} docId={a} pageId={b} />
-        : screen === 'help' ? <Help id={a ?? ''} /> : screen === 'feedback' ? <Feedback /> : screen === 'legal' ? <Legal page={a} /> : screen === 'scan' ? <Scan docId={a ?? ''} folderId={b ?? ''} mode={c === 'document' || c === 'id' || c === 'book' ? c : ''} /> : screen === 'text' ? <PageText key={b} docId={a} pageId={b} /> : screen === 'qr' ? <Qr /> : screen === 'totext' ? <ImageToText />
+        : screen === 'help' ? <Help id={a ?? ''} /> : screen === 'feedback' ? <Feedback /> : screen === 'legal' ? <Legal page={a} /> : screen === 'retake' ? <Retake key={b} docId={a} pageId={b} /> : screen === 'scan' ? <Scan docId={a ?? ''} folderId={b ?? ''} mode={c === 'document' || c === 'id' || c === 'book' ? c : ''} /> : screen === 'text' ? <PageText key={b} docId={a} pageId={b} /> : screen === 'qr' ? <Qr /> : screen === 'totext' ? <ImageToText />
         : screen === 'sign' ? <SignPage key={b} docId={a} pageId={b} /> : screen === 'tools' ? <Tools /> : screen === 'tool' ? <Tool key={a} id={a} />
         : screen === 'signatures' ? <Signatures /> : screen === 'trash' ? <Trash /> : screen === 'settings' ? <Settings /> : <Home key={screen === 'folder' ? a : 'home'} folderId={screen === 'folder' ? a : null} />}
     </main>

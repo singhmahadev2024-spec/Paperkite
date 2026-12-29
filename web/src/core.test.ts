@@ -36,6 +36,31 @@ describe('geometry', () => {
     expect(q[0].x).toBeCloseTo(0.25, 1)
     expect(q[2].y).toBeCloseTo(0.8, 1)
   })
+  const scene = (desk: (x: number, y: number) => number, paper: (x: number, y: number) => number) => {
+    const w = 120, h = 160, px = new Uint8ClampedArray(w * h * 4)
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const inside = x >= 24 && x < 96 && y >= 32 && y < 128
+      // lines of print
+      const v = inside ? (y % 12 < 2 && x > 34 && x < 86 ? 60 : paper(x, y)) : desk(x, y)
+      px.set([v, v, v, 255], (y * w + x) * 4)
+    }
+    return detectQuad(px, w, h)!
+  }
+  const near = (q: ReturnType<typeof scene>) => {
+    expect(q).toBeTruthy()
+    for (const [p, x, y] of [[q[0], 0.2, 0.2], [q[1], 0.8, 0.2], [q[2], 0.8, 0.8], [q[3], 0.2, 0.8]] as const) {
+      expect(Math.abs(p.x - x)).toBeLessThan(0.05)
+      expect(Math.abs(p.y - y)).toBeLessThan(0.05)
+    }
+  }
+  it('finds a white sheet on a pale desk', () => near(scene(() => 185, () => 235)))
+  it('finds a dark page on a light desk', () => near(scene(() => 215, () => 90)))
+  it('copes with light falling off across the picture', () => near(scene((x, y) => 40 + x, (x, y) => 250 - y / 2)))
+  it('ignores a small bright object beside the page', () => near(scene((x, y) => x > 104 && y < 20 ? 250 : 45, () => 225)))
+  it('reports nothing on plain noise', () => {
+    let seed = 1
+    expect(scene(() => (seed = (seed * 75) % 65537) % 256, () => (seed = (seed * 75) % 65537) % 256)).toBeNull()
+  })
   it('reports nothing on a blank frame', () => {
     expect(detectQuad(new Uint8ClampedArray(100 * 100 * 4).fill(40), 100, 100)).toBeNull()
   })

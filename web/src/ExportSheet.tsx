@@ -10,6 +10,7 @@ import { buildIdSheet, buildPdf, DEFAULT_PDF, type PdfOptions, type TextLayer } 
 import { renderPage, toBlob } from './render'
 import { useStore } from './store'
 import { download, Sheet } from './ui'
+import { drawPdfPage, openPdf } from './pdfview'
 
 export function ExportSheet({ name, pages, idCard, book, onClose }: { name: string; pages: Page[]; idCard?: Doc['idCard']; book?: boolean; onClose: () => void }) {
   const { busy, state } = useStore()
@@ -18,9 +19,25 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
   const [password, setPassword] = useState(''), [again, setAgain] = useState(''), [realSize, setRealSize] = useState(!!idCard)
   const set = (patch: Partial<PdfOptions>) => setO({ ...o, ...patch })
   const problem = !password ? '' : password.length < 4 ? t("Use at least 4 characters.") : password !== again ? t("The passwords do not match.") : ''
+  const images = async (list: Page[], size: number) => {
+    const out: Uint8Array[] = []
+    for (const p of list) out.push(new Uint8Array(await (await toBlob(await renderPage(p, size))).arrayBuffer()))
+    return out
+  }
+  const layout = (jpegs: Uint8Array[], text?: TextLayer) => idCard && realSize ? buildIdSheet(jpegs, idCard.size, idCard.portrait) : buildPdf(jpegs, o, text)
+  const [sheets, setSheets] = useState<{ urls: string[]; total: number; of: string } | null>(null)
+  // a preview made with other settings is out of date
+  const settings = JSON.stringify([o, realSize])
+  const preview = () => busy(t("Making the preview"), async () => {
+    const pdf = await openPdf(await layout(await images(pages.slice(0, 8), 800)))
+    const urls: string[] = []
+    for (let n = 1; n <= Math.min(4, pdf.numPages); n++) urls.push((await drawPdfPage(pdf, n, 500)).toDataURL('image/jpeg', 0.8))
+    const perSheet = idCard && realSize ? 2 : o.book ? 2 : o.perSheet
+    setSheets({ urls, total: Math.ceil(pages.length / perSheet), of: settings })
+    await pdf.loadingTask.destroy()
+  })
   const save = (share: boolean) => busy(t("Making the PDF"), async () => {
-    const jpegs: Uint8Array[] = []
-    for (const p of pages) jpegs.push(new Uint8Array(await (await toBlob(await renderPage(p, 2000))).arrayBuffer()))
+    const jpegs = await images(pages, 2000)
     let text: TextLayer | undefined
     if (searchable && !(idCard && realSize)) {
       const langs = state.settings.ocr, words: Word[][] = []
@@ -30,7 +47,7 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
         if (script) fonts[script] = new Uint8Array(await (await fetch(new URL(`ocr/${script}.ttf`, document.baseURI))).arrayBuffer())
       text = { words, fonts }
     }
-    const plain = idCard && realSize ? await buildIdSheet(jpegs, idCard.size, idCard.portrait) : await buildPdf(jpegs, o, text)
+    const plain = await layout(jpegs, text)
     const bytes = password ? await protect(plain, password, false) : plain
     const file = new File([bytes as BlobPart], `${name}.pdf`, { type: 'application/pdf' })
     if (share && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => {})
@@ -62,6 +79,10 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     <label>{t("Open password (optional)")}<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
     {password && <label>{t("Type the password again")}<input type="password" autoComplete="new-password" value={again} onChange={e => setAgain(e.target.value)} /></label>}
     {problem && <p role="status">{problem}</p>}
+    <button onClick={preview}>{t("Preview sheets")}</button>
+    {sheets?.of === settings && <>
+      <div className="shelf sheets">{sheets.urls.map((u, i) => <img key={i} src={u} alt={t("Sheet {0}", i + 1)} />)}</div>
+      <p role="status">{t("{0} sheets in all", sheets.total)}</p></>}
     <div className="row"><button onClick={zip}>{t("Save images ZIP")}</button><button className="primary" disabled={!!problem} onClick={() => save(false)}>{t("Save PDF")}</button><button disabled={!!problem} onClick={() => save(true)}>{t("Share PDF")}</button></div>
   </Sheet>
 }

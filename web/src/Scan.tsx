@@ -4,7 +4,7 @@ import { ID_SIZES, idAspect, quality, signature, splitBook, startAuto, step, typ
 import { detectQuad, type Quad } from './core/geometry'
 import type { Page } from './core/library'
 import { importImage, toBlob } from './render'
-import { newDoc, useStore } from './store'
+import { newDoc, patchDoc, useStore } from './store'
 import { ImportButton, Preview } from './ui'
 
 export type Draft = { pages: Page[]; mode: Mode; docId: string; folderId?: string; idSize: IdSize; portrait: boolean }
@@ -31,13 +31,20 @@ export function Scan(target: Target) {
   return <Camera {...target} stale={elsewhere} />
 }
 
-function Camera({ docId, folderId, mode, stale }: Target & { stale: boolean }) {
+/** Photograph a saved page again. Its filter, adjustments and marks stay. */
+export function Retake({ docId, pageId }: { docId: string; pageId: string }) {
+  return <Camera docId={docId} folderId="" mode="" stale replace={pageId} />
+}
+
+function Camera({ docId, folderId, mode, stale, replace }: Target & { stale: boolean; replace?: string }) {
   const { state, change, go } = useStore()
   const target = state.docs.find(d => d.id === docId && d.deletedAt === null)
   // adding to a document keeps the way it was first scanned
   const fresh: Draft = { pages: [], mode: mode || (target?.idCard ? 'id' : target?.book ? 'book' : 'document'), docId, folderId, idSize: target?.idCard?.size ?? 'id1', portrait: target?.idCard?.portrait ?? false }
-  const draft: Draft = state.draft && !stale ? state.draft : fresh
-  const setDraft = (fn: (d: Draft) => Draft) => change(s => ({ ...s, draft: fn(s.draft && !stale ? s.draft : draft) }))
+  if (replace) fresh.mode = target?.idCard ? 'id' : 'document'
+  const [own, setOwn] = useState<Draft>(fresh)
+  const draft: Draft = replace ? own : state.draft && !stale ? state.draft : fresh
+  const setDraft = (fn: (d: Draft) => Draft) => replace ? setOwn(fn) : change(s => ({ ...s, draft: fn(s.draft && !stale ? s.draft : draft) }))
   const adding = state.docs.find(d => d.id === draft.docId && d.deletedAt === null)
   const set = (patch: Partial<Draft>) => setDraft(d => ({ ...d, ...patch }))
   const camera = state.settings.camera
@@ -50,7 +57,11 @@ function Camera({ docId, folderId, mode, stale }: Target & { stale: boolean }) {
   const [torch, setTorch] = useState<boolean | null>(null), [focus, setFocus] = useState<{ x: number; y: number } | null>(null)
   const [retake, setRetake] = useState<number | null>(null)
   const shooting = useRef(false), live = useRef({ auto: startAuto(), capture: async () => {}, on: camera.auto })
-  const full = draft.mode === 'id' && draft.pages.length >= 2 && retake === null
+  const full = !replace && draft.mode === 'id' && draft.pages.length >= 2 && retake === null
+  const swap = (page: Page) => {
+    change(s => patchDoc(s, docId, { pages: s.docs.find(d => d.id === docId)!.pages.map(p => p.id === replace ? { ...page, id: p.id, filter: p.filter, adjust: p.adjust, marks: p.marks, aspect: p.aspect } : p) }))
+    go(`page/${docId}/${replace}`)
+  }
 
   const capture = async () => {
     const v = video.current
@@ -63,6 +74,7 @@ function Camera({ docId, folderId, mode, stale }: Target & { stale: boolean }) {
       let made = [page]
       if (draft.mode === 'book') made = splitBook(page.quad).map(q => ({ ...page, id: crypto.randomUUID(), quad: q }))
       if (draft.mode === 'id') made = [{ ...page, filter: 'original', aspect: idAspect(draft.idSize, draft.portrait) }]
+      if (replace) { navigator.vibrate?.(40); return swap(made[0]) }
       // a book capture replaces its own pair
       const count = draft.mode === 'book' ? 2 : 1
       setDraft(d => ({ ...d, pages: retake === null ? [...d.pages, ...made] : [...d.pages.slice(0, retake), ...made, ...d.pages.slice(retake + count)] }))
@@ -123,17 +135,18 @@ function Camera({ docId, folderId, mode, stale }: Target & { stale: boolean }) {
     change(s => ({ ...s, draft: null, docs: existing ? s.docs.map(d => d.id === doc.id ? doc : d) : [...s.docs, doc] }))
     go(`doc/${doc.id}`)
   }
-  const discard = () => { if (!draft.pages.length || confirm(t("Discard the pages in this scan?"))) { change(s => ({ ...s, draft: null })); go(draft.docId ? `doc/${draft.docId}` : draft.folderId ? `folder/${draft.folderId}` : '') } }
+  const discard = () => { if (replace) return go(`page/${docId}/${replace}`)
+    if (!draft.pages.length || confirm(t("Discard the pages in this scan?"))) { change(s => ({ ...s, draft: null })); go(draft.docId ? `doc/${draft.docId}` : draft.folderId ? `folder/${draft.folderId}` : '') } }
 
   const hint = full ? t('Both sides captured. Tap Done.') : error ? '' : warn.dark ? t('Too dark. Add light or use the torch.') : warn.glare && draft.mode === 'id' ? t('Glare on the card. Tilt it slightly.')
     : !quad ? t('Place the page on a darker surface.') : warn.blurry ? t('Hold steady or move closer.') : !camera.auto ? t('Ready. Tap Capture.') : progress > 0 ? t('Hold still…') : t('Ready.')
-  const side = draft.mode === 'id' ? (retake ?? draft.pages.length) === 0 ? t('Front side') : t('Back side') : draft.mode === 'book' ? t('Both facing pages') : t('Page {0}', (retake ?? draft.pages.length) + 1)
+  const side = replace ? t('Retake') : draft.mode === 'id' ? (retake ?? draft.pages.length) === 0 ? t('Front side') : t('Back side') : draft.mode === 'book' ? t('Both facing pages') : t('Page {0}', (retake ?? draft.pages.length) + 1)
 
   return <>
     <header><h1>{t("Scan")}</h1><button onClick={discard}>{t("Cancel")}</button></header>
-    {adding && <p>{t("Adding to {0}", adding.name)}</p>}
-    <div className="chips" aria-label={t("Scan mode")}>{([['document', 'Document'], ['id', 'ID card'], ['book', 'Book']] as const).map(([v, l]) => <button key={v} aria-pressed={draft.mode === v} disabled={draft.pages.length > 0 && draft.mode !== v} onClick={() => set({ mode: v })}>{t(l)}</button>)}</div>
-    {draft.mode === 'id' && draft.pages.length === 0 && <div className="row">
+    {!replace && adding && <p>{t("Adding to {0}", adding.name)}</p>}
+    {!replace && <div className="chips" aria-label={t("Scan mode")}>{([['document', 'Document'], ['id', 'ID card'], ['book', 'Book']] as const).map(([v, l]) => <button key={v} aria-pressed={draft.mode === v} disabled={draft.pages.length > 0 && draft.mode !== v} onClick={() => set({ mode: v })}>{t(l)}</button>)}</div>}
+    {!replace && draft.mode === 'id' && draft.pages.length === 0 && <div className="row">
       <select aria-label={t("Card size")} value={draft.idSize} onChange={e => set({ idSize: e.target.value as IdSize })}>{Object.entries(ID_SIZES).map(([k, v]) => <option key={k} value={k}>{t(v.label)}</option>)}</select>
       <button aria-pressed={draft.portrait} onClick={() => set({ portrait: !draft.portrait })}>{t("Portrait card")}</button></div>}
     {error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>{t("Try camera again")}</button></> :
@@ -153,7 +166,7 @@ function Camera({ docId, folderId, mode, stale }: Target & { stale: boolean }) {
       <button aria-pressed={camera.auto} onClick={() => setCamera({ auto: !camera.auto })}>{t("Auto")}</button>
       <button aria-pressed={camera.grid} onClick={() => setCamera({ grid: !camera.grid })}>{t("Grid")}</button>
       {torch !== null && <button aria-pressed={torch} onClick={() => track.current?.applyConstraints({ advanced: [{ torch: !torch } as MediaTrackConstraintSet] }).then(() => setTorch(!torch))}>{t("Torch")}</button>}
-      <ImportButton label={t("Import")} onPages={add} />
+      <ImportButton label={t("Import")} onPages={pages => replace ? swap(pages[0]) : add(pages)} />
     </div>
     {draft.pages.length > 0 && <>
       <ol className="strip">{draft.pages.map((p, i) => <li key={p.id}>

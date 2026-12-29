@@ -115,3 +115,9 @@ dialog>button,dialog>label{margin-bottom:8px}dialog>button{width:100%}dialog hea
 label.button:focus-within{outline:3px solid var(--coral);outline-offset:2px}
 fieldset{border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));column-gap:12px}
 fieldset small{color:var(--mute)}
+.sheets img{flex:none;max-height:220px;border:1px solid var(--line);background:#fff}
+@media(min-width:900px){
+  .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+  .two.side-first{grid-template-columns:minmax(260px,1fr) minmax(0,2fr)}
+  .two .stage{height:calc(100vh - 160px)}
+}

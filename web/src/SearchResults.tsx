@@ -12,15 +12,23 @@ export function SearchResults({ docs, query, onQuery }: { docs: Doc[]; query: st
   const { state, change, go } = useStore()
   const [peek, setPeek] = useState<{ doc: Doc; page: number } | null>(null)
   const [scope, setScope] = useState<Scope>('everywhere'), [kind, setKind] = useState<Kind | 'all'>('all')
-  const pool = kind === 'all' ? docs : docs.filter(d => classify(docText(d)) === kind)
+  const [days, setDays] = useState(0), [where, setWhere] = useState(''), [order, setOrder] = useState<'best' | 'updated' | 'name'>('best')
+  const since = days ? new Date(new Date().setHours(0, 0, 0, 0) - (days - 1) * 864e5).getTime() : 0
+  const pool = docs.filter(d => (kind === 'all' || classify(docText(d)) === kind) && d.updated >= since && (!where || (where === 'none' ? !d.folderId : d.folderId === where)))
   const hits = search(pool, query, scope)
+  if (order === 'updated') hits.sort((a, b) => b.doc.updated - a.doc.updated)
+  if (order === 'name') hits.sort((a, b) => a.doc.name.localeCompare(b.doc.name, undefined, { sensitivity: 'base' }))
   const words = fold(query).split(/\s+/).filter(w => w && !w.startsWith('-'))
-  const folders = scope === 'text' || kind !== 'all' || !words.length ? [] : state.folders.filter(f => words.every(w => fold(f.name).includes(w.replaceAll('"', ''))))
+  const folders = scope === 'text' || kind !== 'all' || days || where || !words.length ? [] : state.folders.filter(f => words.every(w => fold(f.name).includes(w.replaceAll('"', ''))))
   const suggestion = hits.length || folders.length ? null : didYouMean(pool, query), waiting = pending(state).length
   const remember = () => change(s => ({ ...s, recent: [query.trim(), ...s.recent.filter(r => r !== query.trim())].slice(0, 8) }))
   return <>
     <div className="chips" aria-label={t("Where to search")}>{([['everywhere', 'Everywhere'], ['names', 'Names'], ['text', 'Text in pages']] as const).map(([v, l]) => <button key={v} aria-pressed={scope === v} onClick={() => setScope(v)}>{t(l)}</button>)}
       <select aria-label={t("Document type")} value={kind} onChange={e => setKind(e.target.value as Kind | 'all')}><option value="all">{t("All types")}</option>{KINDS.map(k => <option key={k} value={k}>{t(k)}</option>)}</select></div>
+    <div className="row">
+      <select aria-label={t("Edited")} value={days} onChange={e => setDays(Number(e.target.value))}><option value={0}>{t("Any date")}</option><option value={1}>{t("Today")}</option><option value={7}>{t("Last 7 days")}</option><option value={30}>{t("Last 30 days")}</option></select>
+      {state.folders.length > 0 && <select aria-label={t("In folder")} value={where} onChange={e => setWhere(e.target.value)}><option value="">{t("Any folder")}</option><option value="none">{t("No folder")}</option>{state.folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}</select>}
+      <select aria-label={t("Order results")} value={order} onChange={e => setOrder(e.target.value as typeof order)}><option value="best">{t("Best match")}</option><option value="updated">{t("Recently updated")}</option><option value="name">{t("Name A to Z")}</option></select></div>
     {waiting > 0 && <p role="status">{waiting === 1 ? t("Still reading 1 page. Results may be incomplete.") : t("Still reading {0} pages. Results may be incomplete.", waiting)}</p>}
     {suggestion && <p>{t("Did you mean")}{" "}<button onClick={() => onQuery(suggestion)}>{suggestion}</button>?</p>}
     {folders.length > 0 && <div className="chips" aria-label={t("Folders")}>{folders.map(f => <button key={f.id} className="card folder" onClick={() => { remember(); go(`folder/${f.id}`) }}>{f.name}</button>)}</div>}

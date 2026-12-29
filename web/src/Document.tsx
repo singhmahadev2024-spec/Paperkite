@@ -32,6 +32,7 @@ export function Document({ id }: { id: string }) {
   }
   return <>
     <header><h1>{doc.name}</h1><button onClick={() => go('')}>{t("Back")}</button></header>
+    <div className="two side-first"><div>
     <div className="actions">
       <button className="primary" disabled={!doc.pages.length} onClick={() => setSheet('export')}>{t("Export PDF")}</button>
       <button onClick={() => go(`scan/${id}`)}>{t("Scan pages")}</button>
@@ -47,12 +48,14 @@ export function Document({ id }: { id: string }) {
     <button onClick={() => setSheet('folder')}>{t("Move to a new folder")}</button>
     {sheet === 'folder' && <NewFolderFor docId={id} onClose={() => setSheet(null)} />}
     {doc.tags.length > 0 && <p>{doc.tags.map(t => `#${t}`).join(' ')}</p>}
+    </div><div>
     <ol className="grid">{doc.pages.map((p, i) => <li key={p.id} draggable onDragStart={() => setDrag(i)} onDragOver={e => e.preventDefault()} onDrop={() => { if (drag !== null) reorder(drag, i); setDrag(null) }}>
       <button className="tile" onClick={() => go(`page/${id}/${p.id}`)}><Preview page={p} size={320} alt={t("Page {0}", i + 1)} /></button>
       <span>{i + 1}{p.needsReview && t(" · Check crop")}</span>
       <span><button aria-label={t("Move page {0} earlier", i + 1)} disabled={!i} onClick={() => reorder(i, i - 1)}>←</button>
         <button aria-label={t("Move page {0} later", i + 1)} disabled={i === doc.pages.length - 1} onClick={() => reorder(i, i + 1)}>→</button></span>
     </li>)}</ol>
+    </div></div>
     {sheet === 'name' && <NameSheet title={t("Rename document")} initial={doc.name} hint={suggestTitle(docText(doc))} existing={state.docs.filter(d => d.id !== id).map(d => d.name)} onClose={() => setSheet(null)} onSave={name => change(s => patchDoc(s, id, { name }))} />}
     {sheet === 'export' && <ExportSheet name={doc.name} pages={doc.pages} idCard={doc.idCard} book={doc.book} onClose={() => setSheet(null)} />}
     {sheet === 'tags' && <Sheet title={t("Tags")} onClose={() => setSheet(null)}>

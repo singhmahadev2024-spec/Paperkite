@@ -51,13 +51,14 @@ export function PageEditor({ docId, pageId }: { docId: string; pageId: string })
   const shown = compare ? { ...page, adjust: { ...DEFAULT_ADJUST, intensity: page.adjust.intensity } } : page
   return <>
     <header><h1>{t("Page {0} of {1}", index + 1, doc.pages.length)}</h1><button onClick={() => go(`doc/${docId}`)}>{t("Done")}</button></header>
-    {cropping ? <Crop page={page} onDone={(quad, turns) => { update({ quad, turns, needsReview: false }); setCropping(false) }} /> : <>
+    {cropping ? <Crop page={page} onDone={(quad, turns) => { update({ quad, turns, needsReview: false }); setCropping(false) }} /> : <div className="two"><div>
       <Stage page={pageId} zoom={zoom} onZoom={setZoom} onSwipe={step => { const next = doc.pages[index + step]; if (next) go(`page/${docId}/${next.id}`) }}><Preview page={shown} size={zoom > 1 ? 2000 : 1100} alt={t("Page {0}", index + 1)} /></Stage>
       <div className="row">
         <button disabled={!index} onClick={() => go(`page/${docId}/${doc.pages[index - 1].id}`)}>{t("Previous page")}</button>
         <button aria-pressed={zoom > 1} onClick={() => setZoom(zoom > 1 ? 1 : 2)}>{t("Zoom")}</button>
         <button disabled={index === doc.pages.length - 1} onClick={() => go(`page/${docId}/${doc.pages[index + 1].id}`)}>{t("Next page")}</button>
       </div>
+      </div><div>
       <div className="chips" role="group" aria-label={t("Filter")}>{FILTERS.map(([v, l]) => <button key={v} aria-pressed={page.filter === v} onClick={() => update({ filter: v })}>{t(l)}</button>)}</div>
       <details><summary>{t("Adjust")}</summary>
         {(Object.keys(DEFAULT_ADJUST) as (keyof Adjust)[]).map(k => <label key={k}>{t(k[0].toUpperCase() + k.slice(1))}: {page.adjust[k]}
@@ -70,6 +71,7 @@ export function PageEditor({ docId, pageId }: { docId: string; pageId: string })
         <button onClick={() => go(`sign/${docId}/${pageId}`)}>{t("Sign")}</button>
         <button onClick={() => go(`text/${docId}/${pageId}`)}>{t("Text")}</button>
         <button onClick={() => change(s => patchDoc(s, docId, { pages: doc.pages.map(p => ({ ...p, filter: page.filter, adjust: { ...page.adjust } })) }))}>{t("Apply look to all pages")}</button>
+        <button onClick={() => go(`retake/${docId}/${pageId}`)}>{t("Retake")}</button>
         <ImportButton label={t("Replace image")} onPages={([first]) => update({ ...first, id: pageId })} />
         <button onClick={() => busy(t("Saving the image"), async () => download(`${doc.name} page ${index + 1}.jpg`, await toBlob(await renderPage(page, 2480))))}>{t("Save image")}</button>
         <button onClick={() => busy(t("Saving the image"), async () => {
@@ -79,6 +81,6 @@ export function PageEditor({ docId, pageId }: { docId: string; pageId: string })
         })}>{t("Share page")}</button>
         <button onClick={() => { if (confirm(t("Delete this page?"))) { change(s => patchDoc(s, docId, { pages: doc.pages.filter(p => p.id !== pageId) })); go(`doc/${docId}`) } }}>{t("Delete page")}</button>
       </div>
-    </>}
+    </div></div>}
   </>
 }
