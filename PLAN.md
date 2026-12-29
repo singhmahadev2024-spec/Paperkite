@@ -22,7 +22,7 @@ License for new code: **Apache-2.0**.
 3. Web app: camera scanning, settings, help, onboarding, languages
 4. Android, both ways (built by GitHub Actions, because the Android SDK cannot be downloaded in this workspace):
    - `android-shell/`: the web app inside an Android app. Done, see below.
-   - `android/`: fully native Kotlin and Compose, same order as above. Stage 1 done: scan, crop, filters, PDF export. The A column below tracks this one.
+   - `android/`: fully native Kotlin and Compose, same order as above. See "Native app" at the end; the A column below tracks this one.
 
 ## Android shell (android-shell/)
 - [x] All web features, offline, with no Internet permission; Android 10 or newer
@@ -34,13 +34,13 @@ License for new code: **Apache-2.0**.
 
 ## Checklist (W = web, A = Android; x = done, ~ = partly done)
 ### Home and library
-- [~] W [ ] A  Search bar, Scan / Import / Folder actions, recent folders and documents, loading placeholders
-- [~] W [ ] A  Favourite tools that adapt to use; daily tip
-- [~] W [ ] A  Folder shelf and grid, six sorts, rename / move / delete menu, multi-select to merge
-- [~] W [ ] A  Folders (create, rename, delete, add documents, export as one PDF or ZIP)
-- [~] W [ ] A  Tags (manage, filter any / all / untagged)
+- [~] W [~] A  Search bar, Scan / Import / Folder actions, recent folders and documents, loading placeholders
+- [~] W [~] A  Favourite tools that adapt to use; daily tip
+- [~] W [~] A  Folder shelf and grid, six sorts, rename / move / delete menu, multi-select to merge
+- [~] W [~] A  Folders (create, rename, delete, add documents, export as one PDF or ZIP)
+- [~] W [~] A  Tags (manage, filter any / all / untagged)
 - [x] W [ ] A  Naming templates and Suggest name
-- [~] W [ ] A  Recently deleted (restore, expiry)
+- [~] W [~] A  Recently deleted (restore, expiry)
 - [~] W [ ] A  Phone and tablet layouts, resizable sidebar *(sidebar width is set in Settings)*
 ### Capture
 - [~] W [~] A  Camera permission flow, manual capture, torch, grid, tap to focus *(torch and tap to focus depend on the browser; not yet tried on a real phone)*
@@ -51,24 +51,24 @@ License for new code: **Apache-2.0**.
 - [x] W [x] A  Import up to 50 images
 ### Documents and pages
 - [~] W [~] A  Page grid, reorder, delete, add, split into documents, needs-review flag
-- [~] W [ ] A  Full-screen preview with zoom and page actions
+- [~] W [~] A  Full-screen preview with zoom and page actions
 - [x] W [x] A  Crop with four handles, detect, rotate, reset; non-destructive edits
 - [x] W [~] A  Ten filters, intensity and adjustments, compare, apply to all *(first versions; quality needs tuning on real photos)*
 ### Export and PDF tools
 - [~] W [~] A  Searchable, password, page numbers, size, margins, ID and book layouts, image ZIP, share *(Indic text is stored as ActualText: readers that ignore it, including PDF.js, will not find those words)*
-- [~] W [ ] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
-- [x] W [ ] A  Signatures and initials (draw, import), date / text / checkbox marks
+- [~] W [x] A  Reader, Merge, Split, Compress, Password (AES-256), Watermark, PDF to images, Sign
+- [x] W [x] A  Signatures and initials (draw, import), date / text / checkbox marks
 ### Text, search, QR
-- [~] W [ ] A  On-device OCR, text and on-page views, edit, copy, image to text *(web: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Spanish, French, German; checked on clean printed samples only; more languages and the Indra option to add)*
-- [~] W [ ] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers the nine Indic scripts above, with a simple letter-by-letter spelling)*
-- [~] W [ ] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
+- [~] W [~] A  On-device OCR, text and on-page views, edit, copy, image to text *(web: English, Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, Spanish, French, German; checked on clean printed samples only; more languages and the Indra option to add)*
+- [~] W [~] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers the nine Indic scripts above, with a simple letter-by-letter spelling)*
+- [~] W [x] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
 ### App
-- [~] W [ ] A  Theme and pure black, helper settings, language, storage, clear data *(web: English and Hindi; Hindi wording not yet reviewed by a native speaker; 25 languages in the reference, so more to add)*
-- [~] W [ ] A  Help, feedback, about, licenses, legal pages *(legal text is a draft to review; feedback has no destination address yet)*
-- [~] W [ ] A  Onboarding, rating prompt, update checks *(onboarding done; rating prompt and update checks belong to the Android build)*
+- [~] W [~] A  Theme and pure black, helper settings, language, storage, clear data *(web: English and Hindi; Hindi wording not yet reviewed by a native speaker; 25 languages in the reference, so more to add)*
+- [~] W [~] A  Help, feedback, about, licenses, legal pages *(legal text is a draft to review; feedback has no destination address yet)*
+- [~] W [~] A  Onboarding, rating prompt, update checks *(onboarding done; rating prompt and update checks belong to the Android build)*
 - [~] W [ ] A  Accessibility, tests *(web: axe-core scan passes on the screens in e2e/a11y.mjs, light, dark and black; file buttons reachable by keyboard; unit and browser tests. Not yet tried with a real screen reader)*
 ### Android only
-- [ ] A  Six widgets, launcher shortcuts, open/share PDFs and images from other apps, GitHub and Play builds
+- [~] A  Six widgets, launcher shortcuts, open/share PDFs and images from other apps, GitHub and Play builds
 ### Also in the Scanly repo (confirm if wanted)
 - [ ] Marketing website (separate checkout, not part of the app repo)
 
@@ -91,5 +91,13 @@ In the native app: folders, tags, search, sorting and Recently deleted.
 - Settings and help: 23 of 25 app languages and follow system; language and camera steps in onboarding; storage breakdown; About and version; tags and templates editing; help categories; feedback address and images; helper coaching and switches; more OCR languages
 - Tablet: two-pane tools and text view, draggable sidebar, landscape camera
 
-### Native app, still open
-Text reading and search inside pages; PDF tools and reader; signing; QR; passwords and searchable PDF; widgets, shortcuts and share-in; settings, help, onboarding, themes and in-app language.
+### Native app
+Done since (2026-12-29), and checked on the CI emulator: text reading (14 languages, offline), search inside pages,
+searchable PDF, QR scan/make/history, signing and marks, PDF read/merge/split/compress/password/watermark/to images/sign,
+files shared or opened from other apps, four launcher shortcuts, nine widgets, settings, themes, English and Hindi,
+help, first-run screens.
+
+Still open: book-mode PDF tools keeping page text; multi-select merge and split of library documents; folder export;
+tag management; naming templates and Suggest name; full-screen preview; transliteration, typo tolerance and search
+suggestions; text editing; tablet layouts; an accessibility pass with a screen reader; a signed release build.
+Widgets, shortcuts, sharing and the camera have not been tried on a real phone.
