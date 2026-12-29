@@ -17,9 +17,9 @@ class Reader(private val context: Context, private val images: Images) {
     /** Tesseract needs real files, so each language is copied out of the app the first time it is used. */
     private fun prepare(language: String) {
         val file = File(root, "tessdata/$language.traineddata")
-        // the size is checked so that a new version of the app replaces old data
-        val size = context.assets.openFd("tessdata/$language.traineddata").use { it.length }
-        if (file.length() == size) return
+        // copied again after an update, which may bring new data
+        val installed = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        if (file.exists() && file.lastModified() >= installed) return
         file.parentFile!!.mkdirs()
         val part = File(file.path + ".part")
         context.assets.open("tessdata/$language.traineddata").use { from -> part.outputStream().use { from.copyTo(it) } }
