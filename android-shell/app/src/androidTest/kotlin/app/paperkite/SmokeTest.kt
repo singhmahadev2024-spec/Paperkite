@@ -74,7 +74,6 @@ class SmokeTest {
             Thread.sleep(500)
         }
         assertTrue("no PDF in Downloads", downloads() > before)
-        click("Close")
 
         // the recent document reaches the widgets
         val context = InstrumentationRegistry.getInstrumentation().targetContext
