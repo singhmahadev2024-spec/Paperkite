@@ -39,9 +39,7 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
-          script: |
-            gradle --project-dir android-shell connectedDebugAndroidTest
-            find android-shell/app/build/outputs/androidTest-results -name '*.xml' -exec grep -hE '<testsuite|<testcase' {} +
+          script: android-shell/ci-test.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
