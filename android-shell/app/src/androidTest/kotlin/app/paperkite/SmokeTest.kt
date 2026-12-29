@@ -7,6 +7,7 @@ import android.provider.MediaStore
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -77,11 +78,16 @@ class SmokeTest {
 
         // the recent document reaches the widgets
         val context = InstrumentationRegistry.getInstrumentation().targetContext
+        // Android's JSON writes "/" as "\/", so parse rather than search the text
+        fun recent(): String {
+            val saved = context.getSharedPreferences("paperkite", 0).getString("widgets", null) ?: return ""
+            return JSONObject(saved).getJSONArray("recent").optJSONObject(0)?.getString("route") ?: ""
+        }
         for (i in 1..40) {
-            if (context.getSharedPreferences("paperkite", 0).getString("widgets", "")!!.contains("doc/")) break
+            if (recent().startsWith("doc/")) break
             Thread.sleep(500)
         }
-        assertTrue("widgets got no recent document", context.getSharedPreferences("paperkite", 0).getString("widgets", "")!!.contains("doc/"))
+        assertTrue("widgets got no recent document", recent().startsWith("doc/"))
 
         // an image shared from outside can be added to that document
         val shared = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, ContentValues().apply {
