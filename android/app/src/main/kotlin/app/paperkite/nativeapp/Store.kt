@@ -9,7 +9,9 @@ import app.paperkite.nativeapp.core.Adjust
 import app.paperkite.nativeapp.core.Doc
 import app.paperkite.nativeapp.core.Draft
 import app.paperkite.nativeapp.core.Filter
+import app.paperkite.nativeapp.core.Mark
 import app.paperkite.nativeapp.core.PageText
+import app.paperkite.nativeapp.core.Signature
 import app.paperkite.nativeapp.core.Word
 import app.paperkite.nativeapp.core.defaultLanguages
 import app.paperkite.nativeapp.core.Folder
@@ -25,7 +27,7 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 data class Settings(val autoCapture: Boolean = true, val grid: Boolean = false, val ocr: List<String> = defaultLanguages(Locale.getDefault().language))
-data class Library(val docs: List<Doc> = emptyList(), val draft: Draft = Draft(), val settings: Settings = Settings(), val folders: List<Folder> = emptyList())
+data class Library(val docs: List<Doc> = emptyList(), val draft: Draft = Draft(), val settings: Settings = Settings(), val folders: List<Folder> = emptyList(), val signatures: List<Signature> = emptyList(), val codes: List<String> = emptyList())
 
 /** Everything the app remembers, kept in one JSON file beside a folder of photos. */
 class Store(context: Context) {
@@ -64,7 +66,8 @@ class Store(context: Context) {
 
     /** Photos that no document or unfinished scan refers to. */
     private fun collectGarbage() {
-        val used = (library.docs.flatMap { it.pages } + library.draft.pages).map { it.image }.toSet()
+        val pages = library.docs.flatMap { it.pages } + library.draft.pages
+        val used = (pages.map { it.image } + pages.flatMap { p -> p.marks.map { it.image } } + library.signatures.map { it.image }).toSet()
         images.listFiles()?.filter { it.name !in used }?.forEach { it.delete() }
     }
 
@@ -79,6 +82,7 @@ class Store(context: Context) {
     private fun encode(p: Page) = JSONObject()
         .put("id", p.id).put("image", p.image).put("turns", p.turns).put("filter", p.filter.name).put("review", p.needsReview)
         .put("aspect", p.aspect ?: 0.0)
+        .put("marks", JSONArray(p.marks.map { JSONArray(listOf(it.id, it.image, it.x, it.y, it.w, it.h)) }))
         .putOpt("text", p.text?.let { t ->
             JSONObject().put("key", t.key).put("words", JSONArray(t.words.map { JSONArray(listOf(it.text, it.line, it.x, it.y, it.w, it.h)) }))
         })
@@ -99,6 +103,12 @@ class Store(context: Context) {
                     Word(w.getString(0), w.getInt(1), w.getDouble(2), w.getDouble(3), w.getDouble(4), w.getDouble(5))
                 })
             },
+            o.optJSONArray("marks")?.let { marks ->
+                List(marks.length()) {
+                    val m = marks.getJSONArray(it)
+                    Mark(m.getString(0), m.getString(1), m.getDouble(2), m.getDouble(3), m.getDouble(4), m.getDouble(5))
+                }
+            }.orEmpty(),
         )
     }
 
@@ -112,6 +122,8 @@ class Store(context: Context) {
             .put("into", l.draft.into ?: "").put("folder", l.draft.folder ?: "").put("pages", JSONArray(l.draft.pages.map(::encode))))
         .put("auto", l.settings.autoCapture).put("grid", l.settings.grid).put("ocr", JSONArray(l.settings.ocr))
         .put("folders", JSONArray(l.folders.map { JSONObject().put("id", it.id).put("name", it.name) }))
+        .put("signatures", JSONArray(l.signatures.map { JSONObject().put("id", it.id).put("image", it.image) }))
+        .put("codes", JSONArray(l.codes))
 
     private fun decode(o: JSONObject): Library {
         val draft = o.getJSONObject("draft")
@@ -135,6 +147,8 @@ class Store(context: Context) {
                 o.optJSONArray("ocr")?.let { a -> List(a.length()) { a.getString(it) } } ?: Settings().ocr,
             ),
             o.optJSONArray("folders")?.list { Folder(it.getString("id"), it.getString("name")) }.orEmpty(),
+            o.optJSONArray("signatures")?.list { Signature(it.getString("id"), it.getString("image")) }.orEmpty(),
+            o.optJSONArray("codes")?.let { c -> List(c.length()) { c.getString(it) } }.orEmpty(),
         )
     }
 }

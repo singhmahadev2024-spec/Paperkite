@@ -15,6 +15,7 @@ data class Page(
     val aspect: Double? = null,
     val needsReview: Boolean = false,
     val text: PageText? = null,
+    val marks: List<Mark> = emptyList(),
 )
 
 data class Doc(

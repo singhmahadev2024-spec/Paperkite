@@ -52,6 +52,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.paperkite.nativeapp.AppModel
 import app.paperkite.nativeapp.R
+import app.paperkite.nativeapp.Screen
 import app.paperkite.nativeapp.core.Adjust
 import app.paperkite.nativeapp.core.Filter
 import app.paperkite.nativeapp.core.Page
@@ -191,6 +192,7 @@ fun EditorScreen(model: AppModel, docId: String, pageId: String) {
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { cropping = true }) { Text(stringResource(R.string.crop)) }
+            Button(onClick = { model.go(Screen.Sign(docId, pageId)) }) { Text(stringResource(R.string.sign)) }
             OutlinedButton(onClick = { model.store.update(docId) { d -> d.copy(pages = d.pages.map { it.copy(filter = page.filter, adjust = page.adjust) }) } }) { Text(stringResource(R.string.apply_all)) }
             OutlinedButton(onClick = { deleting = true }) { Text(stringResource(R.string.delete_page)) }
         }

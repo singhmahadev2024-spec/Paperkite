@@ -40,7 +40,7 @@ class Reader(private val context: Context, private val images: Images) {
     }
 
     private fun words(api: TessBaseAPI, page: Page): List<Word> {
-        val image = images.render(page.copy(filter = Filter.Auto, adjust = Adjust()), 2000)
+        val image = images.render(page.copy(filter = Filter.Auto, adjust = Adjust(), marks = emptyList()), 2000)
         try {
             api.setImage(image)
             api.getUTF8Text() // runs the recognition

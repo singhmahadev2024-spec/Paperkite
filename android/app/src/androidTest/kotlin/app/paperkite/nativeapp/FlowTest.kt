@@ -78,6 +78,12 @@ class FlowTest {
         Thread.sleep(1500)
         shoot("5-crop")
         click("Apply crop", scroll = true)
+
+        click("Sign", scroll = true)
+        click("Add date", scroll = true)
+        app.waitUntilAtLeastOneExists(hasText("Remove from page"), 30_000)
+        shoot("5-sign")
+        click("Done", scroll = true)
         click("Back", scroll = true)
 
         click("Read text")

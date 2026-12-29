@@ -30,6 +30,8 @@ sealed interface Screen {
     data class Document(val id: String) : Screen
     data class Editor(val doc: String, val page: String) : Screen
     data class Text(val doc: String) : Screen
+    data class Sign(val doc: String, val page: String) : Screen
+    data object Qr : Screen
 }
 
 class AppModel(app: Application) : AndroidViewModel(app) {

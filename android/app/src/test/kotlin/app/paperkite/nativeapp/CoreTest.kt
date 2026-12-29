@@ -136,4 +136,28 @@ class CoreTest {
         assertEquals(listOf("eng"), toggleLanguage(listOf("eng"), "eng"))
         assertEquals(listOf("eng", "tam"), toggleLanguage(listOf("eng"), "tam"))
     }
+
+    @Test
+    fun codesAreRecognisedAndBuilt() {
+        assertEquals(QrKind.Link, parseQr("https://example.com/a").kind)
+        assertEquals("yes", parseQr("http://example.com")["insecure"])
+        val wifi = buildQr(QrMake.Wifi, mapOf("network" to "Home;1", "password" to "p:a\\ss"))!!
+        assertEquals("Home;1", parseQr(wifi)["network"])
+        assertEquals("p:a\\ss", parseQr(wifi)["password"])
+        val pay = buildQr(QrMake.Upi, mapOf("id" to "a@bank", "payee" to "Asha Rao", "amount" to "10"))!!
+        assertEquals("Asha Rao", parseQr(pay)["payee"])
+        assertEquals(null, buildQr(QrMake.Upi, mapOf("id" to "nobank")))
+        assertEquals("Ravi", parseQr(buildQr(QrMake.Contact, mapOf("name" to "Ravi", "phone" to "123"))!!)["name"])
+        assertEquals(QrKind.Text, parseQr("just words").kind)
+    }
+
+    @Test
+    fun marksStayOnThePage() {
+        val mark = placed("m", "i", 200, 100, 1000, 2000, 0.4)
+        assertEquals(0.1, mark.h, 1e-9)
+        assertEquals(0.6, mark.movedTo(2.0, -1.0).x, 1e-9)
+        assertEquals(0.0, mark.movedTo(2.0, -1.0).y, 1e-9)
+        assertEquals(1.0, mark.resized(99.0).w, 1e-9)
+        assertEquals(0.03, mark.resized(0.0001).w, 1e-9)
+    }
 }

@@ -3,6 +3,9 @@ package app.paperkite.nativeapp
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.net.Uri
@@ -84,16 +87,37 @@ class Images(private val context: Context, private val folder: File) {
             out[y * w + x] = pixel
         }
         applyFilter(out, w, h, page.filter, page.adjust)
-        return Bitmap.createBitmap(out, w, h, Bitmap.Config.ARGB_8888)
+        val made = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(out, 0, w, 0, 0, w, h) }
+        // marks go on top, so that filters do not change their ink
+        val canvas = Canvas(made)
+        for (mark in page.marks) {
+            val ink = BitmapFactory.decodeFile(File(folder, mark.image).path) ?: continue
+            val box = RectF((mark.x * w).toFloat(), (mark.y * h).toFloat(), ((mark.x + mark.w) * w).toFloat(), ((mark.y + mark.h) * h).toFloat())
+            canvas.drawBitmap(ink, null, box, Paint(Paint.FILTER_BITMAP_FLAG))
+            ink.recycle()
+        }
+        return made
+    }
+
+    /** Keep a picture with transparency (a signature or a piece of text) and return its name. */
+    fun save(bitmap: Bitmap): String {
+        val name = UUID.randomUUID().toString()
+        File(folder, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return name
+    }
+
+    fun picture(name: String): Bitmap? = BitmapFactory.decodeFile(File(folder, name).path)
+
+    /** A picture from elsewhere, turned the right way and no larger than 2480 pixels. */
+    fun bitmap(uri: Uri): Bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
+        decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+        val k = min(1f, 2480f / max(info.size.width, info.size.height))
+        decoder.setTargetSize(max(1, (info.size.width * k).roundToInt()), max(1, (info.size.height * k).roundToInt()))
     }
 
     /** Store a picture as a new page, finding its edges. ImageDecoder applies the photo's orientation. */
     fun import(uri: Uri): Page {
-        val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
-            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-            val k = min(1f, 2480f / max(info.size.width, info.size.height))
-            decoder.setTargetSize(max(1, (info.size.width * k).roundToInt()), max(1, (info.size.height * k).roundToInt()))
-        }
+        val bitmap = bitmap(uri)
         val image = UUID.randomUUID().toString()
         File(folder, image).writeBytes(bitmap.jpeg(92))
         val quad = detect(image, 0)
