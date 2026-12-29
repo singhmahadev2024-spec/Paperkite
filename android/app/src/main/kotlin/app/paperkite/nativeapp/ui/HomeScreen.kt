@@ -115,7 +115,7 @@ fun HomeScreen(model: AppModel, folderId: String?) {
             }
             HorizontalDivider()
         }
-        if (docs.isEmpty()) item {
+        if (docs.isEmpty() && (folder != null || query.isNotBlank() || tag != null || library.folders.isEmpty())) item {
             Column(Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (live.isEmpty()) Kit(72)
                 Spacer(Modifier.height(16.dp))

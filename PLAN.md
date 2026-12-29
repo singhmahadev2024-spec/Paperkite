@@ -76,16 +76,20 @@ License for new code: **Apache-2.0**.
 The web rows marked ~ above work, but miss parts of the reference behaviour.
 
 Fixed since: folder scans stay in the folder; unfinished scans are no longer mixed; tag filters show during search; screen stays on while scanning; Tools can start document / ID / book scans; folders appear in search; new folder while moving; delete folder with documents; restore all, empty and days left in Recently deleted; remove empty items; numbered split names and preview; more paper sizes, number position, password confirmation; share one page; copy all text; close the daily tip.
+Then: camera retake of a saved page; sheet preview; search date and folder filters and sorting; two-pane
+document and page views on wide screens; a better edge detector; in the Android shell, a choosable save folder,
+shared images added to a document, more widgets and shortcuts, and files up to 200 MB.
+In the native app: folders, tags, search, sorting and Recently deleted.
 
 ### Web, still open
-- Capture: retake a saved page with the camera; on-screen ID card guide and automatic card orientation; one book page per capture with the facing page trimmed; open-settings help when the camera is blocked; lens-blocked and framing warnings; much stronger edge detection; name a scan before starting
-- Search: date and folder filters, sort, OR, suggestions while typing, browse by type
+- Capture: on-screen ID card guide and automatic card orientation; one book page per capture with the facing page trimmed; open-settings help when the camera is blocked; lens-blocked and framing warnings; edge detection still has no screen or non-document rejection and no trained model; name a scan before starting
+- Search: OR, suggestions while typing, browse by type
 - Home and library: tool tiles with art, view all, hold for help; richer "Add documents" rows; Recently deleted for folders, undo, multi-select
 - Viewing: tap to hide controls in preview and reader; reader pinch zoom; picture preview per filter; sign several pages of a scan at once
-- Export: preview of sheets; ID layouts on any paper and for any two-page document; share page images; PDF options, search text and share for folder export; progress with cancel; PDF tools on a scan keep its text
+- Export: ID layouts on any paper and for any two-page document; share page images; PDF options, search text and share for folder export; progress with cancel; PDF tools on a scan keep its text
 - Tools and QR: hold a tool for help and open a tool from help; back returns to where the tool was opened; join Wi-Fi and save contacts
-- Settings and help: more languages (2 of 25) and follow system; language and camera steps in onboarding; storage breakdown; About and version; tags and templates editing; help categories; feedback address and images; helper coaching and switches; more OCR languages
-- Tablet: two-pane layouts, draggable sidebar, landscape camera
+- Settings and help: 23 of 25 app languages and follow system; language and camera steps in onboarding; storage breakdown; About and version; tags and templates editing; help categories; feedback address and images; helper coaching and switches; more OCR languages
+- Tablet: two-pane tools and text view, draggable sidebar, landscape camera
 
-### Android shell, still open
-Add shared images to an existing document; recent-documents, favourite-tools, action-bar and ID widgets; Import widget and Import / Library shortcuts; choose a save folder; files over 40 MB.
+### Native app, still open
+Text reading and search inside pages; PDF tools and reader; signing; QR; passwords and searchable PDF; widgets, shortcuts and share-in; settings, help, onboarding, themes and in-app language.
