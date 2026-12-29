@@ -8,6 +8,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
+import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Base64
@@ -34,6 +36,8 @@ import androidx.webkit.WebViewFeature
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
 
 /** Shows the Paperkite web app, which is bundled inside the APK and runs without a network. */
@@ -44,6 +48,18 @@ class MainActivity : ComponentActivity() {
     private var incoming: List<Uri> = emptyList()
     private var fileCallback: ValueCallback<Array<Uri>>? = null
     private var cameraRequest: PermissionRequest? = null
+    /** Files offered to the page at /incoming/<id>. */
+    private val offered = ConcurrentHashMap<String, Uri>()
+    private val prefs by lazy { getSharedPreferences("paperkite", MODE_PRIVATE) }
+
+    private val pickFolder = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
+        if (tree != null) {
+            contentResolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            forgetFolder()
+            prefs.edit().putString(FOLDER, tree.toString()).apply()
+        }
+        tellFolder()
+    }
 
     private val pickFiles = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val data = result.data
@@ -131,13 +147,13 @@ class MainActivity : ComponentActivity() {
 
         // a recreated activity must not import the same shared files again
         if (savedInstanceState == null) incoming = sharedFiles(intent)
-        val route = intent.getStringExtra(ROUTE)?.takeIf { it in ROUTES }.orEmpty()
+        val route = routeOf(intent).orEmpty()
         web.loadUrl("https://$HOST/index.html#$route")
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        intent.getStringExtra(ROUTE)?.takeIf { it in ROUTES }?.let { web.evaluateJavascript("location.hash = '$it'", null) }
+        routeOf(intent)?.let { web.evaluateJavascript("location.hash = '$it'", null) }
         sharedFiles(intent).takeIf { it.isNotEmpty() }?.let { incoming = it; deliver() }
     }
 
@@ -145,6 +161,8 @@ class MainActivity : ComponentActivity() {
         web.destroy()
         super.onDestroy()
     }
+
+    private fun routeOf(intent: Intent) = intent.getStringExtra(ROUTE)?.takeIf { ROUTES.matches(it) }
 
     private fun start(intent: Intent) {
         try { startActivity(intent) } catch (e: ActivityNotFoundException) { toast("No app can open this") }
@@ -168,14 +186,19 @@ class MainActivity : ComponentActivity() {
         thread {
             val files = JSONArray()
             var failed = false
+            offered.clear()
             for (uri in uris) {
                 try {
-                    val bytes = contentResolver.openInputStream(uri)!!.use { it.readNBytes(MAX_BYTES + 1) }
-                    require(bytes.size <= MAX_BYTES)
-                    val name = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-                        ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: "shared"
-                    files.put(JSONObject().put("name", name).put("mime", contentResolver.getType(uri) ?: "")
-                        .put("data", Base64.encodeToString(bytes, Base64.NO_WRAP)))
+                    var name = "shared"
+                    var size = 0L
+                    contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use {
+                        if (it.moveToFirst()) { name = it.getString(0) ?: name; size = it.getLong(1) }
+                    }
+                    require(size <= MAX_BYTES)
+                    contentResolver.openInputStream(uri)!!.close()
+                    val id = UUID.randomUUID().toString()
+                    offered[id] = uri
+                    files.put(JSONObject().put("name", name).put("mime", contentResolver.getType(uri) ?: "").put("url", "/incoming/$id"))
                 } catch (e: Exception) {
                     failed = true
                 }
@@ -190,7 +213,13 @@ class MainActivity : ComponentActivity() {
 
     private fun fromPage(message: JSONObject, proxy: JavaScriptReplyProxy) {
         when (message.getString("type")) {
-            "ready" -> { reply = proxy; deliver() }
+            "ready" -> { reply = proxy; tellFolder(); deliver() }
+            "chooseFolder" -> pickFolder.launch(null)
+            "clearFolder" -> { forgetFolder(); tellFolder() }
+            "widgets" -> {
+                prefs.edit().putString(WIDGETS, message.toString()).apply()
+                refreshWidgets(this)
+            }
             "save" -> thread { save(message.getJSONArray("files")) }
             "share" -> thread { share(message.getJSONArray("files"), message.optString("text")) }
         }
@@ -198,18 +227,57 @@ class MainActivity : ComponentActivity() {
 
     private fun safeName(name: String) = name.replace(Regex("[\\\\/:*?\"<>|]"), " ").trim().trimStart('.').takeLast(120).ifEmpty { "file" }
 
+    private fun folder(): Uri? = prefs.getString(FOLDER, null)?.let(Uri::parse)
+
+    private fun forgetFolder() {
+        val old = folder() ?: return
+        prefs.edit().remove(FOLDER).apply()
+        try {
+            contentResolver.releasePersistableUriPermission(old, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+        } catch (e: SecurityException) {
+            // already taken back in system settings
+        }
+    }
+
+    /** The last part of the chosen folder's id, such as "Scans" for "primary:Documents/Scans". */
+    @SuppressLint("RequiresFeature")
+    private fun tellFolder() {
+        val name = folder()?.let { DocumentsContract.getTreeDocumentId(it).substringAfterLast(':').ifEmpty { "/" } } ?: ""
+        reply?.postMessage(JSONObject().put("type", "folder").put("name", name).toString())
+    }
+
+    /** A new, empty file: in the chosen folder, or else images in Pictures and the rest in Downloads. */
+    private fun newFile(name: String, mime: String): Uri {
+        folder()?.let { tree ->
+            try {
+                val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+                DocumentsContract.createDocument(contentResolver, parent, mime, name)?.let { return it }
+            } catch (e: Exception) {
+                // the folder was removed or access was taken back: fall through to the usual place
+            }
+        }
+        val image = mime.startsWith("image/")
+        val values = ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+            put(MediaStore.MediaColumns.MIME_TYPE, mime)
+            put(MediaStore.MediaColumns.RELATIVE_PATH, (if (image) Environment.DIRECTORY_PICTURES else Environment.DIRECTORY_DOWNLOADS) + "/Paperkite")
+        }
+        val collection = if (image) MediaStore.Images.Media.EXTERNAL_CONTENT_URI else MediaStore.Downloads.EXTERNAL_CONTENT_URI
+        return contentResolver.insert(collection, values)!!
+    }
+
     private fun save(files: JSONArray) {
         try {
+            var images = 0
             for (i in 0 until files.length()) {
                 val file = files.getJSONObject(i)
-                val values = ContentValues().apply {
-                    put(MediaStore.Downloads.DISPLAY_NAME, safeName(file.getString("name")))
-                    put(MediaStore.Downloads.MIME_TYPE, file.getString("mime"))
-                }
-                val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)!!
-                contentResolver.openOutputStream(uri)!!.use { it.write(Base64.decode(file.getString("data"), Base64.DEFAULT)) }
+                val mime = file.getString("mime")
+                if (mime.startsWith("image/")) images++
+                contentResolver.openOutputStream(newFile(safeName(file.getString("name")), mime))!!
+                    .use { it.write(Base64.decode(file.getString("data"), Base64.DEFAULT)) }
             }
-            runOnUiThread { toast("Saved to Downloads") }
+            val place = if (folder() != null) "your folder" else if (images == files.length()) "Pictures/Paperkite" else "Downloads/Paperkite"
+            runOnUiThread { toast("Saved to $place") }
         } catch (e: Exception) {
             runOnUiThread { toast("Could not save") }
         }
@@ -242,6 +310,12 @@ class MainActivity : ComponentActivity() {
     /** The files under assets/web, served as a website. */
     private inner class BundledSite : WebViewAssetLoader.PathHandler {
         override fun handle(path: String): WebResourceResponse {
+            if (path.startsWith("incoming/")) {
+                val uri = offered[path.removePrefix("incoming/")]
+                val stream = uri?.let { try { contentResolver.openInputStream(it) } catch (e: Exception) { null } }
+                return if (stream != null) WebResourceResponse("application/octet-stream", null, stream)
+                else WebResourceResponse("text/plain", null, 404, "Not found", emptyMap(), "".byteInputStream())
+            }
             val file = path.ifEmpty { "index.html" }
             val type = TYPES[file.substringAfterLast('.')] ?: "application/octet-stream"
             return try {
@@ -256,8 +330,11 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val ROUTE = "route"
         const val HOST = "appassets.androidplatform.net"
-        private const val MAX_BYTES = 40 * 1024 * 1024
-        private val ROUTES = setOf("", "scan", "qr", "totext", "tools", "signatures")
+        private const val MAX_BYTES = 200L * 1024 * 1024
+        private const val FOLDER = "folder"
+        const val WIDGETS = "widgets"
+        // checked before a route is put into a script or an address
+        private val ROUTES = Regex("|scan|scan///id|qr|totext|tools|signatures|import|doc/[A-Za-z0-9-]{1,64}|tool/[a-z]{1,20}")
         private val OUTSIDE_SCHEMES = setOf("http", "https", "mailto", "tel", "upi")
         private val TYPES = mapOf(
             "html" to "text/html", "js" to "text/javascript", "mjs" to "text/javascript", "css" to "text/css",

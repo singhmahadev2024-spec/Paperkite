@@ -5,6 +5,16 @@
             <extra android:name="route" android:value="scan" />
         </intent>
     </shortcut>
+    <shortcut android:shortcutId="import" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/w_import">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.paperkite" android:targetClass="app.paperkite.MainActivity">
+            <extra android:name="route" android:value="import" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="library" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/w_library">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.paperkite" android:targetClass="app.paperkite.MainActivity">
+            <extra android:name="route" android:value="" />
+        </intent>
+    </shortcut>
     <shortcut android:shortcutId="qr" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/w_qr">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="app.paperkite" android:targetClass="app.paperkite.MainActivity">
             <extra android:name="route" android:value="qr" />

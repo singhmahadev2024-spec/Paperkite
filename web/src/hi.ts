@@ -592,4 +592,11 @@ export const HI: Record<string, string> = {
   "Any folder": "कोई भी फ़ोल्डर",
   "Order results": "नतीजों का क्रम",
   "Best match": "सबसे अच्छा मेल",
+  "Saved files go to: {0}": "सहेजी फ़ाइलें यहाँ जाती हैं: {0}",
+  "Saved files go to Downloads and Pictures, in a Paperkite folder.": "सहेजी फ़ाइलें Downloads और Pictures के Paperkite फ़ोल्डर में जाती हैं।",
+  "Choose save folder": "सहेजने का फ़ोल्डर चुनें",
+  "Use the usual places": "सामान्य जगहें इस्तेमाल करें",
+  "Choose images": "तस्वीरें चुनें",
+  "Where should these images go? ({0})": "ये तस्वीरें कहाँ रखें? ({0})",
+  "New document": "नया दस्तावेज़",
 }

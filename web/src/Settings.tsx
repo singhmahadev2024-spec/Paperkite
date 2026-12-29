@@ -1,7 +1,8 @@
 import type { State } from './db'
 import type { Doc } from './core/library'
 import { t } from './i18n'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { chooseSaveFolder, clearSaveFolder, inAndroid, saveFolder } from './android'
 import { TRASH_DAYS } from './core/library'
 import { OCR_LANGUAGES, toggleLanguage } from './core/languages'
 import { fillTemplate } from './core/naming'
@@ -9,6 +10,12 @@ import { clearImages, emptyState, type Settings as S } from './db'
 import { patchDoc, useStore } from './store'
 
 const restore = (s: State, d: Doc) => patchDoc(s, d.id, { deletedAt: null, folderId: s.folders.some(f => f.id === d.folderId) ? d.folderId : null })
+
+function SaveFolder() {
+  const folder = useSyncExternalStore(saveFolder.watch, saveFolder.name)
+  return <><p>{folder ? t("Saved files go to: {0}", folder) : t("Saved files go to Downloads and Pictures, in a Paperkite folder.")}</p>
+    <div className="row"><button onClick={chooseSaveFolder}>{t("Choose save folder")}</button>{folder && <button onClick={clearSaveFolder}>{t("Use the usual places")}</button>}</div></>
+}
 
 export function Trash() {
   const { state, change } = useStore()
@@ -39,6 +46,7 @@ export function Settings() {
       <option value="system">{t("System")}</option><option value="light">{t("Light")}</option><option value="dark">{t("Dark")}</option><option value="black">{t("Pure black")}</option></select></label>
     <label className="wide-only">{t("Sidebar width: {0}px", settings.side)}<input type="range" min={140} max={320} step={10} value={settings.side} onChange={e => set({ side: Number(e.target.value) })} /></label>
     <button onClick={() => go('trash')}>{t("Recently deleted")}</button>
+    {inAndroid && <SaveFolder />}
     <button onClick={() => {
       const docs = state.docs.filter(d => d.deletedAt === null && !d.pages.length), folders = state.folders.filter(f => !state.docs.some(d => d.folderId === f.id && d.pages.length))
       if (!docs.length && !folders.length) alert(t("Nothing to remove."))

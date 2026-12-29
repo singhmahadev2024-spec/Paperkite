@@ -6,4 +6,10 @@
     <string name="w_totext">Image to text</string>
     <string name="w_tools">PDF tools</string>
     <string name="w_sign">Signatures</string>
+    <string name="w_id">ID card</string>
+    <string name="w_bar">Quick actions</string>
+    <string name="w_favourites">Favourite tools</string>
+    <string name="w_recent">Recent documents</string>
+    <string name="w_recent_empty">Open Paperkite</string>
+    <string name="w_library">Library</string>
 </resources>

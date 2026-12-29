@@ -19,12 +19,24 @@ async function send(type: 'save' | 'share', files: File[], text = '') {
 
 export const saveNative = (name: string, blob: Blob) => send('save', [new File([blob], name, { type: blob.type })])
 
+let folder = ''
+const folderListeners = new Set<() => void>()
+/** The folder chosen for saved files; empty means the phone's usual places. */
+export const saveFolder = { name: () => folder, watch: (f: () => void) => { folderListeners.add(f); return () => { folderListeners.delete(f) } } }
+export const chooseSaveFolder = () => bridge?.postMessage(JSON.stringify({ type: 'chooseFolder' }))
+export const clearSaveFolder = () => bridge?.postMessage(JSON.stringify({ type: 'clearFolder' }))
+
+export type WidgetItem = { route: string; label: string }
+/** Give the home screen widgets their recent documents and favourite tools. */
+export const updateWidgets = (recent: WidgetItem[], tools: WidgetItem[]) => bridge?.postMessage(JSON.stringify({ type: 'widgets', recent, tools }))
+
 /** Tell the app the page is ready, and receive files that other apps open or share with it. */
 export function listen(onFiles: (files: Incoming[]) => void) {
   if (!bridge) return
   bridge.onmessage = event => {
-    const message = JSON.parse(event.data) as { type: string; files: { name: string; mime: string; data: string }[] }
-    if (message.type === 'files') onFiles(message.files.map(f => ({ name: f.name, mime: f.mime, bytes: Uint8Array.from(atob(f.data), c => c.charCodeAt(0)) })))
+    const message = JSON.parse(event.data) as { type: string; name: string; files: { name: string; mime: string; url: string }[] }
+    if (message.type === 'folder') { folder = message.name; folderListeners.forEach(f => f()) }
+    if (message.type === 'files') Promise.all(message.files.map(async f => ({ name: f.name, mime: f.mime, bytes: new Uint8Array(await (await fetch(f.url)).arrayBuffer()) }))).then(onFiles)
   }
   bridge.postMessage(JSON.stringify({ type: 'ready' }))
 }

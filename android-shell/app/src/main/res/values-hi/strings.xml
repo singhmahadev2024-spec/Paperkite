@@ -6,4 +6,10 @@
     <string name="w_totext">तस्वीर से टेक्स्ट</string>
     <string name="w_tools">PDF टूल</string>
     <string name="w_sign">हस्ताक्षर</string>
+    <string name="w_id">पहचान पत्र</string>
+    <string name="w_bar">झटपट काम</string>
+    <string name="w_favourites">पसंदीदा टूल</string>
+    <string name="w_recent">हाल के दस्तावेज़</string>
+    <string name="w_recent_empty">Paperkite खोलें</string>
+    <string name="w_library">लाइब्रेरी</string>
 </resources>

@@ -1,5 +1,7 @@
 package app.paperkite
 
+import android.content.ContentValues
+import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import androidx.test.core.app.ActivityScenario
@@ -72,6 +74,30 @@ class SmokeTest {
             Thread.sleep(500)
         }
         assertTrue("no PDF in Downloads", downloads() > before)
+        click("Close")
+
+        // the recent document reaches the widgets
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        for (i in 1..40) {
+            if (context.getSharedPreferences("paperkite", 0).getString("widgets", "")!!.contains("doc/")) break
+            Thread.sleep(500)
+        }
+        assertTrue("widgets got no recent document", context.getSharedPreferences("paperkite", 0).getString("widgets", "")!!.contains("doc/"))
+
+        // an image shared from outside can be added to that document
+        val shared = context.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "shared.jpg")
+            put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+        })!!
+        context.contentResolver.openOutputStream(shared)!!.use {
+            Bitmap.createBitmap(600, 800, Bitmap.Config.ARGB_8888).apply { eraseColor(android.graphics.Color.WHITE) }.compress(Bitmap.CompressFormat.JPEG, 90, it)
+        }
+        context.startActivity(Intent(context, MainActivity::class.java).setAction(Intent.ACTION_SEND).setType("image/jpeg")
+            .putExtra(Intent.EXTRA_STREAM, shared).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        val add = "[...document.querySelectorAll('button')].find(b => b.textContent.trim().startsWith('Add to '))"
+        waitFor("the question where to put the image", "!!$add")
+        js("$add.click()")
+        waitFor("the second page", "!!document.querySelector('img[alt=\"Page 2\"]')")
         shoot("home")
         scenario.close()
     }
