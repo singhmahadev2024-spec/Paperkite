@@ -179,11 +179,11 @@ fun SignScreen(model: AppModel, docId: String, pageId: String) {
             for ((color, label) in INKS) FilterChip(ink == color, { ink = color }, { Text(stringResource(label)) })
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { drawing = true }) { Text(stringResource(R.string.draw_signature)) }
-            OutlinedButton(onClick = { writing = true }) { Text(stringResource(R.string.add_text)) }
-            OutlinedButton(onClick = { place(textPicture(DateFormat.getDateInstance().format(Date()), ink), null, 0.25) }) { Text(stringResource(R.string.add_date)) }
-            OutlinedButton(onClick = { place(boxPicture(true, ink), null, 0.04) }) { Text(stringResource(R.string.add_tick)) }
-            OutlinedButton(onClick = { place(boxPicture(false, ink), null, 0.04) }) { Text(stringResource(R.string.add_box)) }
+            Button(enabled = shown != null, onClick = { drawing = true }) { Text(stringResource(R.string.draw_signature)) }
+            OutlinedButton(enabled = shown != null, onClick = { writing = true }) { Text(stringResource(R.string.add_text)) }
+            OutlinedButton(enabled = shown != null, onClick = { place(textPicture(DateFormat.getDateInstance().format(Date()), ink), null, 0.25) }) { Text(stringResource(R.string.add_date)) }
+            OutlinedButton(enabled = shown != null, onClick = { place(boxPicture(true, ink), null, 0.04) }) { Text(stringResource(R.string.add_tick)) }
+            OutlinedButton(enabled = shown != null, onClick = { place(boxPicture(false, ink), null, 0.04) }) { Text(stringResource(R.string.add_box)) }
         }
         if (signatures.isNotEmpty()) {
             Text(stringResource(R.string.saved_signatures), style = MaterialTheme.typography.titleMedium)

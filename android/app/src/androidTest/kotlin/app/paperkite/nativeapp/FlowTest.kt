@@ -80,6 +80,7 @@ class FlowTest {
         click("Apply crop", scroll = true)
 
         click("Sign", scroll = true)
+        app.waitUntilAtLeastOneExists(hasContentDescription("Page being signed. Drag an item to move it."), 60_000)
         click("Add date", scroll = true)
         app.waitUntilAtLeastOneExists(hasText("Remove from page"), 30_000)
         shoot("5-sign")
