@@ -89,15 +89,15 @@ class FlowTest {
         assertTrue(downloads() > before)
 
         // file it in a new folder, delete it and bring it back
-        click("Move", scroll = true)
+        click("Move")
         click("New folder")
         app.onNode(hasSetTextAction()).performTextInput("Bills")
         click("Save")
-        click("Tags", scroll = true)
+        click("Tags")
         app.onNode(hasSetTextAction()).performTextInput("home")
         click("Add tag")
         click("Done")
-        click("Delete", scroll = true)
+        click("Delete")
         app.waitUntilAtLeastOneExists(hasText("to Recently deleted?", substring = true), 30_000)
         app.onAllNodes(hasText("Delete")).let { it[it.fetchSemanticsNodes().size - 1] }.performClick()
         click("Recently deleted")
