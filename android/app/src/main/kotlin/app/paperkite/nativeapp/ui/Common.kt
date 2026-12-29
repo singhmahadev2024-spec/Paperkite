@@ -16,6 +16,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -44,8 +47,9 @@ private val Indigo = Color(0xFF3730A3)
 private val Ink = Color(0xFF1C1B3A)
 
 @Composable
-fun PaperkiteTheme(content: @Composable () -> Unit) {
-    val colors = if (isSystemInDarkTheme()) darkColorScheme(
+fun PaperkiteTheme(theme: String = "system", content: @Composable () -> Unit) {
+    val dark = theme == "dark" || theme == "black" || (theme == "system" && isSystemInDarkTheme())
+    var colors = if (dark) darkColorScheme(
         primary = Color(0xFFB7B2FF), onPrimary = Ink, secondary = Coral, onSecondary = Ink,
         background = Color(0xFF111024), surface = Color(0xFF111024), onBackground = Color(0xFFF5F2EA), onSurface = Color(0xFFF5F2EA),
         secondaryContainer = Coral, onSecondaryContainer = Ink,
@@ -54,6 +58,14 @@ fun PaperkiteTheme(content: @Composable () -> Unit) {
         background = Color(0xFFFBF8F2), surface = Color(0xFFFBF8F2), onBackground = Ink, onSurface = Ink,
         secondaryContainer = Coral, onSecondaryContainer = Ink,
     )
+    if (theme == "black") colors = colors.copy(background = Color.Black, surface = Color.Black)
+    // the status bar icons have to stay readable on the chosen background
+    val view = LocalView.current
+    SideEffect {
+        (view.context as? android.app.Activity)?.window?.let { window ->
+            WindowCompat.getInsetsController(window, view).apply { isAppearanceLightStatusBars = !dark; isAppearanceLightNavigationBars = !dark }
+        }
+    }
     MaterialTheme(colorScheme = colors, content = content)
 }
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="scan" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/scan">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.paperkite.nativeapp" android:targetClass="app.paperkite.nativeapp.MainActivity">
+            <extra android:name="route" android:value="scan" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="import" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/import_images">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.paperkite.nativeapp" android:targetClass="app.paperkite.nativeapp.MainActivity">
+            <extra android:name="route" android:value="import" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="qr" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/qr">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.paperkite.nativeapp" android:targetClass="app.paperkite.nativeapp.MainActivity">
+            <extra android:name="route" android:value="qr" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="tools" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/tools">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.paperkite.nativeapp" android:targetClass="app.paperkite.nativeapp.MainActivity">
+            <extra android:name="route" android:value="tools" />
+        </intent>
+    </shortcut>
+</shortcuts>

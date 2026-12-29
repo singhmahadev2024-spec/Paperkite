@@ -222,4 +222,66 @@
     <string name="add_password">पासवर्ड लगाएँ</string>
     <string name="remove_password">पासवर्ड हटाएँ</string>
     <string name="to_library">पेज लाइब्रेरी में जोड़ें</string>
+    <string name="image_to_text">तस्वीर से टेक्स्ट</string>
+    <string name="widget_actions">त्वरित काम</string>
+    <string name="widget_favourites">पसंदीदा टूल</string>
+    <string name="widget_recent">हाल के दस्तावेज़</string>
+    <string name="settings">सेटिंग</string>
+    <string name="help">मदद</string>
+    <string name="close">बंद करें</string>
+    <string name="follow_system">सिस्टम के अनुसार</string>
+    <string name="theme">थीम</string>
+    <string name="light">हल्की</string>
+    <string name="dark">गहरी</string>
+    <string name="black">पूरी काली</string>
+    <string name="app_language">ऐप की भाषा</string>
+    <string name="scanning">स्कैनिंग</string>
+    <string name="storage">स्टोरेज</string>
+    <string name="storage_use">तस्वीरें: %1$d MB · अस्थायी फ़ाइलें: %2$d MB</string>
+    <string name="clear_cache">अस्थायी फ़ाइलें हटाएँ</string>
+    <string name="erase">सारा डेटा मिटाएँ</string>
+    <string name="erase_q">इस फ़ोन से हर दस्तावेज़, फ़ोल्डर, हस्ताक्षर और कोड हटाएँ? इसे वापस नहीं किया जा सकता।</string>
+    <string name="about">ऐप के बारे में</string>
+    <string name="version">संस्करण %1$s</string>
+    <string name="about_text">Paperkite आपके फ़ोन पर ही दस्तावेज़ स्कैन करता, पढ़ता और सँभालता है। इसके पास इंटरनेट की अनुमति नहीं है, इसलिए कुछ भी कहीं नहीं भेजा जाता।</string>
+    <string name="licences">Paperkite Apache-2.0 लाइसेंस पर है। इसमें AndroidX और Jetpack Compose, Tesseract4Android और Tesseract, PdfBox-Android और ZXing (सभी Apache-2.0), और अपने उदार लाइसेंस वाले Leptonica तथा Bouncy Castle का उपयोग है।</string>
+    <string name="search_help">मदद में खोजें</string>
+    <string name="welcome_title">किट से मिलिए</string>
+    <string name="welcome_text">पेज स्कैन करें, उनका टेक्स्ट पढ़ें, हस्ताक्षर करें और PDF बनाएँ। सब कुछ इसी फ़ोन पर रहता है।</string>
+    <string name="welcome_language">आपकी भाषा</string>
+    <string name="welcome_language_text">इसे बाद में सेटिंग में बदल सकते हैं।</string>
+    <string name="welcome_camera">कैमरा</string>
+    <string name="skip">छोड़ें</string>
+    <string name="shared_where">तस्वीरें: %1$d। ये कहाँ जाएँ?</string>
+    <string name="new_document">नया दस्तावेज़</string>
+
+    <string-array name="tips">
+        <item>पेज को कागज़ से गहरी सतह पर रखें।</item>
+        <item>बगल से आती दिन की रोशनी में फ़्लैश से कम परछाइयाँ पड़ती हैं।</item>
+        <item>दस्तावेज़ का टेक्स्ट पढ़ें, फिर किसी भी शब्द से उसे खोजें।</item>
+        <item>टैग फ़ोल्डरों से अलग हैं: एक दस्तावेज़ पर कई लग सकते हैं।</item>
+        <item>कार्ड के लिए ID कार्ड मोड चुनें, दोनों तरफ़ असली आकार में छपेंगी।</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>पेज स्कैन करना</item>
+        <item>कार्ड और किताबें</item>
+        <item>पेज ठीक करना</item>
+        <item>टेक्स्ट और खोज</item>
+        <item>हस्ताक्षर</item>
+        <item>PDF टूल</item>
+        <item>QR कोड</item>
+        <item>हटाए गए दस्तावेज़</item>
+        <item>आपकी फ़ाइलें और गोपनीयता</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>स्कैन दबाएँ, फ़ोन को पेज के ऊपर रखें और रूपरेखा दिखने तक रुकें। ऑटो चालू हो तो स्थिर रहने पर फ़ोटो खिंच जाती है; नहीं तो कैप्चर दबाएँ। सारे पेज हो जाने पर \"हो गया\" दबाएँ।</item>
+        <item>ID कार्ड मोड आगे और पीछे की फ़ोटो लेता है और दोनों को एक शीट पर असली आकार में छाप सकता है। बुक मोड आमने-सामने के दो पेजों की एक फ़ोटो को दो हिस्सों में बाँटता है।</item>
+        <item>पेज खोलकर उसे काटें, घुमाएँ या उसका रूप बदलें। मूल फ़ोटो बनी रहती है, इसलिए कभी भी बदलाव पलट सकते हैं।</item>
+        <item>दस्तावेज़ पर \"टेक्स्ट पढ़ें\" दबाएँ। उसके बाद लाइब्रेरी की खोज उसके अंदर के शब्द ढूँढती है और PDF खोजने योग्य बन सकती है। केवल पेज पर मौजूद भाषाएँ चुनें। भरोसा करने से पहले पढ़ा हुआ टेक्स्ट जाँच लें।</item>
+        <item>पेज खोलें और \"हस्ताक्षर करें\" दबाएँ। एक बार हस्ताक्षर बनाएँ और किसी भी पेज पर लगाएँ। यह बनाया गया हस्ताक्षर एक तस्वीर है, प्रमाणपत्र वाला डिजिटल हस्ताक्षर नहीं।</item>
+        <item>PDF पढ़ें, जोड़ें, बाँटें, छोटा करें, लॉक करें, वॉटरमार्क लगाएँ, तस्वीरों में बदलें या हस्ताक्षर करें। आपकी मूल फ़ाइल कभी नहीं बदलती। भूला हुआ पासवर्ड वापस नहीं मिल सकता।</item>
+        <item>कैमरे से स्कैन करें या तस्वीर से कोड पढ़ें। खोलने से पहले देखें कि कोड में क्या है, खासकर भुगतान वाले में। आप अपने कोड भी बना सकते हैं।</item>
+        <item>हटाए गए दस्तावेज़ 30 दिन तक \"हाल में हटाए गए\" में रहते हैं। सेटिंग में सारा डेटा मिटाना वापस नहीं किया जा सकता।</item>
+        <item>ऐप के पास इंटरनेट की अनुमति नहीं है। फ़ाइलें तभी फ़ोन से बाहर जाती हैं जब आप साझा करें। ऐप हटाने पर उसके दस्तावेज़ भी हट जाते हैं, इसलिए ज़रूरी फ़ाइलें पहले निर्यात कर लें।</item>
+    </string-array>
 </resources>

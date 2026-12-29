@@ -61,6 +61,7 @@ import app.paperkite.nativeapp.PasswordNeeded
 import app.paperkite.nativeapp.PdfFile
 import app.paperkite.nativeapp.PdfTools
 import app.paperkite.nativeapp.R
+import app.paperkite.nativeapp.TOOL_NAMES
 import app.paperkite.nativeapp.Screen
 import app.paperkite.nativeapp.Tool
 import app.paperkite.nativeapp.core.Filter
@@ -75,17 +76,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
-private val TOOL_NAMES = mapOf(
-    Tool.Read to R.string.tool_read, Tool.Merge to R.string.tool_merge, Tool.Split to R.string.tool_split, Tool.Compress to R.string.tool_compress,
-    Tool.Password to R.string.tool_password, Tool.Watermark to R.string.tool_watermark, Tool.Images to R.string.tool_images, Tool.Sign to R.string.tool_sign,
-)
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ToolsScreen(model: AppModel) {
     Column(Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
         Header(stringResource(R.string.tools), stringResource(R.string.back)) { model.back() }
-        for ((tool, name) in TOOL_NAMES) OutlinedButton(onClick = { model.go(Screen.PdfTool(tool)) }, Modifier.fillMaxWidth()) { Text(stringResource(name)) }
+        for ((tool, name) in TOOL_NAMES) OutlinedButton(onClick = { model.openTool(tool) }, Modifier.fillMaxWidth()) { Text(stringResource(name)) }
     }
 }
 

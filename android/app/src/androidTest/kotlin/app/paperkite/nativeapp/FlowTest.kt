@@ -9,6 +9,8 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -56,6 +58,8 @@ class FlowTest {
 
     @Test
     fun scanCropFilterAndExport() {
+        shoot("0-welcome")
+        click("Skip")
         shoot("1-home")
         click("Scan")
         // the camera screen
@@ -114,12 +118,12 @@ class FlowTest {
         click("Delete")
         app.waitUntilAtLeastOneExists(hasText("to Recently deleted?", substring = true), 30_000)
         app.onAllNodes(hasText("Delete")).let { it[it.fetchSemanticsNodes().size - 1] }.performClick()
-        click("Recently deleted")
+        click("Recently deleted", scroll = true)
         app.waitUntilAtLeastOneExists(hasText("Days left: 30"), 30_000)
         shoot("7-trash")
         click("Restore")
         click("Back")
-        app.waitUntilAtLeastOneExists(hasText("Bills (1)"), 30_000)
+        app.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Bills (1)"))
         shoot("8-library")
         click("Bills (1)")
         app.waitUntilAtLeastOneExists(hasText("#home", substring = true), 30_000)

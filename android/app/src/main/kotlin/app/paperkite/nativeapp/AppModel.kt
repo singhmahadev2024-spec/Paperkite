@@ -1,6 +1,7 @@
 package app.paperkite.nativeapp
 
 import android.app.Application
+import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.widget.Toast
@@ -26,6 +27,11 @@ import java.util.UUID
 
 enum class Tool { Read, Merge, Split, Compress, Password, Watermark, Images, Sign }
 
+val TOOL_NAMES = mapOf(
+    Tool.Read to R.string.tool_read, Tool.Merge to R.string.tool_merge, Tool.Split to R.string.tool_split, Tool.Compress to R.string.tool_compress,
+    Tool.Password to R.string.tool_password, Tool.Watermark to R.string.tool_watermark, Tool.Images to R.string.tool_images, Tool.Sign to R.string.tool_sign,
+)
+
 sealed interface Screen {
     data object Home : Screen
     data class FolderView(val id: String) : Screen
@@ -37,6 +43,8 @@ sealed interface Screen {
     data class Sign(val doc: String, val page: String) : Screen
     data object Qr : Screen
     data object Tools : Screen
+    data object Settings : Screen
+    data object Help : Screen
     data class PdfTool(val tool: Tool, val start: Uri? = null) : Screen
 }
 
@@ -50,7 +58,60 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     fun go(screen: Screen) { stack.add(screen) }
     fun back() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
-    fun toast(text: Int) = Toast.makeText(getApplication(), text, Toast.LENGTH_SHORT).show()
+    fun toast(text: Int) = Toast.makeText(getApplication(), string(text), Toast.LENGTH_SHORT).show()
+    fun string(id: Int) = Prefs.localized(getApplication<Application>()).getString(id)
+
+    /** Images another app sent, waiting for the person to say where they go. */
+    var shared by mutableStateOf<List<Uri>>(emptyList())
+    /** A screen asked for by a shortcut or widget that needs the picture chooser. */
+    var pick by mutableStateOf<String?>(null)
+
+    fun openTool(tool: Tool, start: Uri? = null) {
+        Prefs.toolUsed(getApplication(), tool)
+        go(Screen.PdfTool(tool, start))
+    }
+
+    private fun home() { while (stack.size > 1) stack.removeAt(stack.lastIndex) }
+
+    /** Act on what started the app: a shortcut, a widget, or a file from another app. */
+    fun handle(intent: Intent) {
+        val route = intent.getStringExtra(MainActivity.ROUTE)
+        if (route != null) {
+            home()
+            when {
+                route == "scan" -> startScan(null)
+                route == "scanid" -> {
+                    store.change { l -> if (l.draft.pages.isEmpty()) l.copy(draft = l.draft.copy(mode = Mode.IdCard)) else l }
+                    startScan(null)
+                }
+                route == "import" || route == "totext" -> pick = route
+                route == "qr" -> go(Screen.Qr)
+                route == "tools" -> go(Screen.Tools)
+                route.startsWith("tool:") -> Tool.entries.firstOrNull { it.name == route.removePrefix("tool:") }?.let(::openTool)
+                route.startsWith("doc:") -> store.doc(route.removePrefix("doc:"))?.takeIf { it.deletedAt == null }?.let { go(Screen.Document(it.id)) }
+            }
+            return
+        }
+        @Suppress("DEPRECATION")
+        val uris: List<Uri> = when (intent.action) {
+            Intent.ACTION_VIEW -> listOfNotNull(intent.data)
+            Intent.ACTION_SEND -> listOfNotNull(intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM))
+            Intent.ACTION_SEND_MULTIPLE -> intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM).orEmpty()
+            else -> emptyList()
+        }
+        // only files handed over by another app, never a path into our own storage
+        val safe = uris.filter { it.scheme == "content" && it.authority?.startsWith(getApplication<Application>().packageName) != true }
+        if (safe.isEmpty()) return
+        home()
+        val type = intent.type ?: getApplication<Application>().contentResolver.getType(safe[0])
+        if (type == "application/pdf") openTool(Tool.Read, safe[0]) else shared = safe
+    }
+
+    /** Make a document from pictures, read it and show the text. */
+    fun imageToText(uris: List<Uri>) = import(uris) { pages ->
+        val doc = newDoc(pages).also(::addDoc)
+        readText(doc.id) { go(Screen.Text(doc.id)) }
+    }
 
     /** Run slow work off the main thread while the screen shows that it is busy. */
     fun <T> run(failure: Int, work: () -> T, done: (T) -> Unit) {
@@ -89,7 +150,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     fun newDoc(pages: List<Page>, folder: String? = null): Doc {
         val now = System.currentTimeMillis()
-        val name = scanName(getApplication<Application>().getString(R.string.scan_name), now, store.library.docs.map { it.name })
+        val name = scanName(string(R.string.scan_name), now, store.library.docs.map { it.name })
         // the folder may have been deleted while the camera was open
         return Doc(UUID.randomUUID().toString(), name, pages, now, folderId = folder?.takeIf { id -> store.library.folders.any { it.id == id } })
     }

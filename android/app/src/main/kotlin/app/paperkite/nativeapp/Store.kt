@@ -30,7 +30,7 @@ data class Settings(val autoCapture: Boolean = true, val grid: Boolean = false, 
 data class Library(val docs: List<Doc> = emptyList(), val draft: Draft = Draft(), val settings: Settings = Settings(), val folders: List<Folder> = emptyList(), val signatures: List<Signature> = emptyList(), val codes: List<String> = emptyList())
 
 /** Everything the app remembers, kept in one JSON file beside a folder of photos. */
-class Store(context: Context) {
+class Store(context: Context, readOnly: Boolean = false) {
     val images = File(context.filesDir, "images").apply { mkdirs() }
     private val file = AtomicFile(File(context.filesDir, "library.json"))
     private val writer = Executors.newSingleThreadExecutor()
@@ -39,9 +39,19 @@ class Store(context: Context) {
         private set
 
     init {
+        if (!readOnly) tidy()
+    }
+
+    private fun tidy() {
         val now = System.currentTimeMillis()
         if (library.docs.any { expired(it, now) }) change { l -> l.copy(docs = l.docs.filterNot { expired(it, now) }) }
         collectGarbage()
+    }
+
+    /** Forget everything: documents, signatures, codes and photos. */
+    fun erase() {
+        change { Library() }
+        images.listFiles()?.forEach { it.delete() }
     }
 
     fun change(edit: (Library) -> Library) {

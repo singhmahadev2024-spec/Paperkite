@@ -42,7 +42,14 @@ import app.paperkite.nativeapp.core.snippet
 import app.paperkite.nativeapp.core.sorted
 import app.paperkite.nativeapp.core.uniqueName
 import app.paperkite.nativeapp.AppModel
+import app.paperkite.nativeapp.Prefs
 import app.paperkite.nativeapp.R
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import app.paperkite.nativeapp.TOOL_NAMES
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
 import app.paperkite.nativeapp.Screen
 
 @Composable
@@ -74,21 +81,42 @@ fun HomeScreen(model: AppModel, folderId: String?) {
         model.import(uris) { pages -> model.newDoc(pages, folder?.id).also(model::addDoc).let { model.go(Screen.Document(it.id)) } }
     }
 
+    val toText = pickImages { model.imageToText(it) }
+    val context = LocalContext.current
+    val day = System.currentTimeMillis() / 86_400_000
+    var tipHidden by remember { mutableStateOf(Prefs.tipHidden(context)) }
+    val tips = stringArrayResource(R.array.tips)
+    val favourites = remember { Prefs.favourites(context) }
+
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         item {
             if (folder == null) Title(stringResource(R.string.your_desk))
             else Header(folder.name, stringResource(R.string.back)) { model.back() }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { model.startScan(null, folder?.id) }) { Text(stringResource(R.string.scan)) }
                 OutlinedButton(onClick = pick) { Text(stringResource(R.string.import_images)) }
-                if (folder == null) {
-                    OutlinedButton(onClick = { naming = true }) { Text(stringResource(R.string.new_folder)) }
-                    OutlinedButton(onClick = { model.go(Screen.Tools) }) { Text(stringResource(R.string.tools)) }
-                    OutlinedButton(onClick = { model.go(Screen.Qr) }) { Text(stringResource(R.string.qr)) }
-                    OutlinedButton(onClick = { model.go(Screen.Trash) }) { Text(stringResource(R.string.trash)) }
-                } else {
+                if (folder != null) {
                     OutlinedButton(onClick = { naming = true }) { Text(stringResource(R.string.rename)) }
                     OutlinedButton(onClick = { deleting = true }) { Text(stringResource(R.string.delete_folder)) }
+                }
+            }
+            // everything else, in one row that scrolls so the documents stay in view
+            if (folder == null) Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = { model.go(Screen.Tools) }) { Text(stringResource(R.string.tools)) }
+                TextButton(onClick = { model.go(Screen.Qr) }) { Text(stringResource(R.string.qr)) }
+                TextButton(onClick = toText) { Text(stringResource(R.string.image_to_text)) }
+                TextButton(onClick = { naming = true }) { Text(stringResource(R.string.new_folder)) }
+                TextButton(onClick = { model.go(Screen.Trash) }) { Text(stringResource(R.string.trash)) }
+                TextButton(onClick = { model.go(Screen.Settings) }) { Text(stringResource(R.string.settings)) }
+                TextButton(onClick = { model.go(Screen.Help) }) { Text(stringResource(R.string.help)) }
+            }
+            if (folder == null) {
+                if (favourites.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (tool in favourites) FilterChip(false, { model.openTool(tool) }, { Text(stringResource(TOOL_NAMES.getValue(tool))) })
+                }
+                if (tipHidden != day) Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(tips[(day % tips.size).toInt()], Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = { Prefs.hideTip(context, day); tipHidden = day }) { Text(stringResource(R.string.close)) }
                 }
             }
             if (live.isNotEmpty()) {
