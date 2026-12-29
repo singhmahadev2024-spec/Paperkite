@@ -9,6 +9,8 @@ import app.paperkite.nativeapp.core.Adjust
 import app.paperkite.nativeapp.core.Doc
 import app.paperkite.nativeapp.core.Draft
 import app.paperkite.nativeapp.core.Filter
+import app.paperkite.nativeapp.core.Folder
+import app.paperkite.nativeapp.core.expired
 import app.paperkite.nativeapp.core.IdSize
 import app.paperkite.nativeapp.core.Mode
 import app.paperkite.nativeapp.core.Page
@@ -19,7 +21,7 @@ import java.io.File
 import java.util.concurrent.Executors
 
 data class Settings(val autoCapture: Boolean = true, val grid: Boolean = false)
-data class Library(val docs: List<Doc> = emptyList(), val draft: Draft = Draft(), val settings: Settings = Settings())
+data class Library(val docs: List<Doc> = emptyList(), val draft: Draft = Draft(), val settings: Settings = Settings(), val folders: List<Folder> = emptyList())
 
 /** Everything the app remembers, kept in one JSON file beside a folder of photos. */
 class Store(context: Context) {
@@ -30,7 +32,11 @@ class Store(context: Context) {
     var library by mutableStateOf(load())
         private set
 
-    init { collectGarbage() }
+    init {
+        val now = System.currentTimeMillis()
+        if (library.docs.any { expired(it, now) }) change { l -> l.copy(docs = l.docs.filterNot { expired(it, now) }) }
+        collectGarbage()
+    }
 
     fun change(edit: (Library) -> Library) {
         val next = edit(library)
@@ -86,10 +92,12 @@ class Store(context: Context) {
         .put("docs", JSONArray(l.docs.map { d ->
             JSONObject().put("id", d.id).put("name", d.name).put("updated", d.updated).put("idSize", d.idSize?.name ?: "")
                 .put("idPortrait", d.idPortrait).put("book", d.book).put("pages", JSONArray(d.pages.map(::encode)))
+                .put("folder", d.folderId ?: "").put("tags", JSONArray(d.tags)).put("deleted", d.deletedAt ?: 0L)
         }))
         .put("draft", JSONObject().put("mode", l.draft.mode.name).put("idSize", l.draft.idSize.name).put("portrait", l.draft.portrait)
-            .put("into", l.draft.into ?: "").put("pages", JSONArray(l.draft.pages.map(::encode))))
+            .put("into", l.draft.into ?: "").put("folder", l.draft.folder ?: "").put("pages", JSONArray(l.draft.pages.map(::encode))))
         .put("auto", l.settings.autoCapture).put("grid", l.settings.grid)
+        .put("folders", JSONArray(l.folders.map { JSONObject().put("id", it.id).put("name", it.name) }))
 
     private fun decode(o: JSONObject): Library {
         val draft = o.getJSONObject("draft")
@@ -98,13 +106,18 @@ class Store(context: Context) {
                 Doc(
                     d.getString("id"), d.getString("name"), d.getJSONArray("pages").list(::page), d.getLong("updated"),
                     d.getString("idSize").takeIf { it.isNotEmpty() }?.let(IdSize::valueOf), d.getBoolean("idPortrait"), d.getBoolean("book"),
+                    d.optString("folder").takeIf { it.isNotEmpty() },
+                    d.optJSONArray("tags")?.let { t -> List(t.length()) { t.getString(it) } }.orEmpty(),
+                    d.optLong("deleted").takeIf { it > 0 },
                 )
             },
             Draft(
                 draft.getJSONArray("pages").list(::page), Mode.valueOf(draft.getString("mode")), IdSize.valueOf(draft.getString("idSize")),
                 draft.getBoolean("portrait"), draft.getString("into").takeIf { it.isNotEmpty() },
+                draft.optString("folder").takeIf { it.isNotEmpty() },
             ),
             Settings(o.getBoolean("auto"), o.getBoolean("grid")),
+            o.optJSONArray("folders")?.list { Folder(it.getString("id"), it.getString("name")) }.orEmpty(),
         )
     }
 }

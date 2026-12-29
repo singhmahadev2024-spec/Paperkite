@@ -102,4 +102,26 @@
     <string name="saved_downloads">Downloads में सहेजा गया</string>
     <string name="export_failed">निर्यात नहीं हो सका। कम पेजों के साथ कोशिश करें।</string>
     <string name="scan_name">स्कैन</string>
+    <string name="new_folder">नया फ़ोल्डर</string>
+    <string name="trash">हाल में मिटाए गए</string>
+    <string name="delete_folder">फ़ोल्डर मिटाएँ</string>
+    <string name="delete_folder_q">फ़ोल्डर \"%1$s\" मिटाएँ? इसके दस्तावेज़ रहेंगे।</string>
+    <string name="search">नाम और टैग खोजें</string>
+    <string name="sort_updated">सबसे नए</string>
+    <string name="sort_name">नाम</string>
+    <string name="sort_pages">ज़्यादा पेज</string>
+    <string name="no_results">कुछ नहीं मिला।</string>
+    <string name="nothing_here">यहाँ कुछ नहीं है।</string>
+    <string name="empty_trash">हाल में मिटाए गए खाली करें</string>
+    <string name="empty_trash_q">%1$d दस्तावेज़ हमेशा के लिए मिटाएँ?</string>
+    <string name="days_left">बचे दिन: %1$d</string>
+    <string name="restore">वापस लाएँ</string>
+    <string name="delete_forever">हमेशा के लिए मिटाएँ</string>
+    <string name="to_trash_q">\"%1$s\" को हाल में मिटाए गए में भेजें?</string>
+    <string name="move">ले जाएँ</string>
+    <string name="no_folder">कोई फ़ोल्डर नहीं</string>
+    <string name="tags">टैग</string>
+    <string name="new_tag">नया टैग</string>
+    <string name="add_tag">टैग जोड़ें</string>
+    <string name="done">हो गया</string>
 </resources>

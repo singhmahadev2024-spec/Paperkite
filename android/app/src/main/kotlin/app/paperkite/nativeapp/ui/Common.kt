@@ -28,6 +28,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import app.paperkite.nativeapp.Images
 import app.paperkite.nativeapp.R
 import app.paperkite.nativeapp.core.Page
@@ -97,3 +101,15 @@ fun Header(title: String, action: String, onAction: () -> Unit) =
         Title(title, Modifier.weight(1f))
         TextButton(onClick = onAction) { Text(action) }
     }
+
+/** Ask for a name. */
+@Composable
+fun NameDialog(initial: String, onClose: () -> Unit, onSave: (String) -> Unit) {
+    var name by remember { mutableStateOf(initial) }
+    AlertDialog(
+        onDismissRequest = onClose,
+        text = { OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.name)) }, singleLine = true) },
+        confirmButton = { TextButton(enabled = name.isNotBlank(), onClick = { onSave(name); onClose() }) { Text(stringResource(R.string.save)) } },
+        dismissButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel)) } },
+    )
+}

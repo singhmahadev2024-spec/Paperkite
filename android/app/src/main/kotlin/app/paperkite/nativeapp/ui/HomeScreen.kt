@@ -26,6 +26,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import app.paperkite.nativeapp.core.Sort
+import app.paperkite.nativeapp.core.fold
+import app.paperkite.nativeapp.core.matches
+import app.paperkite.nativeapp.core.sorted
+import app.paperkite.nativeapp.core.uniqueName
 import app.paperkite.nativeapp.AppModel
 import app.paperkite.nativeapp.R
 import app.paperkite.nativeapp.Screen
@@ -36,32 +50,92 @@ fun pickImages(onPicked: (List<android.net.Uri>) -> Unit): () -> Unit {
     return { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
 }
 
+/** The library, or one folder of it. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun HomeScreen(model: AppModel) {
-    val docs = model.store.library.docs
-    val pick = pickImages { uris -> model.import(uris) { pages -> model.newDoc(pages).also(model::addDoc).let { model.go(Screen.Document(it.id)) } } }
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Title(stringResource(R.string.your_desk))
-        Row(Modifier.padding(vertical = 12.dp), Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { model.startScan(null) }) { Text(stringResource(R.string.scan)) }
-            OutlinedButton(onClick = pick) { Text(stringResource(R.string.import_images)) }
-        }
-        if (docs.isEmpty()) Column(Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Kit(72)
-            Spacer(Modifier.height(16.dp))
-            Text(stringResource(R.string.empty), textAlign = TextAlign.Center)
-        }
-        LazyColumn {
-            items(docs, key = { it.id }) { doc ->
-                Row(Modifier.fillMaxWidth().clickable { model.go(Screen.Document(doc.id)) }.padding(vertical = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                    doc.pages.firstOrNull()?.let { PageImage(model.images, it, 240, doc.name, Modifier.size(48.dp, 64.dp)) }
-                    Column {
-                        Text(doc.name, style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(R.string.pages, doc.pages.size), style = MaterialTheme.typography.bodySmall)
-                    }
+fun HomeScreen(model: AppModel, folderId: String?) {
+    val library = model.store.library
+    val folder = folderId?.let { id -> library.folders.firstOrNull { it.id == id } }
+    if (folderId != null && folder == null) return
+    var query by rememberSaveable { mutableStateOf("") }
+    var sort by rememberSaveable { mutableStateOf(Sort.Updated) }
+    var tag by rememberSaveable { mutableStateOf<String?>(null) }
+    var naming by remember { mutableStateOf(false) }
+    var deleting by remember { mutableStateOf(false) }
+
+    val live = library.docs.filter { it.deletedAt == null }
+    val here = if (folder == null) live else live.filter { it.folderId == folder.id }
+    val tags = here.flatMap { it.tags }.distinctBy { fold(it) }.sortedBy { fold(it) }
+    // a search looks through the whole library; otherwise folders hold their own documents
+    val pool = if (folder == null && query.isBlank() && tag == null) live.filter { it.folderId == null } else here
+    val docs = sorted(pool.filter { d -> matches(d, query) && (tag == null || d.tags.any { fold(it) == fold(tag!!) }) }, sort)
+    val pick = pickImages { uris ->
+        model.import(uris) { pages -> model.newDoc(pages, folder?.id).also(model::addDoc).let { model.go(Screen.Document(it.id)) } }
+    }
+
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        item {
+            if (folder == null) Title(stringResource(R.string.your_desk))
+            else Header(folder.name, stringResource(R.string.back)) { model.back() }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = { model.startScan(null, folder?.id) }) { Text(stringResource(R.string.scan)) }
+                OutlinedButton(onClick = pick) { Text(stringResource(R.string.import_images)) }
+                if (folder == null) {
+                    OutlinedButton(onClick = { naming = true }) { Text(stringResource(R.string.new_folder)) }
+                    OutlinedButton(onClick = { model.go(Screen.Trash) }) { Text(stringResource(R.string.trash)) }
+                } else {
+                    OutlinedButton(onClick = { naming = true }) { Text(stringResource(R.string.rename)) }
+                    OutlinedButton(onClick = { deleting = true }) { Text(stringResource(R.string.delete_folder)) }
                 }
-                HorizontalDivider()
+            }
+            if (live.isNotEmpty()) {
+                OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.search)) }, singleLine = true)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for ((value, label) in listOf(Sort.Updated to R.string.sort_updated, Sort.Name to R.string.sort_name, Sort.Pages to R.string.sort_pages)) {
+                        FilterChip(sort == value, { sort = value }, { Text(stringResource(label)) })
+                    }
+                    for (t in tags) FilterChip(tag == t, { tag = if (tag == t) null else t }, { Text("#$t") })
+                }
+            }
+        }
+        if (folder == null) items(library.folders.filter { query.isBlank() || fold(query) in fold(it.name) }, key = { "f" + it.id }) { f ->
+            Row(Modifier.fillMaxWidth().clickable { model.go(Screen.FolderView(f.id)) }.padding(vertical = 12.dp), Arrangement.spacedBy(8.dp)) {
+                Text("📁")
+                Text("${f.name} (${live.count { it.folderId == f.id }})", style = MaterialTheme.typography.titleMedium)
+            }
+            HorizontalDivider()
+        }
+        items(docs, key = { it.id }) { doc ->
+            Row(Modifier.fillMaxWidth().clickable { model.go(Screen.Document(doc.id)) }.padding(vertical = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                doc.pages.firstOrNull()?.let { PageImage(model.images, it, 240, doc.name, Modifier.size(48.dp, 64.dp)) }
+                Column {
+                    Text(doc.name, style = MaterialTheme.typography.titleMedium)
+                    Text((listOf(stringResource(R.string.pages, doc.pages.size)) + doc.tags.map { "#$it" }).joinToString("  "), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            HorizontalDivider()
+        }
+        if (docs.isEmpty()) item {
+            Column(Modifier.fillMaxWidth().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (live.isEmpty()) Kit(72)
+                Spacer(Modifier.height(16.dp))
+                val message = if (live.isEmpty()) R.string.empty else if (query.isNotBlank() || tag != null) R.string.no_results else R.string.nothing_here
+                Text(stringResource(message), textAlign = TextAlign.Center)
             }
         }
     }
+    if (naming) NameDialog(folder?.name ?: "", { naming = false }) { name ->
+        if (folder == null) model.newFolder(name)
+        else model.store.change { l ->
+            val others = l.folders.filter { it.id != folder.id }.map { it.name }
+            l.copy(folders = l.folders.map { if (it.id == folder.id) it.copy(name = uniqueName(name.trim(), others)) else it })
+        }
+    }
+    if (deleting && folder != null) Confirm(stringResource(R.string.delete_folder_q, folder.name), stringResource(R.string.delete), {
+        // the documents stay, outside any folder
+        model.back()
+        model.store.change { l ->
+            l.copy(folders = l.folders.filter { it.id != folder.id }, docs = l.docs.map { if (it.folderId == folder.id) it.copy(folderId = null) else it })
+        }
+    }) { deleting = false }
 }

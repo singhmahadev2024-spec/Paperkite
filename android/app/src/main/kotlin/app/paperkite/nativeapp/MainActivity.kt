@@ -24,6 +24,7 @@ import app.paperkite.nativeapp.ui.EditorScreen
 import app.paperkite.nativeapp.ui.HomeScreen
 import app.paperkite.nativeapp.ui.PaperkiteTheme
 import app.paperkite.nativeapp.ui.ScanScreen
+import app.paperkite.nativeapp.ui.TrashScreen
 
 class MainActivity : ComponentActivity() {
     private val model: AppModel by viewModels()
@@ -37,7 +38,9 @@ class MainActivity : ComponentActivity() {
                     BackHandler(enabled = model.stack.size > 1) { model.back() }
                     Box(Modifier.safeDrawingPadding()) {
                         when (val screen = model.stack.last()) {
-                            Screen.Home -> HomeScreen(model)
+                            Screen.Home -> HomeScreen(model, null)
+                            is Screen.FolderView -> HomeScreen(model, screen.id)
+                            Screen.Trash -> TrashScreen(model)
                             Screen.Scan -> ScanScreen(model)
                             is Screen.Document -> DocumentScreen(model, screen.id)
                             is Screen.Editor -> EditorScreen(model, screen.doc, screen.page)

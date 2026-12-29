@@ -10,6 +10,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.paperkite.nativeapp.core.Doc
+import app.paperkite.nativeapp.core.Folder
+import app.paperkite.nativeapp.core.uniqueName
 import app.paperkite.nativeapp.core.Mode
 import app.paperkite.nativeapp.core.Page
 import app.paperkite.nativeapp.core.idAspect
@@ -21,6 +23,8 @@ import java.util.UUID
 
 sealed interface Screen {
     data object Home : Screen
+    data class FolderView(val id: String) : Screen
+    data object Trash : Screen
     data object Scan : Screen
     data class Document(val id: String) : Screen
     data class Editor(val doc: String, val page: String) : Screen
@@ -61,17 +65,24 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun newDoc(pages: List<Page>): Doc {
+    fun newDoc(pages: List<Page>, folder: String? = null): Doc {
         val now = System.currentTimeMillis()
         val name = scanName(getApplication<Application>().getString(R.string.scan_name), now, store.library.docs.map { it.name })
-        return Doc(UUID.randomUUID().toString(), name, pages, now)
+        // the folder may have been deleted while the camera was open
+        return Doc(UUID.randomUUID().toString(), name, pages, now, folderId = folder?.takeIf { id -> store.library.folders.any { it.id == id } })
+    }
+
+    fun newFolder(name: String): Folder {
+        val folder = Folder(UUID.randomUUID().toString(), uniqueName(name.trim(), store.library.folders.map { it.name }))
+        store.change { it.copy(folders = it.folders + folder) }
+        return folder
     }
 
     fun addDoc(doc: Doc) = store.change { it.copy(docs = listOf(doc) + it.docs) }
 
-    fun startScan(into: String?) {
+    fun startScan(into: String?, folder: String? = null) {
         // an unfinished scan is resumed rather than lost
-        store.change { l -> if (l.draft.pages.isEmpty()) l.copy(draft = l.draft.copy(into = into)) else l }
+        store.change { l -> if (l.draft.pages.isEmpty()) l.copy(draft = l.draft.copy(into = into, folder = folder)) else l }
         go(Screen.Scan)
     }
 
@@ -98,7 +109,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             store.update(existing.id) { extra(it.copy(pages = it.pages + draft.pages)) }
             existing.id
         } else {
-            extra(newDoc(draft.pages)).also(::addDoc).id
+            extra(newDoc(draft.pages, draft.folder)).also(::addDoc).id
         }
         store.change { it.copy(draft = app.paperkite.nativeapp.core.Draft()) }
         stack.removeAll { it != Screen.Home }

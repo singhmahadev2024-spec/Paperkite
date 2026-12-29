@@ -2,6 +2,7 @@ package app.paperkite.nativeapp
 
 import app.paperkite.nativeapp.core.*
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -80,5 +81,24 @@ class CoreTest {
         assertEquals(2, pages(buildPdf(three, PdfOptions(book = true))))
         assertEquals(2, pages(buildIdSheet(three, IdSize.Id1, false)))
         assertTrue(String(buildPdf(three), Charsets.ISO_8859_1).startsWith("%PDF-"))
+    }
+
+    @Test
+    fun libraryRules() {
+        val day = 24 * 60 * 60 * 1000L
+        val doc = Doc("a", "Résumé 2026", emptyList(), 5, tags = listOf("Work"))
+        assertTrue(matches(doc, "resume"))
+        assertTrue(matches(doc, "work 2026"))
+        assertFalse(matches(doc, "resume -work"))
+        assertFalse(matches(doc, "invoice"))
+        assertEquals(30, daysLeft(0, 0))
+        assertEquals(1, daysLeft(0, 29 * day + 1))
+        assertFalse(expired(doc.copy(deletedAt = 0), 29 * day))
+        assertTrue(expired(doc.copy(deletedAt = 0), 30 * day))
+        assertFalse(expired(doc, 90 * day))
+        assertEquals(listOf("Work", "Home"), withTag(withTag(listOf("Work"), "work"), " Home "))
+        val other = Doc("b", "Apple", emptyList(), 1)
+        assertEquals(listOf(other, doc), sorted(listOf(doc, other), Sort.Name))
+        assertEquals(listOf(doc, other), sorted(listOf(other, doc), Sort.Updated))
     }
 }

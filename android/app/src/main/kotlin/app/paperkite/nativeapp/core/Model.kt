@@ -24,7 +24,13 @@ data class Doc(
     val idSize: IdSize? = null,
     val idPortrait: Boolean = false,
     val book: Boolean = false,
+    val folderId: String? = null,
+    val tags: List<String> = emptyList(),
+    /** When it was moved to Recently deleted; null while it is in the library. */
+    val deletedAt: Long? = null,
 )
+
+data class Folder(val id: String, val name: String)
 
 /** Pages of a scan that has not been finished yet. */
 data class Draft(
@@ -33,6 +39,7 @@ data class Draft(
     val idSize: IdSize = IdSize.Id1,
     val portrait: Boolean = false,
     val into: String? = null,
+    val folder: String? = null,
 )
 
 fun uniqueName(name: String, existing: List<String>): String {

@@ -102,4 +102,26 @@
     <string name="saved_downloads">Saved to Downloads</string>
     <string name="export_failed">Could not export. Try fewer pages.</string>
     <string name="scan_name">Scan</string>
+    <string name="new_folder">New folder</string>
+    <string name="trash">Recently deleted</string>
+    <string name="delete_folder">Delete folder</string>
+    <string name="delete_folder_q">Delete the folder \"%1$s\"? Its documents are kept.</string>
+    <string name="search">Search names and tags</string>
+    <string name="sort_updated">Newest</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_pages">Most pages</string>
+    <string name="no_results">Nothing matches.</string>
+    <string name="nothing_here">Nothing here.</string>
+    <string name="empty_trash">Empty Recently deleted</string>
+    <string name="empty_trash_q">Delete %1$d document(s) for good?</string>
+    <string name="days_left">Days left: %1$d</string>
+    <string name="restore">Restore</string>
+    <string name="delete_forever">Delete for good</string>
+    <string name="to_trash_q">Move \"%1$s\" to Recently deleted?</string>
+    <string name="move">Move</string>
+    <string name="no_folder">No folder</string>
+    <string name="tags">Tags</string>
+    <string name="new_tag">New tag</string>
+    <string name="add_tag">Add tag</string>
+    <string name="done">Done</string>
 </resources>

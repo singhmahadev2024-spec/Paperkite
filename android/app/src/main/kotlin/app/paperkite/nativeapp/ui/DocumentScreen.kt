@@ -30,6 +30,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilterChip
+import app.paperkite.nativeapp.core.fold
+import app.paperkite.nativeapp.core.withTag
 import app.paperkite.nativeapp.AppModel
 import app.paperkite.nativeapp.R
 import app.paperkite.nativeapp.Screen
@@ -42,6 +47,9 @@ fun DocumentScreen(model: AppModel, id: String) {
     var renaming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
     var exporting by remember { mutableStateOf(false) }
+    var moving by remember { mutableStateOf(false) }
+    var naming by remember { mutableStateOf(false) }
+    var tagging by remember { mutableStateOf(false) }
     val pick = pickImages { uris -> model.import(uris) { pages -> model.store.update(id) { it.copy(pages = it.pages + pages) } } }
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Header(doc.name, stringResource(R.string.back)) { model.back() }
@@ -50,6 +58,8 @@ fun DocumentScreen(model: AppModel, id: String) {
             OutlinedButton(onClick = { model.startScan(id) }) { Text(stringResource(R.string.scan_pages)) }
             OutlinedButton(onClick = pick) { Text(stringResource(R.string.add_pages)) }
             OutlinedButton(onClick = { renaming = true }) { Text(stringResource(R.string.rename)) }
+            OutlinedButton(onClick = { moving = true }) { Text(stringResource(R.string.move)) }
+            OutlinedButton(onClick = { tagging = true }) { Text(stringResource(R.string.tags)) }
             OutlinedButton(onClick = { deleting = true }) { Text(stringResource(R.string.delete)) }
         }
         LazyVerticalGrid(GridCells.Adaptive(150.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -68,20 +78,48 @@ fun DocumentScreen(model: AppModel, id: String) {
             }
         }
     }
-    if (renaming) {
-        var name by remember { mutableStateOf(doc.name) }
+    if (renaming) NameDialog(doc.name, { renaming = false }) { name -> model.store.update(id) { it.copy(name = name.trim()) } }
+    if (deleting) Confirm(stringResource(R.string.to_trash_q, doc.name), stringResource(R.string.delete), {
+        model.back()
+        model.store.update(id) { it.copy(deletedAt = System.currentTimeMillis()) }
+    }) { deleting = false }
+    if (moving) AlertDialog(
+        onDismissRequest = { moving = false },
+        title = { Text(stringResource(R.string.move)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                val move = { folder: String? -> model.store.update(id) { it.copy(folderId = folder) }; moving = false }
+                TextButton(onClick = { move(null) }) { Text(stringResource(R.string.no_folder)) }
+                for (folder in model.store.library.folders) TextButton(onClick = { move(folder.id) }) { Text(folder.name) }
+                TextButton(onClick = { moving = false; naming = true }) { Text(stringResource(R.string.new_folder)) }
+            }
+        },
+        confirmButton = { TextButton(onClick = { moving = false }) { Text(stringResource(R.string.cancel)) } },
+    )
+    if (naming) NameDialog("", { naming = false }) { name ->
+        val folder = model.newFolder(name)
+        model.store.update(id) { it.copy(folderId = folder.id) }
+    }
+    if (tagging) {
+        var typed by remember { mutableStateOf("") }
+        val add = { model.store.update(id) { it.copy(tags = withTag(it.tags, typed)) }; typed = "" }
+        val known = model.store.library.docs.flatMap { it.tags }.distinctBy { fold(it) }.filter { t -> doc.tags.none { fold(it) == fold(t) } }
         AlertDialog(
-            onDismissRequest = { renaming = false },
-            text = { OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.name)) }, singleLine = true) },
-            confirmButton = {
-                TextButton(enabled = name.isNotBlank(), onClick = { model.store.update(id) { it.copy(name = name.trim()) }; renaming = false }) { Text(stringResource(R.string.save)) }
+            onDismissRequest = { tagging = false },
+            title = { Text(stringResource(R.string.tags)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // tap a tag on the document to take it off, or a known one to add it
+                        for (t in doc.tags) FilterChip(true, { model.store.update(id) { it.copy(tags = it.tags - t) } }, { Text("$t ×") })
+                        for (t in known) FilterChip(false, { model.store.update(id) { it.copy(tags = withTag(it.tags, t)) } }, { Text(t) })
+                    }
+                    OutlinedTextField(typed, { typed = it }, label = { Text(stringResource(R.string.new_tag)) }, singleLine = true)
+                    TextButton(onClick = add, enabled = typed.isNotBlank()) { Text(stringResource(R.string.add_tag)) }
+                }
             },
-            dismissButton = { TextButton(onClick = { renaming = false }) { Text(stringResource(R.string.cancel)) } },
+            confirmButton = { TextButton(onClick = { tagging = false }) { Text(stringResource(R.string.done)) } },
         )
     }
-    if (deleting) Confirm(stringResource(R.string.delete_doc, doc.name), stringResource(R.string.delete), {
-        model.back()
-        model.store.change { l -> l.copy(docs = l.docs.filter { it.id != id }) }
-    }) { deleting = false }
     if (exporting) ExportDialog(model, doc) { exporting = false }
 }
