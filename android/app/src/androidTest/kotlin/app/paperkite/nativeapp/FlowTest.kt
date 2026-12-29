@@ -80,6 +80,10 @@ class FlowTest {
         click("Apply crop", scroll = true)
         click("Back", scroll = true)
 
+        click("Read text")
+        app.waitUntilAtLeastOneExists(hasText("Read again"), 90_000)
+        click("Back", scroll = true)
+
         val before = downloads()
         click("Export PDF")
         app.waitUntilAtLeastOneExists(hasText("Save PDF"), 30_000)

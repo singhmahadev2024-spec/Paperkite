@@ -62,6 +62,7 @@ private fun <T> Choice(label: String, all: List<Pair<T, String>>, chosen: T, onC
 fun ExportDialog(model: AppModel, doc: Doc, onClose: () -> Unit) {
     var options by remember { mutableStateOf(PdfOptions(book = doc.book)) }
     var realSize by remember { mutableStateOf(doc.idSize != null) }
+    var searchable by remember { mutableStateOf(false) }
     val context = LocalContext.current.applicationContext
     val name = safeName(doc.name)
 
@@ -72,7 +73,12 @@ fun ExportDialog(model: AppModel, doc: Doc, onClose: () -> Unit) {
             if (share) shareFile(context, "$name.$extension", mime, bytes) else saveToDownloads(context, "$name.$extension", mime, bytes)
         }) { if (!share) model.toast(R.string.saved_downloads) }
     }
-    val pdf = { pdfOf(model.images, doc, options, realSize) }
+    // the document is looked up again so that text read just before is included
+    val pdf = { pdfOf(model.images, model.store.doc(doc.id) ?: doc, options, realSize, searchable) }
+    fun exportPdf(share: Boolean) {
+        val go = { export("pdf", "application/pdf", pdf, share) }
+        if (searchable) { onClose(); model.readText(doc.id) { go() } } else go()
+    }
 
     AlertDialog(
         onDismissRequest = onClose,
@@ -99,8 +105,9 @@ fun ExportDialog(model: AppModel, doc: Doc, onClose: () -> Unit) {
                     Slider(options.margin.toFloat(), { options = options.copy(margin = it.roundToInt()) }, valueRange = 0f..72f)
                     Check(stringResource(R.string.numbers), options.numbers) { options = options.copy(numbers = it) }
                 }
-                Button(onClick = { export("pdf", "application/pdf", pdf, false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.save_pdf)) }
-                OutlinedButton(onClick = { export("pdf", "application/pdf", pdf, true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.share_pdf)) }
+                Check(stringResource(R.string.searchable), searchable) { searchable = it }
+                Button(onClick = { exportPdf(false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.save_pdf)) }
+                OutlinedButton(onClick = { exportPdf(true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.share_pdf)) }
                 OutlinedButton(onClick = { export("zip", "application/zip", { zipOf(model.images, doc) }, false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.save_zip)) }
             }
         },

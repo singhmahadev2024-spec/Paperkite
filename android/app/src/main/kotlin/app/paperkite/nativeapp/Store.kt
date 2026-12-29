@@ -9,6 +9,9 @@ import app.paperkite.nativeapp.core.Adjust
 import app.paperkite.nativeapp.core.Doc
 import app.paperkite.nativeapp.core.Draft
 import app.paperkite.nativeapp.core.Filter
+import app.paperkite.nativeapp.core.PageText
+import app.paperkite.nativeapp.core.Word
+import app.paperkite.nativeapp.core.defaultLanguages
 import app.paperkite.nativeapp.core.Folder
 import app.paperkite.nativeapp.core.expired
 import app.paperkite.nativeapp.core.IdSize
@@ -18,9 +21,10 @@ import app.paperkite.nativeapp.core.Point
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.Locale
 import java.util.concurrent.Executors
 
-data class Settings(val autoCapture: Boolean = true, val grid: Boolean = false)
+data class Settings(val autoCapture: Boolean = true, val grid: Boolean = false, val ocr: List<String> = defaultLanguages(Locale.getDefault().language))
 data class Library(val docs: List<Doc> = emptyList(), val draft: Draft = Draft(), val settings: Settings = Settings(), val folders: List<Folder> = emptyList())
 
 /** Everything the app remembers, kept in one JSON file beside a folder of photos. */
@@ -75,6 +79,9 @@ class Store(context: Context) {
     private fun encode(p: Page) = JSONObject()
         .put("id", p.id).put("image", p.image).put("turns", p.turns).put("filter", p.filter.name).put("review", p.needsReview)
         .put("aspect", p.aspect ?: 0.0)
+        .putOpt("text", p.text?.let { t ->
+            JSONObject().put("key", t.key).put("words", JSONArray(t.words.map { JSONArray(listOf(it.text, it.line, it.x, it.y, it.w, it.h)) }))
+        })
         .put("quad", JSONArray(p.quad.flatMap { listOf(it.x, it.y) }))
         .put("adjust", JSONArray(listOf(p.adjust.intensity, p.adjust.brightness, p.adjust.contrast, p.adjust.saturation, p.adjust.sharpness)))
 
@@ -85,6 +92,13 @@ class Store(context: Context) {
             o.getString("id"), o.getString("image"), List(4) { Point(q.getDouble(it * 2), q.getDouble(it * 2 + 1)) },
             o.getInt("turns"), Filter.valueOf(o.getString("filter")), Adjust(a.getInt(0), a.getInt(1), a.getInt(2), a.getInt(3), a.getInt(4)),
             o.getDouble("aspect").takeIf { it > 0 }, o.getBoolean("review"),
+            o.optJSONObject("text")?.let { t ->
+                val words = t.getJSONArray("words")
+                PageText(t.getString("key"), List(words.length()) {
+                    val w = words.getJSONArray(it)
+                    Word(w.getString(0), w.getInt(1), w.getDouble(2), w.getDouble(3), w.getDouble(4), w.getDouble(5))
+                })
+            },
         )
     }
 
@@ -96,7 +110,7 @@ class Store(context: Context) {
         }))
         .put("draft", JSONObject().put("mode", l.draft.mode.name).put("idSize", l.draft.idSize.name).put("portrait", l.draft.portrait)
             .put("into", l.draft.into ?: "").put("folder", l.draft.folder ?: "").put("pages", JSONArray(l.draft.pages.map(::encode))))
-        .put("auto", l.settings.autoCapture).put("grid", l.settings.grid)
+        .put("auto", l.settings.autoCapture).put("grid", l.settings.grid).put("ocr", JSONArray(l.settings.ocr))
         .put("folders", JSONArray(l.folders.map { JSONObject().put("id", it.id).put("name", it.name) }))
 
     private fun decode(o: JSONObject): Library {
@@ -116,7 +130,10 @@ class Store(context: Context) {
                 draft.getBoolean("portrait"), draft.getString("into").takeIf { it.isNotEmpty() },
                 draft.optString("folder").takeIf { it.isNotEmpty() },
             ),
-            Settings(o.getBoolean("auto"), o.getBoolean("grid")),
+            Settings(
+                o.getBoolean("auto"), o.getBoolean("grid"),
+                o.optJSONArray("ocr")?.let { a -> List(a.length()) { a.getString(it) } } ?: Settings().ocr,
+            ),
             o.optJSONArray("folders")?.list { Folder(it.getString("id"), it.getString("name")) }.orEmpty(),
         )
     }

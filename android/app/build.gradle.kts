@@ -1,3 +1,5 @@
+import java.util.zip.GZIPInputStream
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -22,7 +24,30 @@ android {
     }
 }
 
+/** Unpacks the text reading data, the same files the web app uses (run `npm ci` in web/ first). */
+abstract class OcrData : DefaultTask() {
+    @get:InputFiles abstract val packed: ConfigurableFileCollection
+    @get:OutputDirectory abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun unpack() {
+        val folder = output.get().dir("tessdata").asFile.apply { mkdirs() }
+        for (file in packed.files) {
+            require(file.isFile) { "Missing $file: run `npm ci` in web/ first" }
+            GZIPInputStream(file.inputStream()).use { from -> folder.resolve(file.name.removeSuffix(".gz")).outputStream().use { from.copyTo(it) } }
+        }
+    }
+}
+
+val ocrData = tasks.register<OcrData>("ocrData") {
+    for (language in listOf("eng", "hin", "ben", "guj", "kan", "mal", "mar", "ori", "pan", "tam", "tel", "spa", "fra", "deu")) {
+        packed.from(rootProject.file("../web/node_modules/@tesseract.js-data/$language/4.0.0_best_int/$language.traineddata.gz"))
+    }
+}
+androidComponents.onVariants { it.sources.assets?.addGeneratedSourceDirectory(ocrData, OcrData::output) }
+
 dependencies {
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
     val compose = platform("androidx.compose:compose-bom:2026.08.00")
     implementation(compose)
     implementation("androidx.compose.material3:material3")

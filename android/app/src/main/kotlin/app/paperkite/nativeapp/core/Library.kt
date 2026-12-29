@@ -15,10 +15,12 @@ private val marks = Regex("[\\u0300-\\u036f]")
 /** Lower case without Latin accents, so that "resume" finds "Résumé". */
 fun fold(text: String) = Normalizer.normalize(text, Normalizer.Form.NFD).replace(marks, "").lowercase()
 
-/** Every word must appear in the name or a tag; a word written as -word must not. */
+fun terms(query: String) = fold(query).split(Regex("\\s+")).filter { it.isNotEmpty() }
+
+/** Every word must appear in the name, a tag or the text read from the pages; a word written as -word must not. */
 fun matches(doc: Doc, query: String): Boolean {
-    val text = fold((listOf(doc.name) + doc.tags).joinToString(" "))
-    return fold(query).split(Regex("\\s+")).filter { it.isNotEmpty() }.all {
+    val text = fold((listOf(doc.name) + doc.tags + doc.plainText()).joinToString(" "))
+    return terms(query).all {
         if (it.length > 1 && it.startsWith("-")) it.drop(1) !in text else it in text
     }
 }

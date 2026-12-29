@@ -24,6 +24,7 @@ import app.paperkite.nativeapp.ui.EditorScreen
 import app.paperkite.nativeapp.ui.HomeScreen
 import app.paperkite.nativeapp.ui.PaperkiteTheme
 import app.paperkite.nativeapp.ui.ScanScreen
+import app.paperkite.nativeapp.ui.TextScreen
 import app.paperkite.nativeapp.ui.TrashScreen
 
 class MainActivity : ComponentActivity() {
@@ -44,6 +45,7 @@ class MainActivity : ComponentActivity() {
                             Screen.Scan -> ScanScreen(model)
                             is Screen.Document -> DocumentScreen(model, screen.id)
                             is Screen.Editor -> EditorScreen(model, screen.doc, screen.page)
+                            is Screen.Text -> TextScreen(model, screen.doc)
                         }
                     }
                     if (model.busy) {

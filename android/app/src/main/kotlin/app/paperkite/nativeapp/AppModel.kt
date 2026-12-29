@@ -11,6 +11,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.paperkite.nativeapp.core.Doc
 import app.paperkite.nativeapp.core.Folder
+import app.paperkite.nativeapp.core.freshText
 import app.paperkite.nativeapp.core.uniqueName
 import app.paperkite.nativeapp.core.Mode
 import app.paperkite.nativeapp.core.Page
@@ -28,11 +29,13 @@ sealed interface Screen {
     data object Scan : Screen
     data class Document(val id: String) : Screen
     data class Editor(val doc: String, val page: String) : Screen
+    data class Text(val doc: String) : Screen
 }
 
 class AppModel(app: Application) : AndroidViewModel(app) {
     val store = Store(app)
     val images = Images(app, store.images)
+    private val reader = Reader(app, images)
     val stack = mutableStateListOf<Screen>(Screen.Home)
     var busy by mutableStateOf(false)
         private set
@@ -52,6 +55,17 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             } finally {
                 busy = false
             }
+        }
+    }
+
+    /** Read the pages of a document that have no up to date text, then carry on. */
+    fun readText(id: String, again: Boolean = false, done: () -> Unit = {}) {
+        val pages = store.doc(id)?.pages.orEmpty().filter { again || it.freshText() == null }
+        if (pages.isEmpty()) return done()
+        val languages = store.library.settings.ocr
+        run(R.string.read_failed, { reader.read(pages, languages) }) { read ->
+            store.update(id) { d -> d.copy(pages = d.pages.map { p -> read[p.id]?.let { p.copy(text = it) } ?: p }) }
+            done()
         }
     }
 

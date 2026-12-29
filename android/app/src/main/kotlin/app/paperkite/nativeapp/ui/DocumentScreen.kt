@@ -57,6 +57,7 @@ fun DocumentScreen(model: AppModel, id: String) {
             Button(onClick = { exporting = true }, enabled = doc.pages.isNotEmpty()) { Text(stringResource(R.string.export_pdf)) }
             OutlinedButton(onClick = { model.startScan(id) }) { Text(stringResource(R.string.scan_pages)) }
             OutlinedButton(onClick = pick) { Text(stringResource(R.string.add_pages)) }
+            OutlinedButton(onClick = { model.readText(id) { model.go(Screen.Text(id)) } }, enabled = doc.pages.isNotEmpty()) { Text(stringResource(R.string.read_text)) }
             OutlinedButton(onClick = { renaming = true }) { Text(stringResource(R.string.rename)) }
             OutlinedButton(onClick = { moving = true }) { Text(stringResource(R.string.move)) }
             OutlinedButton(onClick = { tagging = true }) { Text(stringResource(R.string.tags)) }

@@ -106,7 +106,7 @@
     <string name="trash">हाल में मिटाए गए</string>
     <string name="delete_folder">फ़ोल्डर मिटाएँ</string>
     <string name="delete_folder_q">फ़ोल्डर \"%1$s\" मिटाएँ? इसके दस्तावेज़ रहेंगे।</string>
-    <string name="search">नाम और टैग खोजें</string>
+    <string name="search">नाम, टैग और टेक्स्ट में खोजें</string>
     <string name="sort_updated">सबसे नए</string>
     <string name="sort_name">नाम</string>
     <string name="sort_pages">ज़्यादा पेज</string>
@@ -124,4 +124,18 @@
     <string name="new_tag">नया टैग</string>
     <string name="add_tag">टैग जोड़ें</string>
     <string name="done">हो गया</string>
+    <string name="read_text">टेक्स्ट पढ़ें</string>
+    <string name="text">टेक्स्ट</string>
+    <string name="copy">कॉपी करें</string>
+    <string name="copied">कॉपी हो गया</string>
+    <string name="share">साझा करें</string>
+    <string name="save_txt">टेक्स्ट फ़ाइल सहेजें</string>
+    <string name="read_again">दोबारा पढ़ें</string>
+    <string name="languages">पढ़ने की भाषाएँ</string>
+    <string name="languages_help">केवल पेज पर मौजूद भाषाएँ चुनें, फिर दोबारा पढ़ें।</string>
+    <string name="find">टेक्स्ट में खोजें</string>
+    <string name="not_read">अभी पढ़ा नहीं गया, या बाद में बदला गया। दोबारा पढ़ें दबाएँ।</string>
+    <string name="no_text">इस पेज पर कोई टेक्स्ट नहीं मिला।</string>
+    <string name="read_failed">टेक्स्ट पढ़ा नहीं जा सका।</string>
+    <string name="searchable">खोजने योग्य टेक्स्ट</string>
 </resources>

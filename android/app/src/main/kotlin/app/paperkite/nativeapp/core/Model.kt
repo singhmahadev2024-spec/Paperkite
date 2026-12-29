@@ -14,6 +14,7 @@ data class Page(
     val adjust: Adjust = Adjust(),
     val aspect: Double? = null,
     val needsReview: Boolean = false,
+    val text: PageText? = null,
 )
 
 data class Doc(

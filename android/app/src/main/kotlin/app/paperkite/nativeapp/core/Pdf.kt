@@ -5,7 +5,7 @@ import java.util.Locale
 import kotlin.math.min
 
 /** A small PDF writer: JPEG pages are stored as they are, so files stay small and nothing is re-encoded. */
-class Jpeg(val bytes: ByteArray, val width: Int, val height: Int)
+class Jpeg(val bytes: ByteArray, val width: Int, val height: Int, val words: List<Word> = emptyList())
 
 enum class PageSize(val w: Double, val h: Double) { A4(595.28, 841.89), Letter(612.0, 792.0), Legal(612.0, 1008.0), Fit(0.0, 0.0) }
 enum class Orientation { Auto, Portrait, Landscape }
@@ -24,6 +24,25 @@ private class Sheet(val w: Double, val h: Double, val images: List<Placed>, val 
 
 private fun n(v: Double) = String.format(Locale.US, "%.2f", v)
 
+private const val PER_FONT = 60000
+
+/** Tells a reader which characters each code of the invisible font stands for. */
+private fun unicodeMap(words: List<String>) = buildString {
+    append("/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /Paperkite def /CMapType 2 def\n")
+    append("1 begincodespacerange <0000> <ffff> endcodespacerange\n")
+    words.withIndex().chunked(100).forEach { group ->
+        append("${group.size} beginbfchar\n")
+        for ((i, word) in group) {
+            append(String.format(Locale.US, "<%04x> <", i + 1))
+            // the space keeps words apart when text is copied or searched
+            for (c in word.take(200) + " ") append(String.format(Locale.US, "%04x", c.code))
+            append(">\n")
+        }
+        append("endbfchar\n")
+    }
+    append("endcmap CMapName currentdict /CMap defineresource pop end end")
+}.toByteArray(Charsets.ISO_8859_1)
+
 private fun write(images: List<Jpeg>, sheets: List<Sheet>): ByteArray {
     val out = ByteArrayOutputStream()
     val offsets = mutableListOf<Int>()
@@ -35,21 +54,43 @@ private fun write(images: List<Jpeg>, sheets: List<Sheet>): ByteArray {
         text("endobj\n")
     }
     text("%PDF-1.5\n%âãÏÓ\n")
-    // 1 catalog, 2 page tree, 3 font, then the pictures, then a page and its content for each sheet
-    val firstImage = 4
+    // Each different word gets one code, so scripts that join or reorder letters are kept exactly.
+    val words = images.flatMap { i -> i.words.map { it.text } }.distinct()
+    val codes = words.withIndex().associate { (i, w) -> w to (i / PER_FONT to i % PER_FONT + 1) }
+    val fonts = words.chunked(PER_FONT)
+    // 1 catalog, 2 page tree, 3 font, then four objects for each text font, the pictures, and a page and its content for each sheet
+    val firstImage = 4 + fonts.size * 4
     val firstPage = firstImage + images.size
     obj("<< /Type /Catalog /Pages 2 0 R >>")
     obj("<< /Type /Pages /Count ${sheets.size} /Kids [${sheets.indices.joinToString(" ") { "${firstPage + it * 2} 0 R" }}] >>")
     obj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    fonts.forEachIndexed { k, group ->
+        val base = 4 + k * 4
+        obj("<< /Type /Font /Subtype /Type0 /BaseFont /PaperkiteText /Encoding /Identity-H /DescendantFonts [${base + 1} 0 R] /ToUnicode ${base + 3} 0 R >>")
+        obj("<< /Type /Font /Subtype /CIDFontType2 /BaseFont /PaperkiteText /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${base + 2} 0 R /DW 1000 /CIDToGIDMap /Identity >>")
+        obj("<< /Type /FontDescriptor /FontName /PaperkiteText /Flags 4 /FontBBox [0 -200 1000 800] /ItalicAngle 0 /Ascent 800 /Descent -200 /CapHeight 700 /StemV 80 >>")
+        val map = unicodeMap(group)
+        obj("<< /Length ${map.size} >>", map)
+    }
+    val textFonts = fonts.indices.joinToString("") { " /T$it ${4 + it * 4} 0 R" }
     for (i in images) obj(
         "<< /Type /XObject /Subtype /Image /Width ${i.width} /Height ${i.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${i.bytes.size} >>",
         i.bytes,
     )
     sheets.forEachIndexed { s, sheet ->
         val names = sheet.images.joinToString(" ") { "/I${it.image} ${firstImage + it.image} 0 R" }
-        obj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(sheet.w)} ${n(sheet.h)}] /Resources << /XObject << $names >> /Font << /F 3 0 R >> >> /Contents ${firstPage + s * 2 + 1} 0 R >>")
+        obj("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(sheet.w)} ${n(sheet.h)}] /Resources << /XObject << $names >> /Font << /F 3 0 R$textFonts >> >> /Contents ${firstPage + s * 2 + 1} 0 R >>")
         val content = buildString {
-            for (p in sheet.images) append("q ${n(p.w)} 0 0 ${n(p.h)} ${n(p.x)} ${n(p.y)} cm /I${p.image} Do Q\n")
+            for (p in sheet.images) {
+                append("q ${n(p.w)} 0 0 ${n(p.h)} ${n(p.x)} ${n(p.y)} cm /I${p.image} Do Q\n")
+                // drawn invisibly (mode 3) over the picture: there to be searched and selected
+                for (w in images[p.image].words) {
+                    val (font, code) = codes.getValue(w.text)
+                    val size = (w.h * p.h).coerceAtLeast(1.0)
+                    val stretch = 100 * w.w * p.w / size
+                    append("BT 3 Tr /T$font ${n(size)} Tf ${n(stretch)} Tz ${n(p.x + w.x * p.w)} ${n(p.y + (1 - w.y - w.h * 0.8) * p.h)} Td <${String.format(Locale.US, "%04x", code)}> Tj ET\n")
+                }
+            }
             sheet.number?.let { append("BT /F 10 Tf 0.3 g ${n(sheet.w / 2 - 3)} 10 Td ($it) Tj ET\n") }
         }.toByteArray(Charsets.ISO_8859_1)
         obj("<< /Length ${content.size} >>", content)

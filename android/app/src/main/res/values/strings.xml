@@ -106,7 +106,7 @@
     <string name="trash">Recently deleted</string>
     <string name="delete_folder">Delete folder</string>
     <string name="delete_folder_q">Delete the folder \"%1$s\"? Its documents are kept.</string>
-    <string name="search">Search names and tags</string>
+    <string name="search">Search names, tags and text</string>
     <string name="sort_updated">Newest</string>
     <string name="sort_name">Name</string>
     <string name="sort_pages">Most pages</string>
@@ -124,4 +124,18 @@
     <string name="new_tag">New tag</string>
     <string name="add_tag">Add tag</string>
     <string name="done">Done</string>
+    <string name="read_text">Read text</string>
+    <string name="text">Text</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="share">Share</string>
+    <string name="save_txt">Save text file</string>
+    <string name="read_again">Read again</string>
+    <string name="languages">Reading languages</string>
+    <string name="languages_help">Choose only the languages on the page, then read again.</string>
+    <string name="find">Find in text</string>
+    <string name="not_read">Not read yet, or changed since. Tap Read again.</string>
+    <string name="no_text">No text found on this page.</string>
+    <string name="read_failed">Could not read the text.</string>
+    <string name="searchable">Searchable text</string>
 </resources>

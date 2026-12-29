@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import app.paperkite.nativeapp.core.Sort
 import app.paperkite.nativeapp.core.fold
 import app.paperkite.nativeapp.core.matches
+import app.paperkite.nativeapp.core.snippet
 import app.paperkite.nativeapp.core.sorted
 import app.paperkite.nativeapp.core.uniqueName
 import app.paperkite.nativeapp.AppModel
@@ -110,6 +111,7 @@ fun HomeScreen(model: AppModel, folderId: String?) {
                 doc.pages.firstOrNull()?.let { PageImage(model.images, it, 240, doc.name, Modifier.size(48.dp, 64.dp)) }
                 Column {
                     Text(doc.name, style = MaterialTheme.typography.titleMedium)
+                    if (query.isNotBlank()) snippet(doc, query)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, maxLines = 2) }
                     Text((listOf(stringResource(R.string.pages, doc.pages.size)) + doc.tags.map { "#$it" }).joinToString("  "), style = MaterialTheme.typography.bodySmall)
                 }
             }

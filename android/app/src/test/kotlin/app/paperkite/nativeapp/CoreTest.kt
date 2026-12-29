@@ -1,6 +1,7 @@
 package app.paperkite.nativeapp
 
 import app.paperkite.nativeapp.core.*
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -100,5 +101,39 @@ class CoreTest {
         val other = Doc("b", "Apple", emptyList(), 1)
         assertEquals(listOf(other, doc), sorted(listOf(doc, other), Sort.Name))
         assertEquals(listOf(doc, other), sorted(listOf(other, doc), Sort.Updated))
+    }
+
+    @Test
+    fun readTextIsSearchedUntilThePageChanges() {
+        val page = Page("p", "img")
+        val words = listOf(Word("Electricity", 0, 0.1, 0.1, 0.4, 0.05), Word("बिल", 0, 0.55, 0.1, 0.2, 0.05), Word("Total", 1, 0.1, 0.2, 0.2, 0.05))
+        val doc = Doc("d", "Scan", listOf(page.copy(text = PageText(textKey(page), words))), 0)
+        assertEquals("Electricity बिल\nTotal", doc.plainText())
+        assertTrue(matches(doc, "electric total"))
+        assertTrue(matches(doc, "बिल"))
+        assertFalse(matches(doc, "scan -total"))
+        assertEquals("Total", snippet(doc, "tota"))
+        assertEquals(listOf(words[1]), found(words, "बिल -total"))
+        // turning the page puts the boxes in the wrong places, so the old text is not used
+        assertFalse(matches(doc.copy(pages = doc.pages.map { it.copy(turns = 1) }), "total"))
+    }
+
+    @Test
+    fun searchablePdfCarriesEveryScript() {
+        val words = listOf(Word("Hello", 0, 0.1, 0.1, 0.3, 0.05), Word("बिल", 0, 0.5, 0.1, 0.2, 0.05), Word("Hello", 1, 0.1, 0.3, 0.3, 0.05))
+        val pdf = buildPdf(listOf(Jpeg(byteArrayOf(1, 2, 3), 100, 140, words)))
+        File("out").takeIf { it.isDirectory }?.resolve("words.pdf")?.writeBytes(pdf)
+        val text = String(pdf, Charsets.ISO_8859_1)
+        assertTrue("<0002> <092c093f09320020>" in text)
+        assertEquals(3, Regex("BT 3 Tr").findAll(text).count())
+        assertFalse("/ToUnicode" in String(buildPdf(listOf(Jpeg(byteArrayOf(1), 10, 10))), Charsets.ISO_8859_1))
+    }
+
+    @Test
+    fun readingLanguages() {
+        assertEquals(listOf("hin", "eng"), defaultLanguages("hi"))
+        assertEquals(listOf("eng"), defaultLanguages("ja"))
+        assertEquals(listOf("eng"), toggleLanguage(listOf("eng"), "eng"))
+        assertEquals(listOf("eng", "tam"), toggleLanguage(listOf("eng"), "tam"))
     }
 }

@@ -10,6 +10,7 @@ import app.paperkite.nativeapp.core.Jpeg
 import app.paperkite.nativeapp.core.PdfOptions
 import app.paperkite.nativeapp.core.buildIdSheet
 import app.paperkite.nativeapp.core.buildPdf
+import app.paperkite.nativeapp.core.freshText
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.ZipEntry
@@ -17,10 +18,10 @@ import java.util.zip.ZipOutputStream
 
 fun safeName(name: String) = name.replace(Regex("[\\\\/:*?\"<>|]"), " ").trim().trimStart('.').take(100).ifEmpty { "document" }
 
-fun pdfOf(images: Images, doc: Doc, options: PdfOptions, realSize: Boolean): ByteArray {
+fun pdfOf(images: Images, doc: Doc, options: PdfOptions, realSize: Boolean, searchable: Boolean = false): ByteArray {
     val pages = doc.pages.map { page ->
         val bitmap = images.render(page, 2000)
-        Jpeg(bitmap.jpeg(), bitmap.width, bitmap.height).also { bitmap.recycle() }
+        Jpeg(bitmap.jpeg(), bitmap.width, bitmap.height, if (searchable) page.freshText()?.words.orEmpty() else emptyList()).also { bitmap.recycle() }
     }
     val card = doc.idSize
     return if (realSize && card != null) buildIdSheet(pages, card, doc.idPortrait) else buildPdf(pages, options)
@@ -36,6 +37,11 @@ fun zipOf(images: Images, doc: Doc): ByteArray {
         }
     }
     return out.toByteArray()
+}
+
+fun shareText(context: Context, text: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text.take(100_000))
+    context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }
 
 fun saveToDownloads(context: Context, name: String, mime: String, bytes: ByteArray) {
