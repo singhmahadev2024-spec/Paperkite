@@ -88,6 +88,9 @@ class FlowTest {
         app.waitUntil(90_000) { downloads() > before }
         assertTrue(downloads() > before)
 
+        // the PDF can appear before the busy screen goes away, and that screen swallows taps
+        app.waitUntilDoesNotExist(hasContentDescription("Working…"), 60_000)
+        app.waitUntilDoesNotExist(hasText("Save PDF"), 30_000)
         // file it in a new folder, delete it and bring it back
         click("Move")
         click("New folder")
