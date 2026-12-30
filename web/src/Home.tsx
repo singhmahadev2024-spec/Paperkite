@@ -1,5 +1,6 @@
 import { t } from './i18n'
 import { useState } from 'react'
+import { classify, docText, KINDS, type Kind } from './core/search'
 import { sortDocs, SORTS, type Doc, type Sort } from './core/library'
 import { uniqueName } from './core/naming'
 import { newDoc, patchDoc, useStore } from './store'
@@ -17,9 +18,10 @@ export function Home({ folderId }: { folderId: string | null }) {
   const [query, setQuery] = useState(''), [sort, setSort] = useState<Sort>('updated-desc')
   const [tags, setTags] = useState<string[]>([]), [tagMode, setTagMode] = useState<'any' | 'all' | 'untagged'>('any')
   const [picked, setPicked] = useState<string[] | null>(null), [merging, setMerging] = useState(false)
+  const [kind, setKind] = useState<Kind | null>(null)
   const [naming, setNaming] = useState(false), [menu, setMenu] = useState<string | null>(null)
   const folder = state.folders.find(f => f.id === folderId)
-  const docs = sortDocs(state.docs.filter(d => d.deletedAt === null && (!folder || d.folderId === folder.id) &&
+  const docs = sortDocs(state.docs.filter(d => d.deletedAt === null && (!folder || d.folderId === folder.id) && (!kind || classify(docText(d)) === kind) &&
     (tagMode === 'untagged' ? !d.tags.length : !tags.length || (tagMode === 'all' ? tags.every(t => d.tags.includes(t)) : tags.some(t => d.tags.includes(t))))), sort)
   const names = state.folders.map(f => f.name)
   const selected = (picked ?? []).map(id => state.docs.find(d => d.id === id)!).filter(Boolean)
@@ -52,6 +54,8 @@ export function Home({ folderId }: { folderId: string | null }) {
     </>}
     {!folder && state.folders.length > 0 && <><h2 className="small">{t("Folders")}</h2><div className="shelf" aria-label={t("Folders")}>
       {state.folders.map(f => <span key={f.id} className="card folder"><button onClick={() => go(`folder/${f.id}`)}>{f.name} ({state.docs.filter(d => d.folderId === f.id && d.deletedAt === null).length})</button><button aria-label={t("Options for folder {0}", f.name)} onClick={() => setMenu(f.id)}>⋯</button></span>)}</div></>}
+    {live.some(d => d.pages.some(p => p.text)) && <details><summary>{t("Browse by type")}</summary><div className="chips">{KINDS.map(k => [k, live.filter(d => classify(docText(d)) === k).length] as const).filter(([k, n]) => n || k === kind).map(([k, n]) =>
+      <button key={k} aria-pressed={kind === k} onClick={() => setKind(kind === k ? null : k)}>{t(k)} ({n})</button>)}</div></details>}
     <div className="row">
       <select aria-label={t("Sort")} value={sort} onChange={e => setSort(e.target.value as Sort)}>{SORTS.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}</select>
       <button aria-pressed={state.settings.grid} onClick={() => change(s => ({ ...s, settings: { ...s.settings, grid: !s.settings.grid } }))}>{t("Grid view")}</button>

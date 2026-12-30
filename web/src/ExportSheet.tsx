@@ -60,6 +60,12 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     download(`${name}.zip`, zipSync(files, { level: 0 }), 'application/zip')
     onClose()
   })
+  const shareImages = () => busy(t("Saving the image"), async () => {
+    const files = (await images(pages, 2480)).map((bytes, i) => new File([bytes as BlobPart], `${name} ${i + 1}.jpg`, { type: 'image/jpeg' }))
+    if (navigator.canShare?.({ files })) await navigator.share({ files }).catch(() => {})
+    else for (const file of files) download(file.name, file)
+    onClose()
+  })
   return <Sheet title={t("Export PDF")} onClose={onClose}>
     {idCard && <label className="check"><input type="checkbox" checked={realSize} onChange={e => setRealSize(e.target.checked)} />{" "}{t("Front and back on one A4 sheet at real size")}</label>}
     {!(idCard && realSize) && <>
@@ -83,6 +89,6 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     {sheets?.of === settings && <>
       <div className="shelf sheets">{sheets.urls.map((u, i) => <img key={i} src={u} alt={t("Sheet {0}", i + 1)} />)}</div>
       <p role="status">{t("{0} sheets in all", sheets.total)}</p></>}
-    <div className="row"><button onClick={zip}>{t("Save images ZIP")}</button><button className="primary" disabled={!!problem} onClick={() => save(false)}>{t("Save PDF")}</button><button disabled={!!problem} onClick={() => save(true)}>{t("Share PDF")}</button></div>
+    <div className="row"><button onClick={zip}>{t("Save images ZIP")}</button><button onClick={shareImages}>{t("Share page images")}</button><button className="primary" disabled={!!problem} onClick={() => save(false)}>{t("Save PDF")}</button><button disabled={!!problem} onClick={() => save(true)}>{t("Share PDF")}</button></div>
   </Sheet>
 }

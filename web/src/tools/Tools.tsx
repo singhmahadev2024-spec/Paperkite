@@ -1,7 +1,7 @@
 import { t } from '../i18n'
 import { useState } from 'react'
 import { newDoc, useStore } from '../store'
-import { ImportButton } from '../ui'
+import { goBack, ImportButton } from '../ui'
 import { handoff, Picker, type Source } from './shared'
 import { Compress, Merge, Password, Split, ToImages, Watermark } from './forms'
 import { Reader } from './Reader'
@@ -32,7 +32,7 @@ export function ImageToText() {
   const { state, change, go } = useStore()
   const docs = state.docs.filter(d => d.deletedAt === null && d.pages.length)
   return <>
-    <header><h1>{t("Image to text")}</h1><button onClick={() => go('tools')}>{t("Back")}</button></header>
+    <header><h1>{t("Image to text")}</h1><button onClick={() => goBack(go, 'tools')}>{t("Back")}</button></header>
     <ImportButton label={t("Pick photos")} className="primary" onPages={pages => { const d = newDoc(state, pages, null); change(s => ({ ...s, docs: [...s.docs, d] })); go(`text/${d.id}/${pages[0].id}`) }} />
     <h2>{t("Or choose a scan")}</h2>
     {!docs.length && <p className="empty">{t("No scans yet.")}</p>}
@@ -48,7 +48,7 @@ export function Tool({ id }: { id: string }) {
   if (!known) return <p className="empty">{t("No such tool.")}{" "}<button onClick={() => go('tools')}>{t("See all tools")}</button></p>
   const View = VIEWS[known[0]]
   return <>
-    <header><h1>{t(known[1])}</h1><button onClick={() => go('tools')}>{t("Back")}</button></header>
+    <header><h1>{t(known[1])}</h1><button onClick={() => goBack(go, 'tools')}>{t("Back")}</button></header>
     {files.length && (id !== 'merge' || merging) ? <><button onClick={() => { handoff.files = []; setFiles([]); setMerging(false) }}>{t("Choose another file")}</button><View files={files} /></>
       : <Picker multiple={id === 'merge'} initial={id === 'merge' ? files : []} onPick={f => { handoff.files = f; setFiles(f); setMerging(true) }} />}
   </>

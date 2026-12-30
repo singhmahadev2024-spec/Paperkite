@@ -6,7 +6,7 @@ import { chooseSaveFolder, clearSaveFolder, inAndroid, saveFolder } from './andr
 import { TRASH_DAYS } from './core/library'
 import { OCR_LANGUAGES, toggleLanguage } from './core/languages'
 import { fillTemplate } from './core/naming'
-import { clearImages, emptyState, type Settings as S } from './db'
+import { clearImages, emptyState, photoBytes, type Settings as S } from './db'
 import { patchDoc, useStore } from './store'
 
 const restore = (s: State, d: Doc) => patchDoc(s, d.id, { deletedAt: null, folderId: s.folders.some(f => f.id === d.folderId) ? d.folderId : null })
@@ -20,13 +20,17 @@ function SaveFolder() {
 export function Trash() {
   const { state, change } = useStore()
   const gone = state.docs.filter(d => d.deletedAt !== null)
+  const [chosen, setChosen] = useState<string[]>([])
+  const picked = gone.filter(d => chosen.includes(d.id))
   return <>
     <header><h1>{t("Recently deleted")}</h1></header>
     <p>{t("Documents are removed for good after {0} days.", TRASH_DAYS)}</p>
     {!gone.length && <p className="empty">{t("Nothing here.")}</p>}
     {gone.length > 1 && <div className="row"><button onClick={() => change(s => gone.reduce((acc, d) => restore(acc, d), s))}>{t("Restore all")}</button>
       <button onClick={() => { if (confirm(t("Delete all {0} documents for good?", gone.length))) change(s => ({ ...s, docs: s.docs.filter(d => d.deletedAt === null) })) }}>{t("Empty Recently deleted")}</button></div>}
-    <ul className="list">{gone.map(d => <li key={d.id} className="row"><b>{d.name}</b><small>{t("Days left: {0}", Math.max(0, Math.ceil(TRASH_DAYS - (Date.now() - d.deletedAt!) / 864e5)))}</small>
+    {picked.length > 0 && <div className="row"><button onClick={() => { change(s => picked.reduce((acc, d) => restore(acc, d), s)); setChosen([]) }}>{t("Restore selected ({0})", picked.length)}</button>
+      <button onClick={() => { if (confirm(t("Delete all {0} documents for good?", picked.length))) { change(s => ({ ...s, docs: s.docs.filter(d => !chosen.includes(d.id)) })); setChosen([]) } }}>{t("Delete selected for good")}</button></div>}
+    <ul className="list">{gone.map(d => <li key={d.id} className="row"><label className="check"><input type="checkbox" checked={chosen.includes(d.id)} onChange={() => setChosen(chosen.includes(d.id) ? chosen.filter(i => i !== d.id) : [...chosen, d.id])} />{" "}<b>{d.name}</b></label><small>{t("Days left: {0}", Math.max(0, Math.ceil(TRASH_DAYS - (Date.now() - d.deletedAt!) / 864e5)))}</small>
       <button onClick={() => change(s => restore(s, d))}>{t("Restore")}</button>
       <button onClick={() => { if (confirm(t("Delete \"{0}\" for good?", d.name))) change(s => ({ ...s, docs: s.docs.filter(x => x.id !== d.id) })) }}>{t("Delete for good")}</button></li>)}</ul>
   </>
@@ -35,13 +39,15 @@ export function Trash() {
 export function Settings() {
   const { state, change, go } = useStore()
   const [template, setTemplate] = useState(''), [usage, setUsage] = useState('')
+  const [photos, setPhotos] = useState<{ used: number; deleted: number } | null>(null)
+  useEffect(() => { let live = true; photoBytes(state).then(p => { if (live) setPhotos(p) }).catch(() => {}); return () => { live = false } }, [state.docs, state.draft])
   const set = (patch: Partial<S>) => change(s => ({ ...s, settings: { ...s.settings, ...patch } }))
   const { settings } = state
   useEffect(() => { navigator.storage?.estimate().then(e => setUsage(t("{0} MB used on this device", ((e.usage ?? 0) / 1048576).toFixed(1)))) }, [state])
   return <>
     <header><h1>{t("Settings")}</h1></header>
     <label>App language / ऐप की भाषा<select value={settings.lang} onChange={e => set({ lang: e.target.value as S['lang'] })}>
-      <option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+      <option value="system">{t("Follow system")}</option><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
     <label>{t("Theme")}<select value={settings.theme} onChange={e => set({ theme: e.target.value as S['theme'] })}>
       <option value="system">{t("System")}</option><option value="light">{t("Light")}</option><option value="dark">{t("Dark")}</option><option value="black">{t("Pure black")}</option></select></label>
     <label className="wide-only">{t("Sidebar width: {0}px", settings.side)}<input type="range" min={140} max={320} step={10} value={settings.side} onChange={e => set({ side: Number(e.target.value) })} /></label>
@@ -70,7 +76,10 @@ export function Settings() {
     <form onSubmit={e => { e.preventDefault(); if (template.trim()) { set({ templates: [...new Set([...settings.templates, template.trim()])] }); setTemplate('') } }}>
       <label>{t("New template")}<input value={template} onChange={e => setTemplate(e.target.value)} /></label>
       {template && <p>{t("Preview:")}{" "}{fillTemplate(template, new Date(), [])}</p>}<button>{t("Add template")}</button></form>
-    {settings.templates.map(tpl => <div className="row" key={tpl}><span>{tpl}</span><button onClick={() => set({ templates: settings.templates.filter(x => x !== tpl), defaultTemplate: settings.defaultTemplate === tpl ? 'Scan {datetime}' : settings.defaultTemplate })}>{t("Remove")}</button></div>)}
+    {settings.templates.map(tpl => <div className="row" key={tpl}><span>{tpl}</span><button onClick={() => {
+      const next = prompt(t("Edit template"), tpl)?.trim()
+      if (next && !settings.templates.includes(next)) set({ templates: settings.templates.map(x => x === tpl ? next : x), defaultTemplate: settings.defaultTemplate === tpl ? next : settings.defaultTemplate })
+    }}>{t("Edit")}</button><button onClick={() => set({ templates: settings.templates.filter(x => x !== tpl), defaultTemplate: settings.defaultTemplate === tpl ? 'Scan {datetime}' : settings.defaultTemplate })}>{t("Remove")}</button></div>)}
     <h2>{t("Tags")}</h2>
     {!settings.tags.length && <p>{t("Add tags from a document.")}</p>}
     {settings.tags.map(tag => <div className="row" key={tag}><span>#{tag} ({state.docs.filter(d => d.tags.includes(tag)).length})</span>
@@ -82,6 +91,7 @@ export function Settings() {
       <button onClick={() => change(s => ({ ...s, settings: { ...s.settings, tags: s.settings.tags.filter(x => x !== tag) }, docs: s.docs.map(d => ({ ...d, tags: d.tags.filter(x => x !== tag) })) }))}>{t("Remove")}</button></div>)}
     <h2>{t("Storage")}</h2>
     <p>{usage}</p>
+    {photos && <ul><li>{t("Page photos: {0} MB", (photos.used / 1048576).toFixed(1))}</li><li>{t("Recently deleted: {0} MB", (photos.deleted / 1048576).toFixed(1))}</li></ul>}
     <button onClick={async () => {
       if (!confirm(t("Delete every document, folder and tag? This cannot be undone."))) return
       await clearImages()
@@ -94,5 +104,6 @@ export function Settings() {
       <button onClick={() => go('legal/licenses')}>{t("Licenses")}</button><button onClick={() => set({ onboarded: false })}>{t("Show introduction")}</button>
     </div>
     <p>{t("Paperkite keeps your files in this browser and uploads nothing.")}</p>
+    <p>{t("Version {0}", __VERSION__)} · Apache-2.0</p>
   </>
 }

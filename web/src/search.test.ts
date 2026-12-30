@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Doc } from './core/library'
-import { classify, didYouMean, highlight, parseQuery, plainText, romanize, search, suggestTitle } from './core/search'
+import { classify, didYouMean, highlight, parseQuery, plainText, romanize, search, suggestTitle , suggest } from './core/search'
 import { buildQr, parseQr } from './core/qr'
 
 const doc = (name: string, text = '', tags: string[] = []): Doc => ({
@@ -57,5 +57,20 @@ describe('qr payloads', () => {
   it('rejects bad input and treats script links as text', () => {
     expect(buildQr('upi', { id: 'nope' })).toBeNull()
     expect(parseQr('javascript:alert(1)').kind).toBe('text')
+  })
+})
+
+describe('either word and suggestions', () => {
+  const doc = (id: string, name: string) => ({ id, name, folderId: null, tags: [], pages: [], created: 0, updated: 0, deletedAt: null })
+  const docs = [doc('a', 'Electricity bill'), doc('b', 'Water receipt'), doc('c', 'Passport')]
+  it('OR finds either side', () => {
+    expect(search(docs, 'water OR passport').map(h => h.doc.id).sort()).toEqual(['b', 'c'])
+    expect(search(docs, 'water or passport')).toEqual([])
+    expect(search(docs, 'bill -electricity OR water').map(h => h.doc.id)).toEqual(['b'])
+  })
+  it('finishes the word being typed', () => {
+    expect(suggest(docs, 'water rec')).toEqual(['water receipt'])
+    expect(suggest(docs, 'pa')).toEqual(['passport'])
+    expect(suggest(docs, 'p')).toEqual([])
   })
 })

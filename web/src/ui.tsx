@@ -74,3 +74,6 @@ export function download(name: string, bytes: Uint8Array | Blob, type = 'applica
   Object.assign(document.createElement('a'), { href: url, download: safe }).click()
   setTimeout(() => URL.revokeObjectURL(url), 10000)
 }
+
+/** Back to the screen this one was opened from, or to `fallback` when the app started here. */
+export const goBack = (go: (to: string) => void, fallback: string) => history.length > 1 ? history.back() : go(fallback)

@@ -52,6 +52,7 @@ export function parseQuery(input: string): Query {
   const q: Query = { terms: [], phrases: [], excluded: [] }
   for (const m of input.matchAll(/(-?)"([^"]+)"|(\S+)/g)) {
     if (m[2]) (m[1] ? q.excluded : q.phrases).push(fold(m[2]))
+    else if (m[3] === 'OR') continue
     else if (m[3].startsWith('-') && m[3].length > 1) q.excluded.push(fold(m[3].slice(1)))
     else q.terms.push(fold(m[3]))
   }
@@ -106,7 +107,28 @@ function findIn(haystack: string, roman: string, term: string) {
   return starts(haystack) || (roman !== haystack ? starts(roman) : 0)
 }
 
+/** `a OR b` (capitals, outside quotes) gives the choices. */
+export const alternatives = (input: string) => input.split(/\s+OR\s+(?=(?:[^"]*"[^"]*")*[^"]*$)/)
+
 export function search(docs: Doc[], input: string, scope: Scope = 'everywhere'): Hit[] {
+  const parts = alternatives(input)
+  if (parts.length === 1) return searchOne(docs, input, scope)
+  const best = new Map<string, Hit>()
+  for (const hit of parts.flatMap(p => searchOne(docs, p, scope))) if (hit.score > (best.get(hit.doc.id)?.score ?? -1)) best.set(hit.doc.id, hit)
+  return [...best.values()].sort((a, b) => b.score - a.score || b.doc.updated - a.doc.updated)
+}
+
+/** Words in the library that finish the one being typed, commonest first. */
+export function suggest(docs: Doc[], input: string, count = 5) {
+  const typed = /(^|\s)-?([^\s"]{2,})$/.exec(input)
+  if (!typed || typed[2] === 'OR') return []
+  const start = fold(typed[2]), seen = new Map<string, number>()
+  for (const d of docs) for (const w of words(fold([d.name, ...d.tags, docText(d)].join(' '))))
+    if (w.length > start.length && w.startsWith(start)) seen.set(w, (seen.get(w) ?? 0) + 1)
+  return [...seen].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, count).map(([w]) => input.slice(0, input.length - typed[2].length) + w)
+}
+
+function searchOne(docs: Doc[], input: string, scope: Scope): Hit[] {
   const q = parseQuery(input)
   if (!q.terms.length && !q.phrases.length && !q.excluded.length) return []
   const indexed = docs.map(doc => {
@@ -177,6 +199,7 @@ export function highlight(text: string, input: string): { s: string; hit: boolea
 
 /** "Did you mean": swap unknown words for the closest word that exists in the library. */
 export function didYouMean(docs: Doc[], input: string) {
+  if (alternatives(input).length > 1) return null
   const vocabulary = new Set(docs.flatMap(d => words(fold([d.name, ...d.tags, docText(d)].join(' ')))))
   let changed = false
   const out = parseQuery(input).terms.map(term => {

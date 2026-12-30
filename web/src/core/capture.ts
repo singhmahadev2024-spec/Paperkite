@@ -64,3 +64,18 @@ export function splitBook(q: Quad): [Quad, Quad] {
   const m = homography(1, 1, q), top = apply(m, 0.5, 0), bottom = apply(m, 0.5, 1)
   return [[q[0], top, bottom, q[3]], [top, q[1], q[2], bottom]]
 }
+
+/** Is the page badly placed? Too small to read, or running off the picture. */
+export function framing(q: Quad): 'closer' | 'back' | null {
+  if (q.some(p => p.x < 0.008 || p.x > 0.992 || p.y < 0.008 || p.y > 0.992)) return 'back'
+  const area = Math.abs(q.reduce((sum, p, i) => sum + p.x * q[(i + 1) % 4].y - q[(i + 1) % 4].x * p.y, 0)) / 2
+  return area < 0.15 ? 'closer' : null
+}
+
+/** Almost black and without any detail: something is over the lens. */
+export function covered(px: Uint8ClampedArray) {
+  let sum = 0, squares = 0
+  const n = px.length / 4
+  for (let i = 0; i < n; i++) { const v = px[i * 4 + 1]; sum += v; squares += v * v }
+  return sum / n < 25 && squares / n - (sum / n) ** 2 < 30
+}

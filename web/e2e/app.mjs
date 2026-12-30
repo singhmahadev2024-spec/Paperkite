@@ -15,7 +15,7 @@ const step = async (name, fn) => { await fn(); console.log('ok', name) }
 
 await step('onboarding shows once', async () => {
   await page.getByRole('heading', { name: 'Meet Kit' }).waitFor(); await page.screenshot({ path: `${out}/onboarding.png` })
-  for (let i = 0; i < 3; i++) await button('Next').click()
+  for (let i = 0; i < 5; i++) await button('Next').click()
   await button('Get started').click(); await page.reload(); await page.getByRole('heading', { name: 'Your desk' }).waitFor()
 })
 await step('favourite tools follow use', async () => {

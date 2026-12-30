@@ -1,5 +1,5 @@
-import { setLang, t } from './i18n'
-import { useCallback, useEffect, useState } from 'react'
+import { resolveLang, setLang, t } from './i18n'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { collectGarbage, loadState, saveState, type State } from './db'
 import { Document } from './Document'
 import { Home } from './Home'
@@ -45,6 +45,17 @@ export function App() {
     try { await job() } catch { setError(t("{0} failed. Check the file and password, or try fewer or smaller pages.", label)) } finally { setWorking('') }
   }, [])
   useIndexer(state, change)
+  const [undo, setUndo] = useState<string[]>([])
+  const gone = useRef<Set<string> | null>(null)
+  useEffect(() => {
+    if (!state) return
+    const now = new Set(state.docs.filter(d => d.deletedAt !== null).map(d => d.id))
+    const fresh = gone.current ? [...now].filter(id => !gone.current!.has(id)) : []
+    gone.current = now
+    if (fresh.length) setUndo(fresh)
+    else setUndo(u => u.every(id => now.has(id)) ? u : [])
+  }, [state?.docs])
+  useEffect(() => { if (undo.length) { const timer = setTimeout(() => setUndo([]), 8000); return () => clearTimeout(timer) } }, [undo])
   const place = useCallback((pages: Page[], into: string) => {
     setArrived(null)
     change(s => {
@@ -92,11 +103,12 @@ export function App() {
   }, [route, change])
   if (!state) return <main aria-busy={!error}>{error ? <p className="empty">{error}</p> : <><h1>{t("Opening your desk…")}</h1>{[1, 2, 3, 4].map(i => <div key={i} className="placeholder"><span className="shimmer" /></div>)}</>}</main>
   const [screen, a, b, c] = route.split('/')
-  setLang(state.settings.lang)
-  document.documentElement.lang = state.settings.lang
+  const lang = resolveLang(state.settings.lang, navigator.language)
+  setLang(lang)
+  document.documentElement.lang = lang
   if (!state.settings.onboarded) return <StoreContext.Provider value={{ state, change, go, busy }}><Onboarding /></StoreContext.Provider>
   return <StoreContext.Provider value={{ state, change, go, busy }}>
-    <main key={state.settings.lang}>
+    <main key={lang}>
       {error && <p role="alert">{error}</p>}
       {screen === 'doc' ? <Document key={a} id={a} /> : screen === 'page' ? <PageEditor key={b} docId={a} pageId={b} />
         : screen === 'help' ? <Help id={a ?? ''} /> : screen === 'feedback' ? <Feedback /> : screen === 'legal' ? <Legal page={a} /> : screen === 'import' ? <><header><h1>{t("Import")}</h1></header><div className="actions"><ImportButton label={t("Choose images")} className="primary" onPages={pages => place(pages, '')} /></div></> : screen === 'retake' ? <Retake key={b} docId={a} pageId={b} /> : screen === 'scan' ? <Scan docId={a ?? ''} folderId={b ?? ''} mode={c === 'document' || c === 'id' || c === 'book' ? c : ''} /> : screen === 'text' ? <PageText key={b} docId={a} pageId={b} /> : screen === 'qr' ? <Qr /> : screen === 'totext' ? <ImageToText />
@@ -108,6 +120,8 @@ export function App() {
       <button className="primary" onClick={() => place(arrived, '')}>{t("New document")}</button>
       <ul className="list">{state.docs.filter(d => d.deletedAt === null).sort((x, y) => y.updated - x.updated).slice(0, 30).map(d => <li key={d.id}><button onClick={() => place(arrived, d.id)}>{t("Add to {0}", d.name)}</button></li>)}</ul>
     </Sheet>}
+    {undo.length > 0 && <div className="undo" role="status"><span>{t("Deleted: {0}", undo.length)}</span>
+      <button onClick={() => { change(s => ({ ...s, docs: s.docs.map(d => undo.includes(d.id) ? { ...d, deletedAt: null, folderId: s.folders.some(f => f.id === d.folderId) ? d.folderId : null } : d) })); setUndo([]) }}>{t("Undo")}</button></div>}
     {working && <div className="busy" role="status">{working}…</div>}
   </StoreContext.Provider>
 }

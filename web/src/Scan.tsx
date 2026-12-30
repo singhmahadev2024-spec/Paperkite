@@ -1,13 +1,14 @@
 import { t } from './i18n'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { ID_SIZES, idAspect, quality, signature, splitBook, startAuto, step, type IdSize, type Mode, type Quality } from './core/capture'
+import { covered, framing, ID_SIZES, idAspect, quality, signature, splitBook, startAuto, step, type IdSize, type Mode, type Quality } from './core/capture'
 import { detectQuad, type Quad } from './core/geometry'
 import type { Page } from './core/library'
+import { uniqueName } from './core/naming'
 import { importImage, toBlob } from './render'
 import { newDoc, patchDoc, useStore } from './store'
 import { ImportButton, Preview } from './ui'
 
-export type Draft = { pages: Page[]; mode: Mode; docId: string; folderId?: string; idSize: IdSize; portrait: boolean }
+export type Draft = { pages: Page[]; mode: Mode; docId: string; folderId?: string; idSize: IdSize; portrait: boolean; name?: string }
 export type CameraSettings = { auto: boolean; grid: boolean }
 
 /** Where a scan was asked for: an existing document, a folder, or a mode from Tools. */
@@ -53,6 +54,7 @@ function Camera({ docId, folderId, mode, stale, replace }: Target & { stale: boo
   const video = useRef<HTMLVideoElement>(null), track = useRef<MediaStreamTrack | null>(null)
   const [error, setError] = useState(''), [attempt, setAttempt] = useState(0)
   const [quad, setQuad] = useState<Quad | null>(null), [warn, setWarn] = useState<Quality>({ dark: false, blurry: false, glare: false })
+  const [blocked, setBlocked] = useState(false)
   const [progress, setProgress] = useState(0), [ratio, setRatio] = useState(3 / 4)
   const [torch, setTorch] = useState<boolean | null>(null), [focus, setFocus] = useState<{ x: number; y: number } | null>(null)
   const [retake, setRetake] = useState<number | null>(null)
@@ -102,7 +104,7 @@ function Camera({ docId, folderId, mode, stale, replace }: Target & { stale: boo
         const q = detectQuad(px, small.width, small.height), check = quality(px, small.width, small.height)
         const result = step(live.current.auto, q, signature(px, small.width, small.height), live.current.on && !check.dark && !check.blurry, performance.now())
         live.current.auto = result.auto
-        setRatio(v.videoWidth / v.videoHeight); setQuad(q); setWarn(check); setProgress(result.progress)
+        setRatio(v.videoWidth / v.videoHeight); setQuad(q); setWarn(check); setProgress(result.progress); setBlocked(covered(px))
         if (result.fire) live.current.capture()
       }
       if (running) timer = window.setTimeout(frame, 180)
@@ -130,16 +132,18 @@ function Camera({ docId, folderId, mode, stale, replace }: Target & { stale: boo
   const finish = () => {
     const extra = draft.mode === 'id' ? { idCard: { size: draft.idSize, portrait: draft.portrait } } : draft.mode === 'book' ? { book: true } : {}
     const existing = state.docs.find(d => d.id === draft.docId && d.deletedAt === null)
+    const named = draft.name?.trim()
     const folder = state.folders.some(f => f.id === draft.folderId) ? draft.folderId! : null
-    const doc = existing ? { ...existing, ...extra, pages: [...existing.pages, ...draft.pages], updated: Date.now() } : { ...newDoc(state, draft.pages, folder), ...extra }
+    const doc = existing ? { ...existing, ...extra, pages: [...existing.pages, ...draft.pages], updated: Date.now() } : { ...newDoc(state, draft.pages, folder), ...extra, ...(named ? { name: uniqueName(named, state.docs.map(d => d.name)) } : {}) }
     change(s => ({ ...s, draft: null, docs: existing ? s.docs.map(d => d.id === doc.id ? doc : d) : [...s.docs, doc] }))
     go(`doc/${doc.id}`)
   }
   const discard = () => { if (replace) return go(`page/${docId}/${replace}`)
     if (!draft.pages.length || confirm(t("Discard the pages in this scan?"))) { change(s => ({ ...s, draft: null })); go(draft.docId ? `doc/${draft.docId}` : draft.folderId ? `folder/${draft.folderId}` : '') } }
 
-  const hint = full ? t('Both sides captured. Tap Done.') : error ? '' : warn.dark ? t('Too dark. Add light or use the torch.') : warn.glare && draft.mode === 'id' ? t('Glare on the card. Tilt it slightly.')
-    : !quad ? t('Place the page on a darker surface.') : warn.blurry ? t('Hold steady or move closer.') : !camera.auto ? t('Ready. Tap Capture.') : progress > 0 ? t('Hold still…') : t('Ready.')
+  const placed = quad ? framing(quad) : null
+  const hint = full ? t('Both sides captured. Tap Done.') : error ? '' : blocked ? t('Something may be covering the lens.') : warn.dark ? t('Too dark. Add light or use the torch.') : warn.glare && draft.mode === 'id' ? t('Glare on the card. Tilt it slightly.')
+    : !quad ? t('Place the page on a darker surface.') : placed === 'back' ? t('Move back so all four corners show.') : placed === 'closer' ? t('Move closer to the page.') : warn.blurry ? t('Hold steady or move closer.') : !camera.auto ? t('Ready. Tap Capture.') : progress > 0 ? t('Hold still…') : t('Ready.')
   const side = replace ? t('Retake') : draft.mode === 'id' ? (retake ?? draft.pages.length) === 0 ? t('Front side') : t('Back side') : draft.mode === 'book' ? t('Both facing pages') : t('Page {0}', (retake ?? draft.pages.length) + 1)
 
   return <>
@@ -149,6 +153,7 @@ function Camera({ docId, folderId, mode, stale, replace }: Target & { stale: boo
     {!replace && draft.mode === 'id' && draft.pages.length === 0 && <div className="row">
       <select aria-label={t("Card size")} value={draft.idSize} onChange={e => set({ idSize: e.target.value as IdSize })}>{Object.entries(ID_SIZES).map(([k, v]) => <option key={k} value={k}>{t(v.label)}</option>)}</select>
       <button aria-pressed={draft.portrait} onClick={() => set({ portrait: !draft.portrait })}>{t("Portrait card")}</button></div>}
+    {!replace && !adding && draft.pages.length === 0 && <label>{t("Name this scan (optional)")}<input value={draft.name ?? ''} onChange={e => set({ name: e.target.value })} /></label>}
     {error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>{t("Try camera again")}</button></> :
       <div className="viewfinder" style={{ aspectRatio: ratio, maxWidth: `${55 * ratio}vh` }} onPointerDown={tap}>
         <video ref={video} muted playsInline />

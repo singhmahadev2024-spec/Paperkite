@@ -1,6 +1,6 @@
 import { t } from './i18n'
 import { useState } from 'react'
-import { classify, didYouMean, docText, fold, highlight, KINDS, search, type Kind, type Scope } from './core/search'
+import { classify, didYouMean, docText, fold, highlight, KINDS, search, suggest, type Kind, type Scope } from './core/search'
 import type { Doc } from './core/library'
 import { useStore } from './store'
 import { pending } from './useIndexer'
@@ -22,7 +22,9 @@ export function SearchResults({ docs, query, onQuery }: { docs: Doc[]; query: st
   const folders = scope === 'text' || kind !== 'all' || days || where || !words.length ? [] : state.folders.filter(f => words.every(w => fold(f.name).includes(w.replaceAll('"', ''))))
   const suggestion = hits.length || folders.length ? null : didYouMean(pool, query), waiting = pending(state).length
   const remember = () => change(s => ({ ...s, recent: [query.trim(), ...s.recent.filter(r => r !== query.trim())].slice(0, 8) }))
+  const finishes = suggest(docs, query)
   return <>
+    {finishes.length > 0 && <div className="chips" aria-label={t("Suggestions")}>{finishes.map(s => <button key={s} onClick={() => onQuery(s)}>{s}</button>)}</div>}
     <div className="chips" aria-label={t("Where to search")}>{([['everywhere', 'Everywhere'], ['names', 'Names'], ['text', 'Text in pages']] as const).map(([v, l]) => <button key={v} aria-pressed={scope === v} onClick={() => setScope(v)}>{t(l)}</button>)}
       <select aria-label={t("Document type")} value={kind} onChange={e => setKind(e.target.value as Kind | 'all')}><option value="all">{t("All types")}</option>{KINDS.map(k => <option key={k} value={k}>{t(k)}</option>)}</select></div>
     <div className="row">

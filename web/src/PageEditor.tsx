@@ -59,7 +59,7 @@ export function PageEditor({ docId, pageId }: { docId: string; pageId: string })
         <button disabled={index === doc.pages.length - 1} onClick={() => go(`page/${docId}/${doc.pages[index + 1].id}`)}>{t("Next page")}</button>
       </div>
       </div><div>
-      <div className="chips" role="group" aria-label={t("Filter")}>{FILTERS.map(([v, l]) => <button key={v} aria-pressed={page.filter === v} onClick={() => update({ filter: v })}>{t(l)}</button>)}</div>
+      <div className="chips filters" role="group" aria-label={t("Filter")}>{FILTERS.map(([v, l]) => <button key={v} aria-pressed={page.filter === v} onClick={() => update({ filter: v })}><Preview page={{ ...page, filter: v }} size={120} alt="" /><span>{t(l)}</span></button>)}</div>
       <details><summary>{t("Adjust")}</summary>
         {(Object.keys(DEFAULT_ADJUST) as (keyof Adjust)[]).map(k => <label key={k}>{t(k[0].toUpperCase() + k.slice(1))}: {page.adjust[k]}
           <input type="range" min={k === 'intensity' || k === 'sharpness' ? 0 : -100} max={k === 'intensity' ? 150 : 100} value={page.adjust[k]} onChange={e => update({ adjust: { ...page.adjust, [k]: Number(e.target.value) } })} /></label>)}

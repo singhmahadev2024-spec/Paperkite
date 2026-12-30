@@ -4,7 +4,7 @@ import { prepareZXingModule, readBarcodes, writeBarcode } from 'zxing-wasm/full'
 import wasm from 'zxing-wasm/full/zxing_full.wasm?url'
 import { buildQr, parseQr, vcard, type QrData } from './core/qr'
 import { useStore } from './store'
-import { download } from './ui'
+import { download, goBack } from './ui'
 
 prepareZXingModule({ overrides: { locateFile: (path: string, prefix: string) => path.endsWith('.wasm') ? wasm : prefix + path } })
 
@@ -131,7 +131,7 @@ export function Qr() {
   const add = (raw: string, format: string, source: QrEntry['from']) => change(s => ({ ...s, qr: [{ id: crypto.randomUUID(), raw, format, from: source, at: Date.now() }, ...s.qr.filter(e => e.raw !== raw || e.from !== source)].slice(0, 200) }))
   const list = state.qr.filter(e => (from === 'all' || e.from === from) && e.raw.toLowerCase().includes(query.toLowerCase()))
   return <>
-    <header><h1>{t("QR & barcode")}</h1><button onClick={() => go('tools')}>{t("Back")}</button></header>
+    <header><h1>{t("QR & barcode")}</h1><button onClick={() => goBack(go, 'tools')}>{t("Back")}</button></header>
     <div className="chips">{([['scan', 'Scan'], ['create', 'Create'], ['history', 'History']] as const).map(([v, l]) => <button key={v} aria-pressed={tab === v} onClick={() => { setTab(v); setOpen(null) }}>{t(l)}</button>)}</div>
     {tab === 'scan' && <Scan onFound={(raw, format) => add(raw, format, 'scanned')} />}
     {tab === 'create' && <Create onMade={raw => add(raw, 'QRCode', 'created')} />}

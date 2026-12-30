@@ -82,13 +82,16 @@ shared images added to a document, more widgets and shortcuts, and files up to 2
 In the native app: folders, tags, search, sorting and Recently deleted.
 
 ### Web, still open
-- Capture: on-screen ID card guide and automatic card orientation; one book page per capture with the facing page trimmed; open-settings help when the camera is blocked; lens-blocked and framing warnings; edge detection still has no screen or non-document rejection and no trained model; name a scan before starting
-- Search: OR, suggestions while typing, browse by type
-- Home and library: tool tiles with art, view all, hold for help; richer "Add documents" rows; Recently deleted for folders, undo, multi-select
-- Viewing: tap to hide controls in preview and reader; reader pinch zoom; picture preview per filter; sign several pages of a scan at once
-- Export: ID layouts on any paper and for any two-page document; share page images; PDF options, search text and share for folder export; progress with cancel; PDF tools on a scan keep its text
-- Tools and QR: hold a tool for help and open a tool from help; back returns to where the tool was opened; join Wi-Fi and save contacts
-- Settings and help: 23 of 25 app languages and follow system; language and camera steps in onboarding; storage breakdown; About and version; tags and templates editing; help categories; feedback address and images; helper coaching and switches; more OCR languages
+Done 2026-12-30: OR and word suggestions in search, browse by type; undo after delete and multi-select in Recently
+deleted; follow system language, language and camera steps in onboarding, version, storage breakdown, template editing;
+name a scan before starting, framing and covered-lens warnings; reader pinch zoom and tap to hide controls; picture
+preview per filter; marks on every page; share page images; Back returns to where a tool was opened.
+
+- Capture: on-screen ID card guide and automatic card orientation; one book page per capture with the facing page trimmed; edge detection still has no screen or non-document rejection and no trained model
+- Home and library: tool tiles with art, view all, hold for help; richer "Add documents" rows; Recently deleted for folders
+- Export: ID layouts on any paper and for any two-page document; PDF options, search text and share for folder export; progress with cancel; PDF tools on a scan keep its text
+- Tools and QR: hold a tool for help and open a tool from help; join Wi-Fi (a web page cannot)
+- Settings and help: 23 of 25 app languages; feedback address and images; helper coaching; more OCR languages
 - Tablet: two-pane tools and text view, draggable sidebar, landscape camera
 
 ### Native app
