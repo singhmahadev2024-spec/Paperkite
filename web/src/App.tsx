@@ -1,4 +1,4 @@
-import { resolveLang, setLang, t } from './i18n'
+import { loadLang, resolveLang, setLang, t } from './i18n'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { collectGarbage, loadState, saveState, type State } from './db'
 import { Document } from './Document'
@@ -45,6 +45,9 @@ export function App() {
     try { await job() } catch { setError(t("{0} failed. Check the file and password, or try fewer or smaller pages.", label)) } finally { setWorking('') }
   }, [])
   useIndexer(state, change)
+  const wanted = state ? resolveLang(state.settings.lang, navigator.language) : 'en'
+  const [ready, setReady] = useState('en')
+  useEffect(() => { loadLang(wanted).then(() => setReady(wanted), () => {}) }, [wanted])
   const [undo, setUndo] = useState<string[]>([])
   const gone = useRef<Set<string> | null>(null)
   useEffect(() => {
@@ -103,7 +106,7 @@ export function App() {
   }, [route, change])
   if (!state) return <main aria-busy={!error}>{error ? <p className="empty">{error}</p> : <><h1>{t("Opening your desk…")}</h1>{[1, 2, 3, 4].map(i => <div key={i} className="placeholder"><span className="shimmer" /></div>)}</>}</main>
   const [screen, a, b, c] = route.split('/')
-  const lang = resolveLang(state.settings.lang, navigator.language)
+  const lang = ready
   setLang(lang)
   document.documentElement.lang = lang
   if (!state.settings.onboarded) return <StoreContext.Provider value={{ state, change, go, busy }}><Onboarding /></StoreContext.Provider>

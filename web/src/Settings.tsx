@@ -1,6 +1,6 @@
 import type { State } from './db'
 import type { Doc } from './core/library'
-import { t } from './i18n'
+import { LANGUAGES, t } from './i18n'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { chooseSaveFolder, clearSaveFolder, inAndroid, saveFolder } from './android'
 import { TRASH_DAYS } from './core/library'
@@ -46,8 +46,8 @@ export function Settings() {
   useEffect(() => { navigator.storage?.estimate().then(e => setUsage(t("{0} MB used on this device", ((e.usage ?? 0) / 1048576).toFixed(1)))) }, [state])
   return <>
     <header><h1>{t("Settings")}</h1></header>
-    <label>App language / ऐप की भाषा<select value={settings.lang} onChange={e => set({ lang: e.target.value as S['lang'] })}>
-      <option value="system">{t("Follow system")}</option><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+    <label>App language / {t("Your language")}<select value={settings.lang} onChange={e => set({ lang: e.target.value as S['lang'] })}>
+      <option value="system">{t("Follow system")}</option>{LANGUAGES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label>
     <label>{t("Theme")}<select value={settings.theme} onChange={e => set({ theme: e.target.value as S['theme'] })}>
       <option value="system">{t("System")}</option><option value="light">{t("Light")}</option><option value="dark">{t("Dark")}</option><option value="black">{t("Pure black")}</option></select></label>
     <label className="wide-only">{t("Sidebar width: {0}px", settings.side)}<input type="range" min={140} max={320} step={10} value={settings.side} onChange={e => set({ side: Number(e.target.value) })} /></label>
