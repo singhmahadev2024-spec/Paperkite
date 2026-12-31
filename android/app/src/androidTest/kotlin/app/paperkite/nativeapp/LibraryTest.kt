@@ -2,14 +2,11 @@ package app.paperkite.nativeapp
 
 import android.graphics.Bitmap
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToNode
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import app.paperkite.nativeapp.core.Doc
@@ -66,7 +63,7 @@ class LibraryTest {
         click("Merge 2")
         app.waitUntilAtLeastOneExists(hasText("Split"), 60_000)
         assertEquals(3, live().size)
-        app.onNodeWithText("Split").performScrollTo().performClick()
+        app.onNodeWithText("Split").performClick()
         click("Cut between pages 1 and 2")
         click("Split into 2 documents")
         app.waitForIdle()
