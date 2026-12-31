@@ -3,6 +3,7 @@ package app.paperkite.nativeapp
 import android.graphics.Bitmap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -68,5 +69,17 @@ class LibraryTest {
         click("Split into 2 documents")
         app.waitForIdle()
         assertEquals(5, live().size)
+        // look at a page full screen, then export a folder
+        app.runOnUiThread {
+            val folder = model.newFolder("Box")
+            model.store.change { l -> l.copy(docs = l.docs.map { it.copy(folderId = folder.id) }) }
+            model.go(Screen.Document(live().first().id))
+        }
+        click("Preview")
+        app.waitUntilAtLeastOneExists(hasText("1 / ", substring = true), 60_000)
+        app.runOnUiThread { model.back(); model.back(); model.go(Screen.FolderView(model.store.library.folders.single().id)) }
+        click("Export folder")
+        click("Save as one PDF")
+        app.waitUntilDoesNotExist(hasContentDescription("Working…"), 90_000)
     }
 }

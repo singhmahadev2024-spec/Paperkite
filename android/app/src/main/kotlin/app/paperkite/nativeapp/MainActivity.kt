@@ -41,6 +41,7 @@ import app.paperkite.nativeapp.ui.ToolsScreen
 import app.paperkite.nativeapp.ui.SignScreen
 import app.paperkite.nativeapp.ui.ScanScreen
 import app.paperkite.nativeapp.ui.TextScreen
+import app.paperkite.nativeapp.ui.PreviewScreen
 import app.paperkite.nativeapp.ui.TrashScreen
 
 class MainActivity : ComponentActivity() {
@@ -87,6 +88,7 @@ class MainActivity : ComponentActivity() {
                             is Screen.Document -> DocumentScreen(model, screen.id)
                             is Screen.Editor -> EditorScreen(model, screen.doc, screen.page)
                             is Screen.Text -> TextScreen(model, screen.doc)
+                            is Screen.Preview -> PreviewScreen(model, screen.doc, screen.start)
                             is Screen.Sign -> SignScreen(model, screen.doc, screen.page)
                             Screen.Qr -> QrScreen(model)
                             Screen.Tools -> ToolsScreen(model)

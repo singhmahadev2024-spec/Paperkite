@@ -60,6 +60,7 @@ fun DocumentScreen(model: AppModel, id: String) {
         Header(doc.name, stringResource(R.string.back)) { model.back() }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { exporting = true }, enabled = doc.pages.isNotEmpty()) { Text(stringResource(R.string.export_pdf)) }
+            OutlinedButton(onClick = { model.go(Screen.Preview(id)) }, enabled = doc.pages.isNotEmpty()) { Text(stringResource(R.string.preview)) }
             OutlinedButton(onClick = { model.startScan(id) }) { Text(stringResource(R.string.scan_pages)) }
             OutlinedButton(onClick = pick) { Text(stringResource(R.string.add_pages)) }
             OutlinedButton(onClick = { model.readText(id) { model.go(Screen.Text(id)) } }, enabled = doc.pages.isNotEmpty()) { Text(stringResource(R.string.read_text)) }

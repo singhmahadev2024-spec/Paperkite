@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.SuggestionChip
+import app.paperkite.nativeapp.core.suggestions
 import androidx.compose.material3.Checkbox
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.HorizontalDivider
@@ -75,6 +77,7 @@ fun HomeScreen(model: AppModel, folderId: String?) {
     var selecting by rememberSaveable { mutableStateOf(false) }
     var chosen by rememberSaveable { mutableStateOf(listOf<String>()) }
     var trashing by remember { mutableStateOf(false) }
+    var exporting by remember { mutableStateOf(false) }
     val stop = { selecting = false; chosen = emptyList() }
     BackHandler(enabled = selecting) { stop() }
     fun toggle(id: String) { chosen = if (id in chosen) chosen - id else chosen + id }
@@ -104,6 +107,7 @@ fun HomeScreen(model: AppModel, folderId: String?) {
                 Button(onClick = { model.startScan(null, folder?.id) }) { Text(stringResource(R.string.scan)) }
                 OutlinedButton(onClick = pick) { Text(stringResource(R.string.import_images)) }
                 if (folder != null) {
+                    OutlinedButton(onClick = { exporting = true }, enabled = here.isNotEmpty()) { Text(stringResource(R.string.export_folder)) }
                     OutlinedButton(onClick = { naming = true }) { Text(stringResource(R.string.rename)) }
                     OutlinedButton(onClick = { deleting = true }) { Text(stringResource(R.string.delete_folder)) }
                 }
@@ -129,6 +133,10 @@ fun HomeScreen(model: AppModel, folderId: String?) {
             }
             if (live.isNotEmpty()) {
                 OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.search)) }, singleLine = true)
+                val words = remember(query, library.docs) { suggestions(live, query) }
+                if (words.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+                    for (w in words) SuggestionChip({ query = w }, { Text(w) })
+                }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for ((value, label) in listOf(Sort.Updated to R.string.sort_updated, Sort.Name to R.string.sort_name, Sort.Pages to R.string.sort_pages)) {
                         FilterChip(sort == value, { sort = value }, { Text(stringResource(label)) })
@@ -182,6 +190,7 @@ fun HomeScreen(model: AppModel, folderId: String?) {
         model.store.change { l -> l.copy(docs = l.docs.map { if (it.id in gone) it.copy(deletedAt = now) else it }) }
         stop()
     }) { trashing = false }
+    if (exporting && folder != null) FolderExportDialog(model, folder.name, sorted(here, sort)) { exporting = false }
     if (naming) NameDialog(folder?.name ?: "", { naming = false }) { name ->
         if (folder == null) model.newFolder(name)
         else model.store.change { l ->

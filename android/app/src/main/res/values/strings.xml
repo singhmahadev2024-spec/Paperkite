@@ -295,4 +295,12 @@
     <string name="no_heading">No heading was found in the text of this document.</string>
     <string name="delete_tag_q">Delete the tag “%1$s” from every document?</string>
     <string name="no_tags">Add tags from a document.</string>
+    <string name="naming">Names of new documents</string>
+    <string name="naming_help">Use {date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} or {n} for a number.</string>
+    <string name="new_template">New template</string>
+    <string name="export_folder">Export folder</string>
+    <string name="one_pdf">Save as one PDF</string>
+    <string name="zip_pdfs">Save a ZIP of PDFs</string>
+    <string name="edit_text">Edit text</string>
+    <string name="preview">Preview</string>
 </resources>

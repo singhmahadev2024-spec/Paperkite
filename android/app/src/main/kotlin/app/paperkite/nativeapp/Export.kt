@@ -11,6 +11,7 @@ import app.paperkite.nativeapp.core.PdfOptions
 import app.paperkite.nativeapp.core.buildIdSheet
 import app.paperkite.nativeapp.core.buildPdf
 import app.paperkite.nativeapp.core.freshText
+import app.paperkite.nativeapp.core.uniqueName
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.ZipEntry
@@ -33,6 +34,26 @@ fun zipOf(images: Images, doc: Doc): ByteArray {
         doc.pages.forEachIndexed { i, page ->
             zip.putNextEntry(ZipEntry("page-%03d.jpg".format(i + 1)))
             zip.write(images.render(page, 2480).jpeg())
+            zip.closeEntry()
+        }
+    }
+    return out.toByteArray()
+}
+
+fun folderPdf(images: Images, docs: List<Doc>, searchable: Boolean): ByteArray {
+    val all = Doc("folder", "folder", docs.flatMap { it.pages }, 0)
+    return pdfOf(images, all, PdfOptions(), realSize = false, searchable = searchable)
+}
+
+/** One PDF per document. */
+fun folderZip(images: Images, docs: List<Doc>, searchable: Boolean): ByteArray {
+    val out = ByteArrayOutputStream()
+    val used = mutableListOf<String>()
+    ZipOutputStream(out).use { zip ->
+        for (doc in docs) {
+            val name = uniqueName(safeName(doc.name), used).also(used::add)
+            zip.putNextEntry(ZipEntry("$name.pdf"))
+            zip.write(pdfOf(images, doc, PdfOptions(book = doc.book), doc.idSize != null, searchable))
             zip.closeEntry()
         }
     }

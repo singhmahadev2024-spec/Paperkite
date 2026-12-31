@@ -1,5 +1,7 @@
 package app.paperkite.nativeapp.ui
 
+import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.heightIn
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -82,6 +84,7 @@ fun TextScreen(model: AppModel, id: String) {
     val context = LocalContext.current.applicationContext
     var query by rememberSaveable { mutableStateOf("") }
     var choosing by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<String?>(null) }
     val all = doc.plainText()
     Column(Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
         Header(stringResource(R.string.text), stringResource(R.string.back)) { model.back() }
@@ -115,8 +118,25 @@ fun TextScreen(model: AppModel, id: String) {
             val words = page.freshText()?.words
             // the picture is shown only where the search found something
             if (words != null && query.isNotBlank() && found(words, query).isNotEmpty()) Marked(model, page, query, label)
-            if (words.isNullOrEmpty()) Text(stringResource(if (words == null) R.string.not_read else R.string.no_text))
-            else SelectionContainer { Text(plainText(words)) }
+            if (words == null || (words.isEmpty() && page.freshText()?.edited == null)) Text(stringResource(if (words == null) R.string.not_read else R.string.no_text))
+            else SelectionContainer { Text(page.freshText()!!.plain) }
+            if (words != null) TextButton(onClick = { editing = page.id }) { Text(stringResource(R.string.edit_text)) }
         }
+    }
+    editing?.let { pageId ->
+        val text = doc.pages.firstOrNull { it.id == pageId }?.freshText() ?: return@let
+        var typed by remember(pageId) { mutableStateOf(text.plain) }
+        AlertDialog(
+            onDismissRequest = { editing = null },
+            title = { Text(stringResource(R.string.edit_text)) },
+            text = { OutlinedTextField(typed, { typed = it }, Modifier.fillMaxWidth().heightIn(max = 320.dp)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    model.store.update(id) { d -> d.copy(pages = d.pages.map { p -> if (p.id == pageId) p.copy(text = text.copy(edited = typed.takeIf { it != plainText(text.words) })) else p }) }
+                    editing = null
+                }) { Text(stringResource(R.string.save)) }
+            },
+            dismissButton = { TextButton(onClick = { editing = null }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 }

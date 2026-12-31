@@ -1,5 +1,10 @@
 package app.paperkite.nativeapp
 
+import app.paperkite.nativeapp.core.distance
+import app.paperkite.nativeapp.core.suggestions
+import app.paperkite.nativeapp.core.fillTemplate
+import app.paperkite.nativeapp.core.matches
+import app.paperkite.nativeapp.core.Doc
 import app.paperkite.nativeapp.core.*
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -191,5 +196,28 @@ class CoreTest {
         assertEquals(listOf("home"), renamedTag(listOf("bills", "home"), "bills", " "))
         assertEquals("Invoice 12 2026", suggestedName(sequenceOf("12/04", "  Invoice 12/2026  ", "Total")))
         assertEquals(null, suggestedName(sequenceOf("--", "42")))
+    }
+
+    @Test
+    fun smarterSearch() {
+        val doc = Doc("a", "किराया Electricity receipt", emptyList(), 0)
+        assertTrue(matches(doc, "kiraya"))
+        assertTrue(matches(doc, "electrcity"))
+        assertTrue(matches(doc, "\"electricity receipt\""))
+        assertFalse(matches(doc, "\"receipt electricity\""))
+        assertTrue(matches(doc, "water OR receipt"))
+        assertFalse(matches(doc, "receipt -kiraya"))
+        assertEquals(1, distance("form", "from"))
+        assertEquals(listOf("my electricity"), suggestions(listOf(doc), "my elec"))
+        assertEquals(emptyList<String>(), suggestions(listOf(doc), "e"))
+    }
+
+    @Test
+    fun namingTemplates() {
+        val at = java.util.Calendar.getInstance().apply { set(2026, 11, 26, 14, 5) }.timeInMillis
+        assertEquals("Bill 2026-12-26 14.05", fillTemplate("Bill {date} {time}", at, emptyList()))
+        assertEquals("Scan 2", fillTemplate("Scan {n}", at, listOf("scan 1")))
+        assertEquals("Saturday {what}", fillTemplate("{weekday} {what}", at, emptyList(), java.util.Locale.US))
+        assertEquals("Fixed (2)", fillTemplate("Fixed", at, listOf("Fixed")))
     }
 }

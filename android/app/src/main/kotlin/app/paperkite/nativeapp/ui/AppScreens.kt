@@ -1,5 +1,6 @@
 package app.paperkite.nativeapp.ui
 
+import app.paperkite.nativeapp.core.TEMPLATES
 import androidx.compose.foundation.layout.Row
 import app.paperkite.nativeapp.core.renamedTag
 import android.Manifest
@@ -90,6 +91,8 @@ fun SettingsScreen(model: AppModel, theme: String, onTheme: (String) -> Unit) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((code, name) in OCR_LANGUAGES) FilterChip(code in settings.ocr, { model.store.change { it.copy(settings = it.settings.copy(ocr = toggleLanguage(it.settings.ocr, code))) } }, { Text(name) })
         }
+        Heading(R.string.naming)
+        Templates(model)
         Heading(R.string.tags)
         TagList(model)
         Heading(R.string.storage)
@@ -108,6 +111,31 @@ fun SettingsScreen(model: AppModel, theme: String, onTheme: (String) -> Unit) {
         context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
         measured++
     }) { erasing = false }
+}
+
+/** Which name new documents get. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Templates(model: AppModel) {
+    val settings = model.store.library.settings
+    var adding by remember { mutableStateOf(false) }
+    val standard = stringResource(R.string.scan_name) + " {datetime}"
+    fun choose(template: String) = model.store.change { it.copy(settings = it.settings.copy(template = template)) }
+    Text(stringResource(R.string.naming_help), style = MaterialTheme.typography.bodySmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(settings.template.isEmpty(), { choose("") }, { Text(standard) })
+        for (t in TEMPLATES + settings.templates) FilterChip(settings.template == t, { choose(t) }, { Text(t) })
+    }
+    Row {
+        TextButton(onClick = { adding = true }) { Text(stringResource(R.string.new_template)) }
+        if (settings.template in settings.templates) TextButton(onClick = {
+            model.store.change { it.copy(settings = it.settings.copy(template = "", templates = it.settings.templates - it.settings.template)) }
+        }) { Text(stringResource(R.string.delete)) }
+    }
+    if (adding) NameDialog("", { adding = false }) { typed ->
+        val t = typed.trim().take(60)
+        model.store.change { it.copy(settings = it.settings.copy(template = t, templates = if (t in TEMPLATES) it.settings.templates else (it.settings.templates - t) + t)) }
+    }
 }
 
 /** Every tag in use, each of which can be renamed or taken off all documents. */

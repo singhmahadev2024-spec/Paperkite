@@ -35,6 +35,8 @@ import app.paperkite.nativeapp.core.Orientation
 import app.paperkite.nativeapp.core.PageSize
 import app.paperkite.nativeapp.core.PdfOptions
 import app.paperkite.nativeapp.pdfOf
+import app.paperkite.nativeapp.folderPdf
+import app.paperkite.nativeapp.folderZip
 import app.paperkite.nativeapp.safeName
 import app.paperkite.nativeapp.saveToDownloads
 import app.paperkite.nativeapp.shareFile
@@ -109,6 +111,44 @@ fun ExportDialog(model: AppModel, doc: Doc, onClose: () -> Unit) {
                 Button(onClick = { exportPdf(false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.save_pdf)) }
                 OutlinedButton(onClick = { exportPdf(true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.share_pdf)) }
                 OutlinedButton(onClick = { export("zip", "application/zip", { zipOf(model.images, doc) }, false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.save_zip)) }
+            }
+        },
+        confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+/** Everything in a folder, as one PDF or as one PDF for each document. */
+@Composable
+fun FolderExportDialog(model: AppModel, folder: String, docs: List<Doc>, onClose: () -> Unit) {
+    val context = LocalContext.current.applicationContext
+    var searchable by remember { mutableStateOf(false) }
+    fun export(zip: Boolean, share: Boolean) {
+        onClose()
+        val extension = if (zip) "zip" else "pdf"
+        val mime = if (zip) "application/zip" else "application/pdf"
+        val file = "${safeName(folder)}.$extension"
+        val make = {
+            model.run(R.string.export_failed, {
+                // looked up again so that text read just before is included
+                val current = docs.map { model.store.doc(it.id) ?: it }
+                val bytes = if (zip) folderZip(model.images, current, searchable) else folderPdf(model.images, current, searchable)
+                if (share) shareFile(context, file, mime, bytes) else saveToDownloads(context, file, mime, bytes)
+            }) { if (!share) model.toast(R.string.saved_downloads) }
+        }
+        fun readFrom(i: Int) {
+            if (i >= docs.size) make() else model.readText(docs[i].id) { readFrom(i + 1) }
+        }
+        if (searchable) readFrom(0) else make()
+    }
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.export_folder)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+                Check(stringResource(R.string.searchable), searchable) { searchable = it }
+                Button(onClick = { export(false, false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.one_pdf)) }
+                OutlinedButton(onClick = { export(false, true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.share_pdf)) }
+                OutlinedButton(onClick = { export(true, false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.zip_pdfs)) }
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text(stringResource(R.string.cancel)) } },

@@ -23,6 +23,7 @@ import app.paperkite.nativeapp.core.Mode
 import app.paperkite.nativeapp.core.Page
 import app.paperkite.nativeapp.core.idAspect
 import app.paperkite.nativeapp.core.scanName
+import app.paperkite.nativeapp.core.fillTemplate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -43,6 +44,7 @@ sealed interface Screen {
     data class Document(val id: String) : Screen
     data class Editor(val doc: String, val page: String) : Screen
     data class Text(val doc: String) : Screen
+    data class Preview(val doc: String, val start: Int = 0) : Screen
     data class Sign(val doc: String, val page: String) : Screen
     data object Qr : Screen
     data object Tools : Screen
@@ -153,7 +155,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
 
     fun newDoc(pages: List<Page>, folder: String? = null): Doc {
         val now = System.currentTimeMillis()
-        val name = scanName(string(R.string.scan_name), now, store.library.docs.map { it.name })
+        val existing = store.library.docs.map { it.name }
+        val template = store.library.settings.template
+        val name = if (template.isEmpty()) scanName(string(R.string.scan_name), now, existing) else fillTemplate(template, now, existing)
         // the folder may have been deleted while the camera was open
         return Doc(UUID.randomUUID().toString(), name, pages, now, folderId = folder?.takeIf { id -> store.library.folders.any { it.id == id } })
     }

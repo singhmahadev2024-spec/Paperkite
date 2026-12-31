@@ -26,7 +26,7 @@ import java.io.File
 import java.util.Locale
 import java.util.concurrent.Executors
 
-data class Settings(val autoCapture: Boolean = true, val grid: Boolean = false, val ocr: List<String> = defaultLanguages(Locale.getDefault().language))
+data class Settings(val autoCapture: Boolean = true, val grid: Boolean = false, val ocr: List<String> = defaultLanguages(Locale.getDefault().language), val template: String = "", val templates: List<String> = emptyList())
 data class Library(val docs: List<Doc> = emptyList(), val draft: Draft = Draft(), val settings: Settings = Settings(), val folders: List<Folder> = emptyList(), val signatures: List<Signature> = emptyList(), val codes: List<String> = emptyList())
 
 /** Everything the app remembers, kept in one JSON file beside a folder of photos. */
@@ -94,7 +94,7 @@ class Store(context: Context, readOnly: Boolean = false) {
         .put("aspect", p.aspect ?: 0.0)
         .put("marks", JSONArray(p.marks.map { JSONArray(listOf(it.id, it.image, it.x, it.y, it.w, it.h)) }))
         .putOpt("text", p.text?.let { t ->
-            JSONObject().put("key", t.key).put("words", JSONArray(t.words.map { JSONArray(listOf(it.text, it.line, it.x, it.y, it.w, it.h)) }))
+            JSONObject().put("key", t.key).putOpt("edited", t.edited).put("words", JSONArray(t.words.map { JSONArray(listOf(it.text, it.line, it.x, it.y, it.w, it.h)) }))
         })
         .put("quad", JSONArray(p.quad.flatMap { listOf(it.x, it.y) }))
         .put("adjust", JSONArray(listOf(p.adjust.intensity, p.adjust.brightness, p.adjust.contrast, p.adjust.saturation, p.adjust.sharpness)))
@@ -111,7 +111,7 @@ class Store(context: Context, readOnly: Boolean = false) {
                 PageText(t.getString("key"), List(words.length()) {
                     val w = words.getJSONArray(it)
                     Word(w.getString(0), w.getInt(1), w.getDouble(2), w.getDouble(3), w.getDouble(4), w.getDouble(5))
-                })
+                }, if (t.has("edited")) t.getString("edited") else null)
             },
             o.optJSONArray("marks")?.let { marks ->
                 List(marks.length()) {
@@ -131,6 +131,7 @@ class Store(context: Context, readOnly: Boolean = false) {
         .put("draft", JSONObject().put("mode", l.draft.mode.name).put("idSize", l.draft.idSize.name).put("portrait", l.draft.portrait)
             .put("into", l.draft.into ?: "").put("folder", l.draft.folder ?: "").put("pages", JSONArray(l.draft.pages.map(::encode))))
         .put("auto", l.settings.autoCapture).put("grid", l.settings.grid).put("ocr", JSONArray(l.settings.ocr))
+        .put("template", l.settings.template).put("templates", JSONArray(l.settings.templates))
         .put("folders", JSONArray(l.folders.map { JSONObject().put("id", it.id).put("name", it.name) }))
         .put("signatures", JSONArray(l.signatures.map { JSONObject().put("id", it.id).put("image", it.image) }))
         .put("codes", JSONArray(l.codes))
@@ -155,6 +156,8 @@ class Store(context: Context, readOnly: Boolean = false) {
             Settings(
                 o.getBoolean("auto"), o.getBoolean("grid"),
                 o.optJSONArray("ocr")?.let { a -> List(a.length()) { a.getString(it) } } ?: Settings().ocr,
+                o.optString("template"),
+                o.optJSONArray("templates")?.let { a -> List(a.length()) { a.getString(it) } }.orEmpty(),
             ),
             o.optJSONArray("folders")?.list { Folder(it.getString("id"), it.getString("name")) }.orEmpty(),
             o.optJSONArray("signatures")?.list { Signature(it.getString("id"), it.getString("image")) }.orEmpty(),

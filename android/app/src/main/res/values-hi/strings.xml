@@ -295,4 +295,12 @@
     <string name="no_heading">इस दस्तावेज़ के टेक्स्ट में कोई शीर्षक नहीं मिला।</string>
     <string name="delete_tag_q">हर दस्तावेज़ से टैग “%1$s” मिटाएँ?</string>
     <string name="no_tags">किसी दस्तावेज़ से टैग जोड़ें।</string>
+    <string name="naming">नए दस्तावेज़ों के नाम</string>
+    <string name="naming_help">{date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} या संख्या के लिए {n} का उपयोग करें।</string>
+    <string name="new_template">नया टेम्पलेट</string>
+    <string name="export_folder">फ़ोल्डर एक्सपोर्ट करें</string>
+    <string name="one_pdf">एक PDF के रूप में सहेजें</string>
+    <string name="zip_pdfs">PDF का ZIP सहेजें</string>
+    <string name="edit_text">टेक्स्ट बदलें</string>
+    <string name="preview">पूर्वावलोकन</string>
 </resources>
