@@ -1,5 +1,7 @@
 package app.paperkite.nativeapp
 
+import com.google.android.apps.common.testing.accessibility.framework.AccessibilityCheckResult.AccessibilityCheckResultType
+import com.google.android.apps.common.testing.accessibility.framework.integrations.espresso.AccessibilityValidator
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import android.graphics.Bitmap
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -52,7 +54,16 @@ class LibraryTest {
     @Test
     fun mergeThenSplit() {
         // every step is also checked for missing labels, small targets and low contrast
-        app.enableAccessibilityChecks()
+        // collected rather than thrown, so that the failure can say what and where
+        val problems = mutableSetOf<String>()
+        app.enableAccessibilityChecks(
+            AccessibilityValidator().setRunChecksFromRootView(true).setThrowExceptionFor(null).addCheckListener { _, results ->
+                for (r in results) if (r.type == AccessibilityCheckResultType.ERROR) {
+                    val e = r.element
+                    problems.add("${r.getMessage(java.util.Locale.US)} [${e?.text ?: e?.contentDescription} ${e?.className} ${e?.boundsInScreen}]")
+                }
+            },
+        )
         app.runOnUiThread {
             for (name in listOf("First", "Second")) {
                 val image = model.images.save(Bitmap.createBitmap(60, 80, Bitmap.Config.ARGB_8888))
@@ -84,5 +95,6 @@ class LibraryTest {
         click("Export folder")
         click("Save as one PDF")
         app.waitUntilDoesNotExist(hasContentDescription("Working…"), 90_000)
+        assertEquals("", problems.joinToString("\n"))
     }
 }
