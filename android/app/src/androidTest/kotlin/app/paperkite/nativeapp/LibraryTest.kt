@@ -17,12 +17,21 @@ import app.paperkite.nativeapp.core.Page
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
+import org.junit.rules.ExternalResource
+import java.io.File
 import org.junit.Test
 
 /** Merging two documents and splitting the result again. */
 @OptIn(ExperimentalTestApi::class)
 class LibraryTest {
-    @get:Rule val app = createAndroidComposeRule<MainActivity>()
+    // other tests leave things behind, so start past the welcome screen with an empty library
+    @get:Rule(order = 0) val clean = object : ExternalResource() {
+        override fun before() {
+            File(context.filesDir, "library.json").delete()
+            context.getSharedPreferences("ui", android.content.Context.MODE_PRIVATE).edit().clear().putBoolean("welcomed", true).commit()
+        }
+    }
+    @get:Rule(order = 1) val app = createAndroidComposeRule<MainActivity>()
 
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
     private val model by lazy { ViewModelProvider(app.activity)[AppModel::class.java] }
@@ -43,7 +52,6 @@ class LibraryTest {
 
     @Test
     fun mergeThenSplit() {
-        click("Skip")
         app.runOnUiThread {
             for (name in listOf("First", "Second")) {
                 val image = model.images.save(Bitmap.createBitmap(60, 80, Bitmap.Config.ARGB_8888))
