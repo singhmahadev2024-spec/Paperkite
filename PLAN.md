@@ -100,7 +100,9 @@ searchable PDF, QR scan/make/history, signing and marks, PDF read/merge/split/co
 files shared or opened from other apps, four launcher shortcuts, nine widgets, settings, themes, English and Hindi,
 help, first-run screens.
 
-Still open: book-mode PDF tools keeping page text; multi-select merge and split of library documents; folder export;
-tag management; naming templates and Suggest name; full-screen preview; transliteration, typo tolerance and search
+Done 2026-12-31: selecting several documents to merge or delete, splitting a document, renaming and deleting tags,
+Suggest name from the page text.
+
+Still open: book-mode PDF tools keeping page text; folder export; naming templates; full-screen preview; transliteration, typo tolerance and search
 suggestions; text editing; tablet layouts; an accessibility pass with a screen reader; a signed release build.
 Widgets, shortcuts, sharing and the camera have not been tried on a real phone.
