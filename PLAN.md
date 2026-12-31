@@ -63,7 +63,7 @@ License for new code: **Apache-2.0**.
 - [~] W [~] A  Full-text search: phrases, exclusions, typo tolerance, suggestions, highlights, filters, recent searches, transliteration *(transliteration covers the nine Indic scripts above, with a simple letter-by-letter spelling)*
 - [~] W [x] A  QR/barcode scan, typed results, create, history *(live camera scanning not yet tried on a real device)*
 ### App
-- [~] W [~] A  Theme and pure black, helper settings, language, storage, clear data *(web: English and Hindi; Hindi wording not yet reviewed by a native speaker; 25 languages in the reference, so more to add)*
+- [~] W [~] A  Theme and pure black, helper settings, language, storage, clear data *(web: all 25 languages, none reviewed by a native speaker; help topics, privacy and terms only in English and Hindi. Native app: English and Hindi)*
 - [~] W [~] A  Help, feedback, about, licenses, legal pages *(legal text is a draft to review; feedback has no destination address yet)*
 - [~] W [~] A  Onboarding, rating prompt, update checks *(onboarding done; rating prompt and update checks belong to the Android build)*
 - [~] W [ ] A  Accessibility, tests *(web: axe-core scan passes on the screens in e2e/a11y.mjs, light, dark and black; file buttons reachable by keyboard; unit and browser tests. Not yet tried with a real screen reader)*
@@ -91,7 +91,7 @@ preview per filter; marks on every page; share page images; Back returns to wher
 - Home and library: tool tiles with art, view all, hold for help; richer "Add documents" rows; Recently deleted for folders
 - Export: ID layouts on any paper and for any two-page document; PDF options, search text and share for folder export; progress with cancel; PDF tools on a scan keep its text
 - Tools and QR: hold a tool for help and open a tool from help; join Wi-Fi (a web page cannot)
-- Settings and help: 23 of 25 app languages; feedback address and images; helper coaching; more OCR languages
+- Settings and help: help topics, privacy and terms in 23 languages; native-speaker review of all translations; feedback address and images; helper coaching; more OCR languages
 - Tablet: two-pane tools and text view, draggable sidebar, landscape camera
 
 ### Native app
