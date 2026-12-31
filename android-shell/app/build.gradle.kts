@@ -11,6 +11,17 @@ android {
         versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    // a release is signed only when a key is supplied from outside; none is kept in the repository
+    val keystore = System.getenv("PAPERKITE_KEYSTORE")
+    if (!keystore.isNullOrEmpty()) {
+        val release = signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("PAPERKITE_STORE_PASSWORD")
+            keyAlias = System.getenv("PAPERKITE_KEY_ALIAS")
+            keyPassword = System.getenv("PAPERKITE_KEY_PASSWORD")
+        }
+        buildTypes.getByName("release").signingConfig = release
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

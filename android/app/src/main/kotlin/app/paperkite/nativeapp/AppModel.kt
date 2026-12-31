@@ -61,7 +61,10 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var busy by mutableStateOf(false)
         private set
 
-    fun go(screen: Screen) { stack.add(screen) }
+    fun go(screen: Screen) {
+        // on a wide screen another document can be picked while one is open; it takes that one's place
+        if (screen is Screen.Document && stack.last() is Screen.Document) stack[stack.lastIndex] = screen else stack.add(screen)
+    }
     fun back() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
     fun toast(text: Int) = Toast.makeText(getApplication(), string(text), Toast.LENGTH_SHORT).show()
     fun string(id: Int) = Prefs.localized(getApplication<Application>()).getString(id)

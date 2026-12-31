@@ -1,5 +1,16 @@
 package app.paperkite.nativeapp
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.Composable
+import app.paperkite.nativeapp.ui.Kit
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -80,7 +91,7 @@ class MainActivity : ComponentActivity() {
                     LaunchedEffect(model.pick, welcomed) { if (model.pick != null && welcomed) pickTitle() }
                     Box(Modifier.safeDrawingPadding()) {
                         if (!welcomed) Welcome(model) { Prefs.setWelcomed(this@MainActivity); welcomed = true }
-                        else when (val screen = model.stack.last()) {
+                        else Adaptive(model) { screen -> when (screen) {
                             Screen.Home -> HomeScreen(model, null)
                             is Screen.FolderView -> HomeScreen(model, screen.id)
                             Screen.Trash -> TrashScreen(model)
@@ -95,18 +106,42 @@ class MainActivity : ComponentActivity() {
                             is Screen.PdfTool -> PdfToolScreen(model, screen.tool, screen.start)
                             Screen.Settings -> SettingsScreen(model, theme) { Prefs.set(this@MainActivity, "theme", it); theme = it }
                             Screen.Help -> HelpScreen(model)
-                        }
+                        } }
                     }
                     if (welcomed && model.shared.isNotEmpty()) SharedImages(model)
                     if (model.busy) {
                         val label = stringResource(R.string.working)
                         // swallows taps so nothing changes underneath
                         Box(
-                            Modifier.fillMaxSize().background(Color(0x99000000)).clickable(enabled = true, onClick = {}).semantics { contentDescription = label },
+                            Modifier.fillMaxSize().background(Color(0x99000000)).clickable(enabled = true, onClick = {}).semantics { contentDescription = label; liveRegion = LiveRegionMode.Polite },
                             contentAlignment = Alignment.Center,
                         ) { CircularProgressIndicator() }
                     }
                 }
+            }
+        }
+    }
+
+    /**
+     * A wide window keeps the library beside the open document. Other screens stay a comfortable
+     * width, except the ones that are mostly a picture.
+     */
+    @Composable
+    private fun Adaptive(model: AppModel, content: @Composable (Screen) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+        val screen = model.stack.last()
+        val library = screen == Screen.Home || screen is Screen.FolderView || screen is Screen.Document
+        if (maxWidth >= 840.dp && library) Row {
+            val folder = model.stack.filterIsInstance<Screen.FolderView>().lastOrNull()?.id
+            Box(Modifier.width(360.dp).fillMaxHeight()) { HomeScreen(model, folder) }
+            VerticalDivider()
+            Box(Modifier.weight(1f).fillMaxHeight(), Alignment.Center) {
+                if (screen is Screen.Document) content(screen) else Kit(96)
+            }
+        }
+        else {
+            val picture = screen == Screen.Scan || screen is Screen.Editor || screen is Screen.Preview || screen is Screen.Sign
+            Box(Modifier.fillMaxSize(), Alignment.TopCenter) {
+                Box(if (picture) Modifier.fillMaxSize() else Modifier.widthIn(max = 720.dp).fillMaxSize()) { content(screen) }
             }
         }
     }

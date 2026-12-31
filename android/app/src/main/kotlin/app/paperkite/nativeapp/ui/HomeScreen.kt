@@ -1,5 +1,6 @@
 package app.paperkite.nativeapp.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -147,7 +148,7 @@ fun HomeScreen(model: AppModel, folderId: String?) {
         }
         if (folder == null) items(library.folders.filter { query.isBlank() || fold(query) in fold(it.name) }, key = { "f" + it.id }) { f ->
             Row(Modifier.fillMaxWidth().clickable { model.go(Screen.FolderView(f.id)) }.padding(vertical = 12.dp), Arrangement.spacedBy(8.dp)) {
-                Text("📁")
+                Text("📁", Modifier.clearAndSetSemantics {})
                 Text("${f.name} (${live.count { it.folderId == f.id }})", style = MaterialTheme.typography.titleMedium)
             }
             HorizontalDivider()

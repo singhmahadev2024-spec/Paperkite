@@ -22,11 +22,32 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
         working-directory: web
-      - run: gradle --project-dir android testDebugUnitTest assembleDebug
+      - run: gradle --project-dir android testDebugUnitTest assembleDebug assembleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: paperkite-native-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      # signed with the owner's key, and only for the main branch once the secrets exist (docs/SIGNING.md)
+      - name: Signed release
+        id: release
+        if: github.ref == 'refs/heads/main'
+        env:
+          KEY: ${{ secrets.PAPERKITE_KEYSTORE_BASE64 }}
+          PAPERKITE_STORE_PASSWORD: ${{ secrets.PAPERKITE_STORE_PASSWORD }}
+          PAPERKITE_KEY_ALIAS: ${{ secrets.PAPERKITE_KEY_ALIAS }}
+          PAPERKITE_KEY_PASSWORD: ${{ secrets.PAPERKITE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEY" ]; then echo "No signing key set, skipping."; exit 0; fi
+          export PAPERKITE_KEYSTORE="$RUNNER_TEMP/release.jks"
+          echo "$KEY" | base64 -d > "$PAPERKITE_KEYSTORE"
+          gradle --no-daemon --project-dir android assembleRelease
+          rm "$PAPERKITE_KEYSTORE"
+          echo "built=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.release.outputs.built == 'true'
+        with:
+          name: paperkite-native-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules

@@ -18,6 +18,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
+    // a release is signed only when a key is supplied from outside; none is kept in the repository
+    val keystore = System.getenv("PAPERKITE_KEYSTORE")
+    if (!keystore.isNullOrEmpty()) {
+        val release = signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("PAPERKITE_STORE_PASSWORD")
+            keyAlias = System.getenv("PAPERKITE_KEY_ALIAS")
+            keyPassword = System.getenv("PAPERKITE_KEY_PASSWORD")
+        }
+        buildTypes.getByName("release").signingConfig = release
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -65,6 +76,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation(compose)
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4-accessibility")
     androidTestImplementation("androidx.test:rules:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

@@ -1,5 +1,7 @@
 package app.paperkite.nativeapp.ui
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import app.paperkite.nativeapp.core.TEMPLATES
 import androidx.compose.foundation.layout.Row
 import app.paperkite.nativeapp.core.renamedTag
@@ -157,7 +159,7 @@ private fun TagList(model: AppModel) {
 }
 
 @Composable
-private fun Heading(text: Int) = Text(stringResource(text), style = MaterialTheme.typography.titleMedium)
+private fun Heading(text: Int) = Text(stringResource(text), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
 
 @Composable
 fun HelpScreen(model: AppModel) {

@@ -1,5 +1,7 @@
 package app.paperkite.nativeapp.ui
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -71,7 +73,7 @@ fun PaperkiteTheme(theme: String = "system", content: @Composable () -> Unit) {
 
 @Composable
 fun Title(text: String, modifier: Modifier = Modifier) =
-    Text(text, modifier, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Serif)
+    Text(text, modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Serif)
 
 /** Kit, the little kite. */
 @Composable

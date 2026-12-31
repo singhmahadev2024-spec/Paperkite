@@ -1,5 +1,6 @@
 package app.paperkite.nativeapp
 
+import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
 import android.graphics.Bitmap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
@@ -50,6 +51,8 @@ class LibraryTest {
 
     @Test
     fun mergeThenSplit() {
+        // every step is also checked for missing labels, small targets and low contrast
+        app.enableAccessibilityChecks()
         app.runOnUiThread {
             for (name in listOf("First", "Second")) {
                 val image = model.images.save(Bitmap.createBitmap(60, 80, Bitmap.Config.ARGB_8888))
