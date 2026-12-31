@@ -284,4 +284,15 @@
         <item>हटाए गए दस्तावेज़ 30 दिन तक \"हाल में हटाए गए\" में रहते हैं। सेटिंग में सारा डेटा मिटाना वापस नहीं किया जा सकता।</item>
         <item>ऐप के पास इंटरनेट की अनुमति नहीं है। फ़ाइलें तभी फ़ोन से बाहर जाती हैं जब आप साझा करें। ऐप हटाने पर उसके दस्तावेज़ भी हट जाते हैं, इसलिए ज़रूरी फ़ाइलें पहले निर्यात कर लें।</item>
     </string-array>
+    <string name="select">चुनें</string>
+    <string name="merge_n">%1$d को जोड़ें</string>
+    <string name="delete_n">%1$d मिटाएँ</string>
+    <string name="delete_n_q">%1$d दस्तावेज़ हाल में मिटाए गए में भेजें?</string>
+    <string name="cut_between">पेज %1$d और %2$d के बीच काटें</string>
+    <string name="keep_original">मूल रखें</string>
+    <string name="split_into">%1$d दस्तावेज़ों में बाँटें</string>
+    <string name="suggest_name">नाम सुझाएँ</string>
+    <string name="no_heading">इस दस्तावेज़ के टेक्स्ट में कोई शीर्षक नहीं मिला।</string>
+    <string name="delete_tag_q">हर दस्तावेज़ से टैग “%1$s” मिटाएँ?</string>
+    <string name="no_tags">किसी दस्तावेज़ से टैग जोड़ें।</string>
 </resources>

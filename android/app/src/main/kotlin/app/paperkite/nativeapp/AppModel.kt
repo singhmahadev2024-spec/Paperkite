@@ -16,6 +16,9 @@ import app.paperkite.nativeapp.core.Folder
 import app.paperkite.nativeapp.core.Signature
 import app.paperkite.nativeapp.core.freshText
 import app.paperkite.nativeapp.core.uniqueName
+import app.paperkite.nativeapp.core.mergedPages
+import app.paperkite.nativeapp.core.splitAfter
+import app.paperkite.nativeapp.core.withTag
 import app.paperkite.nativeapp.core.Mode
 import app.paperkite.nativeapp.core.Page
 import app.paperkite.nativeapp.core.idAspect
@@ -169,6 +172,35 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun addDoc(doc: Doc) = store.change { it.copy(docs = listOf(doc) + it.docs) }
+
+    /** A new document holding the pages of several others, which are kept. */
+    fun merge(ids: List<String>, folder: String?) {
+        val docs = ids.mapNotNull(store::doc)
+        if (docs.size < 2) return
+        val name = uniqueName(docs[0].name, store.library.docs.map { it.name })
+        val tags = docs.fold(emptyList<String>()) { all, d -> d.tags.fold(all, ::withTag) }
+        val doc = Doc(UUID.randomUUID().toString(), name, mergedPages(docs) { UUID.randomUUID().toString() }, System.currentTimeMillis(), folderId = folder, tags = tags)
+        addDoc(doc)
+        go(Screen.Document(doc.id))
+    }
+
+    /** Make each part of a cut document into its own; the original is kept or goes to Recently deleted. */
+    fun split(id: String, cuts: Set<Int>, keep: Boolean) {
+        val doc = store.doc(id) ?: return
+        val parts = splitAfter(doc.pages, cuts)
+        if (parts.size < 2) return
+        val names = store.library.docs.map { it.name }.toMutableList()
+        val now = System.currentTimeMillis()
+        val made = parts.map { pages ->
+            val name = uniqueName(doc.name, names).also(names::add)
+            doc.copy(id = UUID.randomUUID().toString(), name = name, pages = pages.map { it.copy(id = UUID.randomUUID().toString()) }, updated = now, idSize = null, deletedAt = null)
+        }
+        store.change { l ->
+            l.copy(docs = made + l.docs.map { if (it.id == id && !keep) it.copy(deletedAt = now) else it })
+        }
+        home()
+        doc.folderId?.let { go(Screen.FolderView(it)) }
+    }
 
     fun startScan(into: String?, folder: String? = null) {
         // an unfinished scan is resumed rather than lost

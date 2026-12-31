@@ -176,4 +176,20 @@ class CoreTest {
         assertEquals(90.0, y, 1e-9)
         assertEquals(Math.PI / 2, angle, 1e-9)
     }
+
+    @Test
+    fun mergingSplittingAndTags() {
+        assertEquals(listOf(listOf(1), listOf(2, 3), listOf(4)), splitAfter(listOf(1, 2, 3, 4), setOf(2, 0, 9, 3)))
+        assertEquals(listOf(listOf(1, 2)), splitAfter(listOf(1, 2), emptySet()))
+        val a = Doc("a", "A", listOf(Page("p", "x")), 0)
+        var n = 0
+        val merged = mergedPages(listOf(a, a)) { "n${n++}" }
+        assertEquals(listOf("n0", "n1"), merged.map { it.id })
+        assertEquals(listOf("x", "x"), merged.map { it.image })
+        assertEquals(listOf("Tax", "home"), renamedTag(listOf("bills", "home"), "Bills", "Tax"))
+        assertEquals(listOf("Home"), renamedTag(listOf("bills", "home"), "bills", "Home"))
+        assertEquals(listOf("home"), renamedTag(listOf("bills", "home"), "bills", " "))
+        assertEquals("Invoice 12 2026", suggestedName(sequenceOf("12/04", "  Invoice 12/2026  ", "Total")))
+        assertEquals(null, suggestedName(sequenceOf("--", "42")))
+    }
 }

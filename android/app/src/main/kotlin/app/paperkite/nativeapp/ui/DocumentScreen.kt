@@ -39,6 +39,9 @@ import app.paperkite.nativeapp.AppModel
 import app.paperkite.nativeapp.R
 import app.paperkite.nativeapp.Screen
 import app.paperkite.nativeapp.core.moved
+import app.paperkite.nativeapp.core.plainText
+import app.paperkite.nativeapp.core.suggestedName
+import app.paperkite.nativeapp.core.uniqueName
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -50,6 +53,8 @@ fun DocumentScreen(model: AppModel, id: String) {
     var moving by remember { mutableStateOf(false) }
     var naming by remember { mutableStateOf(false) }
     var tagging by remember { mutableStateOf(false) }
+    var splitting by remember { mutableStateOf(false) }
+    var suggesting by remember { mutableStateOf(false) }
     val pick = pickImages { uris -> model.import(uris) { pages -> model.store.update(id) { it.copy(pages = it.pages + pages) } } }
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Header(doc.name, stringResource(R.string.back)) { model.back() }
@@ -61,6 +66,8 @@ fun DocumentScreen(model: AppModel, id: String) {
             OutlinedButton(onClick = { renaming = true }) { Text(stringResource(R.string.rename)) }
             OutlinedButton(onClick = { moving = true }) { Text(stringResource(R.string.move)) }
             OutlinedButton(onClick = { tagging = true }) { Text(stringResource(R.string.tags)) }
+            if (doc.pages.size > 1) OutlinedButton(onClick = { splitting = true }) { Text(stringResource(R.string.tool_split)) }
+            OutlinedButton(onClick = { model.readText(id) { suggesting = true } }, enabled = doc.pages.isNotEmpty()) { Text(stringResource(R.string.suggest_name)) }
             OutlinedButton(onClick = { deleting = true }) { Text(stringResource(R.string.delete)) }
         }
         LazyVerticalGrid(GridCells.Adaptive(150.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -80,6 +87,34 @@ fun DocumentScreen(model: AppModel, id: String) {
         }
     }
     if (renaming) NameDialog(doc.name, { renaming = false }) { name -> model.store.update(id) { it.copy(name = name.trim()) } }
+    if (suggesting) {
+        val found = suggestedName(doc.plainText().lineSequence())
+        if (found == null) AlertDialog(
+            onDismissRequest = { suggesting = false },
+            text = { Text(stringResource(R.string.no_heading)) },
+            confirmButton = { TextButton(onClick = { suggesting = false }) { Text(stringResource(R.string.close)) } },
+        )
+        else NameDialog(found, { suggesting = false }) { name ->
+            val others = model.store.library.docs.filter { it.id != id }.map { it.name }
+            model.store.update(id) { it.copy(name = uniqueName(name.trim(), others)) }
+        }
+    }
+    if (splitting) {
+        var cuts by remember { mutableStateOf(setOf<Int>()) }
+        var keep by remember { mutableStateOf(true) }
+        AlertDialog(
+            onDismissRequest = { splitting = false },
+            title = { Text(stringResource(R.string.tool_split)) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    for (i in 0 until doc.pages.size - 1) FilterChip(i in cuts, { cuts = if (i in cuts) cuts - i else cuts + i }, { Text(stringResource(R.string.cut_between, i + 1, i + 2)) })
+                    FilterChip(keep, { keep = !keep }, { Text(stringResource(R.string.keep_original)) })
+                }
+            },
+            confirmButton = { TextButton(enabled = cuts.isNotEmpty(), onClick = { splitting = false; model.split(id, cuts, keep) }) { Text(stringResource(R.string.split_into, cuts.size + 1)) } },
+            dismissButton = { TextButton(onClick = { splitting = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
     if (deleting) Confirm(stringResource(R.string.to_trash_q, doc.name), stringResource(R.string.delete), {
         model.back()
         model.store.update(id) { it.copy(deletedAt = System.currentTimeMillis()) }

@@ -284,4 +284,15 @@
         <item>Deleted documents stay in Recently deleted for 30 days. Erasing all data in Settings cannot be undone.</item>
         <item>The app has no Internet permission. Files leave the phone only when you share them. Removing the app removes its documents, so export the ones you need first.</item>
     </string-array>
+    <string name="select">Select</string>
+    <string name="merge_n">Merge %1$d</string>
+    <string name="delete_n">Delete %1$d</string>
+    <string name="delete_n_q">Move %1$d documents to Recently deleted?</string>
+    <string name="cut_between">Cut between pages %1$d and %2$d</string>
+    <string name="keep_original">Keep the original</string>
+    <string name="split_into">Split into %1$d documents</string>
+    <string name="suggest_name">Suggest name</string>
+    <string name="no_heading">No heading was found in the text of this document.</string>
+    <string name="delete_tag_q">Delete the tag “%1$s” from every document?</string>
+    <string name="no_tags">Add tags from a document.</string>
 </resources>

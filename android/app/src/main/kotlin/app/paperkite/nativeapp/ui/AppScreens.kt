@@ -1,5 +1,7 @@
 package app.paperkite.nativeapp.ui
 
+import androidx.compose.foundation.layout.Row
+import app.paperkite.nativeapp.core.renamedTag
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -88,6 +90,8 @@ fun SettingsScreen(model: AppModel, theme: String, onTheme: (String) -> Unit) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for ((code, name) in OCR_LANGUAGES) FilterChip(code in settings.ocr, { model.store.change { it.copy(settings = it.settings.copy(ocr = toggleLanguage(it.settings.ocr, code))) } }, { Text(name) })
         }
+        Heading(R.string.tags)
+        TagList(model)
         Heading(R.string.storage)
         val photos = remember(measured) { size(model.store.images) }
         val temporary = remember(measured) { size(context.cacheDir) }
@@ -104,6 +108,24 @@ fun SettingsScreen(model: AppModel, theme: String, onTheme: (String) -> Unit) {
         context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
         measured++
     }) { erasing = false }
+}
+
+/** Every tag in use, each of which can be renamed or taken off all documents. */
+@Composable
+private fun TagList(model: AppModel) {
+    var renaming by remember { mutableStateOf<String?>(null) }
+    var removing by remember { mutableStateOf<String?>(null) }
+    val docs = model.store.library.docs
+    val tags = docs.flatMap { it.tags }.distinctBy { fold(it) }.sortedBy { fold(it) }
+    fun replace(from: String, to: String) = model.store.change { l -> l.copy(docs = l.docs.map { it.copy(tags = renamedTag(it.tags, from, to)) }) }
+    if (tags.isEmpty()) Text(stringResource(R.string.no_tags))
+    for (tag in tags) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text("#$tag (${docs.count { d -> d.deletedAt == null && d.tags.any { fold(it) == fold(tag) } }})", Modifier.weight(1f))
+        TextButton(onClick = { renaming = tag }) { Text(stringResource(R.string.rename)) }
+        TextButton(onClick = { removing = tag }) { Text(stringResource(R.string.delete)) }
+    }
+    renaming?.let { tag -> NameDialog(tag, { renaming = null }) { replace(tag, it) } }
+    removing?.let { tag -> Confirm(stringResource(R.string.delete_tag_q, tag), stringResource(R.string.delete), { replace(tag, "") }) { removing = null } }
 }
 
 @Composable

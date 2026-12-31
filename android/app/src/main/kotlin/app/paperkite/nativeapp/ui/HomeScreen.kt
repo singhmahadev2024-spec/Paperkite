@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.activity.compose.BackHandler
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -70,6 +72,12 @@ fun HomeScreen(model: AppModel, folderId: String?) {
     var tag by rememberSaveable { mutableStateOf<String?>(null) }
     var naming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
+    var selecting by rememberSaveable { mutableStateOf(false) }
+    var chosen by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var trashing by remember { mutableStateOf(false) }
+    val stop = { selecting = false; chosen = emptyList() }
+    BackHandler(enabled = selecting) { stop() }
+    fun toggle(id: String) { chosen = if (id in chosen) chosen - id else chosen + id }
 
     val live = library.docs.filter { it.deletedAt == null }
     val here = if (folder == null) live else live.filter { it.folderId == folder.id }
@@ -136,8 +144,20 @@ fun HomeScreen(model: AppModel, folderId: String?) {
             }
             HorizontalDivider()
         }
+        if (docs.isNotEmpty()) item {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!selecting) TextButton(onClick = { selecting = true }) { Text(stringResource(R.string.select)) }
+                else {
+                    val count = docs.count { it.id in chosen }
+                    Button(onClick = { model.merge(chosen, folder?.id); stop() }, enabled = count > 1) { Text(stringResource(R.string.merge_n, count)) }
+                    OutlinedButton(onClick = { trashing = true }, enabled = count > 0) { Text(stringResource(R.string.delete_n, count)) }
+                    TextButton(onClick = stop) { Text(stringResource(R.string.cancel)) }
+                }
+            }
+        }
         items(docs, key = { it.id }) { doc ->
-            Row(Modifier.fillMaxWidth().clickable { model.go(Screen.Document(doc.id)) }.padding(vertical = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().clickable { if (selecting) toggle(doc.id) else model.go(Screen.Document(doc.id)) }.padding(vertical = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                if (selecting) Checkbox(doc.id in chosen, { toggle(doc.id) })
                 doc.pages.firstOrNull()?.let { PageImage(model.images, it, 240, doc.name, Modifier.size(48.dp, 64.dp)) }
                 Column {
                     Text(doc.name, style = MaterialTheme.typography.titleMedium)
@@ -156,6 +176,12 @@ fun HomeScreen(model: AppModel, folderId: String?) {
             }
         }
     }
+    if (trashing) Confirm(stringResource(R.string.delete_n_q, docs.count { it.id in chosen }), stringResource(R.string.delete), {
+        val gone = docs.filter { it.id in chosen }.map { it.id }.toSet()
+        val now = System.currentTimeMillis()
+        model.store.change { l -> l.copy(docs = l.docs.map { if (it.id in gone) it.copy(deletedAt = now) else it }) }
+        stop()
+    }) { trashing = false }
     if (naming) NameDialog(folder?.name ?: "", { naming = false }) { name ->
         if (folder == null) model.newFolder(name)
         else model.store.change { l ->
