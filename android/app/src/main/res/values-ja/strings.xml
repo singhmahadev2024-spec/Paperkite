@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">あなたのデスク</string>
+    <string name="scan">スキャン</string>
+    <string name="import_images">画像を読み込む</string>
+    <string name="empty">書類はまだありません。ページをスキャンして最初の書類を作成します。</string>
+    <string name="pages">%1$d ページ</string>
+    <string name="back">戻る</string>
+    <string name="cancel">キャンセル</string>
+    <string name="delete">削除</string>
+    <string name="rename">名前を変更</string>
+    <string name="save">保存</string>
+    <string name="name">名前</string>
+    <string name="delete_doc">「%1$s」を完全に削除しますか？</string>
+    <string name="add_pages">ページを追加</string>
+    <string name="scan_pages">ページをスキャン</string>
+    <string name="export_pdf">PDF を書き出す</string>
+    <string name="page_n">%1$d ページ目</string>
+    <string name="check_crop">切り抜きを確認</string>
+    <string name="earlier">前へ移動</string>
+    <string name="later">後ろへ移動</string>
+    <string name="mode_document">書類</string>
+    <string name="mode_id">身分証</string>
+    <string name="mode_book">本</string>
+    <string name="card_standard">標準カード</string>
+    <string name="card_passport">パスポートのページ</string>
+    <string name="card_id2">ID-2 カード</string>
+    <string name="portrait_card">縦向きカード</string>
+    <string name="capture">撮影</string>
+    <string name="auto">自動</string>
+    <string name="grid">グリッド</string>
+    <string name="torch">ライト</string>
+    <string name="import_short">読み込む</string>
+    <string name="retake">撮り直す</string>
+    <string name="remove">削除</string>
+    <string name="done_pages">完了（%1$d）</string>
+    <string name="discard">このスキャンのページを破棄しますか？</string>
+    <string name="discard_yes">破棄</string>
+    <string name="front">表面</string>
+    <string name="back_side">裏面</string>
+    <string name="facing">見開き 2 ページ</string>
+    <string name="both_done">両面を撮影しました。「完了」をタップしてください。</string>
+    <string name="too_dark">暗すぎます。明るくするかライトを使ってください。</string>
+    <string name="glare">カードが反射しています。少し傾けてください。</string>
+    <string name="darker">ページをもっと暗い面に置いてください。</string>
+    <string name="steady">動かさずに、または近づけてください。</string>
+    <string name="ready_tap">準備できました。「撮影」をタップ。</string>
+    <string name="hold">そのまま…</string>
+    <string name="ready">準備完了。</string>
+    <string name="camera_needed">スキャンにはカメラが必要です。写真を読み込むこともできます。</string>
+    <string name="allow_camera">カメラを許可</string>
+    <string name="no_camera">使えるカメラがありません。写真を読み込めます。</string>
+    <string name="photo_failed">写真を保存できません。空き容量を増やしてもう一度お試しください。</string>
+    <string name="import_failed">一部の画像を読み込めませんでした。</string>
+    <string name="working">処理中…</string>
+    <string name="crop">切り抜き</string>
+    <string name="detect">輪郭を検出</string>
+    <string name="rotate_left">左に回転</string>
+    <string name="rotate_right">右に回転</string>
+    <string name="reset_crop">切り抜きをリセット</string>
+    <string name="apply_crop">切り抜きを適用</string>
+    <string name="crop_help">四隅をページの端までドラッグしてください。</string>
+    <string name="no_edges">輪郭が見つかりません。四隅をドラッグしてください。</string>
+    <string name="adjust">調整</string>
+    <string name="intensity">強さ</string>
+    <string name="brightness">明るさ</string>
+    <string name="contrast">コントラスト</string>
+    <string name="saturation">彩度</string>
+    <string name="sharpness">シャープさ</string>
+    <string name="compare">長押しで比較</string>
+    <string name="reset_adjust">調整をリセット</string>
+    <string name="apply_all">この見た目を全ページに適用</string>
+    <string name="delete_page">ページを削除</string>
+    <string name="delete_page_q">このページを削除しますか？</string>
+    <string name="f_original">オリジナル</string>
+    <string name="f_auto">自動</string>
+    <string name="f_magic">マジックカラー</string>
+    <string name="f_natural">ナチュラル</string>
+    <string name="f_grayscale">グレースケール</string>
+    <string name="f_bw">白黒</string>
+    <string name="f_whiteboard">ホワイトボード</string>
+    <string name="f_faded">薄い文字</string>
+    <string name="f_vivid">ビビッド</string>
+    <string name="f_screen">画面</string>
+    <string name="page_size">用紙サイズ</string>
+    <string name="letter">レター</string>
+    <string name="legal">リーガル</string>
+    <string name="fit">画像に合わせる</string>
+    <string name="orientation">向き</string>
+    <string name="o_auto">自動</string>
+    <string name="o_portrait">縦</string>
+    <string name="o_landscape">横</string>
+    <string name="two_per_sheet">1 枚に 2 ページ</string>
+    <string name="book_layout">本のレイアウト</string>
+    <string name="margin">余白：%1$d pt</string>
+    <string name="numbers">ページ番号</string>
+    <string name="real_size">表と裏を原寸で A4 1 枚に配置</string>
+    <string name="save_pdf">PDF を保存</string>
+    <string name="share_pdf">PDF を共有</string>
+    <string name="save_zip">画像の ZIP を保存</string>
+    <string name="saved_downloads">「ダウンロード」に保存しました</string>
+    <string name="export_failed">書き出せませんでした。ページ数を減らしてください。</string>
+    <string name="scan_name">スキャン</string>
+    <string name="new_folder">新規フォルダー</string>
+    <string name="trash">最近削除した項目</string>
+    <string name="delete_folder">フォルダーを削除</string>
+    <string name="delete_folder_q">フォルダー「%1$s」を削除しますか？中の書類は残ります。</string>
+    <string name="search">名前・タグ・本文を検索</string>
+    <string name="sort_updated">作成が新しい順</string>
+    <string name="sort_name">名前</string>
+    <string name="sort_pages">ページ数が多い順</string>
+    <string name="no_results">一致するものがありません。</string>
+    <string name="nothing_here">何もありません。</string>
+    <string name="empty_trash">「最近削除した項目」を空にする</string>
+    <string name="empty_trash_q">%1$d 件の書類を完全に削除しますか？</string>
+    <string name="days_left">残り日数：%1$d</string>
+    <string name="restore">元に戻す</string>
+    <string name="delete_forever">完全に削除</string>
+    <string name="to_trash_q">「%1$s」を「最近削除した項目」に移動しますか？</string>
+    <string name="move">移動</string>
+    <string name="no_folder">フォルダーなし</string>
+    <string name="tags">タグ</string>
+    <string name="new_tag">新しいタグ</string>
+    <string name="add_tag">タグを追加</string>
+    <string name="done">完了</string>
+    <string name="read_text">文字を読み取る</string>
+    <string name="text">テキスト</string>
+    <string name="copy">コピー</string>
+    <string name="copied">コピーしました</string>
+    <string name="share">共有</string>
+    <string name="save_txt">テキストファイルを保存</string>
+    <string name="read_again">もう一度読み取る</string>
+    <string name="languages">読み取る言語</string>
+    <string name="languages_help">ページにある言語だけを選んで、もう一度読み取ってください。</string>
+    <string name="find">本文内を検索</string>
+    <string name="not_read">未読み取り、または変更されています。「再読み取り」をタップしてください。</string>
+    <string name="no_text">このページに文字はありません。</string>
+    <string name="read_failed">文字を読み取れませんでした。</string>
+    <string name="searchable">検索できるテキスト</string>
+    <string name="sign">署名</string>
+    <string name="ink_navy">紺</string>
+    <string name="ink_black">黒</string>
+    <string name="ink_blue">青</string>
+    <string name="ink_red">赤</string>
+    <string name="draw_signature">署名を描く</string>
+    <string name="draw_here">指でここに描いてください</string>
+    <string name="clear">消去</string>
+    <string name="add_text">テキストを追加</string>
+    <string name="add_date">日付を追加</string>
+    <string name="add_tick">チェックを追加</string>
+    <string name="add_box">枠を追加</string>
+    <string name="saved_signatures">保存した署名（タップして配置）</string>
+    <string name="signature_n">署名 %1$d</string>
+    <string name="smaller">小さく</string>
+    <string name="larger">大きく</string>
+    <string name="remove_mark">ページから削除</string>
+    <string name="page_to_sign">署名中のページ。項目をドラッグして移動します。</string>
+    <string name="mark">ページ上の項目</string>
+    <string name="delete_signature_q">この保存済み署名を削除しますか？</string>
+    <string name="qr">QR コード</string>
+    <string name="scan_code">コードを読み取る</string>
+    <string name="make_code">コードを作成</string>
+    <string name="qr_link">リンク</string>
+    <string name="qr_upi">UPI 支払い</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">連絡先</string>
+    <string name="qr_email">メール</string>
+    <string name="qr_phone">電話</string>
+    <string name="qr_text">テキスト</string>
+    <string name="insecure">このリンクは暗号化されていません（http）。</string>
+    <string name="open">開く</string>
+    <string name="save_contact">連絡先を保存</string>
+    <string name="wifi_settings">パスワードをコピーして Wi-Fi 設定を開く</string>
+    <string name="no_app">これを開けるアプリがありません。</string>
+    <string name="network">ネットワーク名</string>
+    <string name="password">パスワード</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">受取人の名前</string>
+    <string name="amount">金額</string>
+    <string name="your_code">あなたの QR コード</string>
+    <string name="from_picture">画像から読み取る</string>
+    <string name="no_code">画像にコードが見つかりません。</string>
+    <string name="history">履歴</string>
+    <string name="clear_history">履歴を消去</string>
+    <string name="scan_another">次を読み取る</string>
+    <string name="tools">PDF ツール</string>
+    <string name="tool_read">PDF を読む</string>
+    <string name="tool_merge">結合</string>
+    <string name="tool_split">分割</string>
+    <string name="tool_compress">圧縮</string>
+    <string name="tool_password">パスワード</string>
+    <string name="tool_watermark">透かし</string>
+    <string name="tool_images">PDF を画像に</string>
+    <string name="tool_sign">PDF に署名</string>
+    <string name="ready_files">ファイル：%1$d</string>
+    <string name="save_all">「ダウンロード」に保存</string>
+    <string name="pdf_failed">この PDF ではできませんでした。</string>
+    <string name="wrong_password">パスワードが違うか、ファイルが壊れています。</string>
+    <string name="choose_pdf">PDF を選択</string>
+    <string name="add_pdfs">PDF を追加</string>
+    <string name="by_ranges">ページ範囲で</string>
+    <string name="every_n">数ページごと</string>
+    <string name="pages_each">1 ファイルあたりのページ数</string>
+    <string name="ranges_hint">範囲（例：1-3, 5）</string>
+    <string name="watermark_text">透かしの文字</string>
+    <string name="diagonal">斜め</string>
+    <string name="tiled">繰り返し</string>
+    <string name="first_only">最初のページのみ</string>
+    <string name="size_percent">サイズ：%1$d%%%</string>
+    <string name="opacity_percent">不透明度：%1$d%%%</string>
+    <string name="sign_help">署名を選び、置きたい場所をタップします。</string>
+    <string name="previous">前へ</string>
+    <string name="next">次へ</string>
+    <string name="compress_help">現在 %1$d KB。ページは画像になるため、文字は選択できなくなります。</string>
+    <string name="c_high">高画質</string>
+    <string name="c_medium">中</string>
+    <string name="c_small">最小</string>
+    <string name="new_size">新しいサイズ：%1$d KB</string>
+    <string name="new_password">新しいパスワード</string>
+    <string name="restrict">編集を禁止</string>
+    <string name="add_password">パスワードを設定</string>
+    <string name="remove_password">パスワードを解除</string>
+    <string name="to_library">ページをライブラリに追加</string>
+    <string name="image_to_text">画像から文字</string>
+    <string name="widget_actions">クイック操作</string>
+    <string name="widget_favourites">よく使うツール</string>
+    <string name="widget_recent">最近の書類</string>
+    <string name="settings">設定</string>
+    <string name="help">ヘルプ</string>
+    <string name="close">閉じる</string>
+    <string name="follow_system">システムに合わせる</string>
+    <string name="theme">テーマ</string>
+    <string name="light">ライト</string>
+    <string name="dark">ダーク</string>
+    <string name="black">真っ黒</string>
+    <string name="app_language">アプリの言語</string>
+    <string name="scanning">スキャン</string>
+    <string name="storage">ストレージ</string>
+    <string name="storage_use">写真：%1$d MB · 一時ファイル：%2$d MB</string>
+    <string name="clear_cache">一時ファイルを消去</string>
+    <string name="erase">すべてのデータを消去</string>
+    <string name="erase_q">このスマートフォンの書類、フォルダ、署名、コードをすべて削除しますか？元に戻せません。</string>
+    <string name="about">このアプリについて</string>
+    <string name="version">バージョン %1$s</string>
+    <string name="about_text">Paperkite はスマートフォン内で書類をスキャン、読み取り、整理します。インターネット権限がないため、どこにも送信されません。</string>
+    <string name="licences">Paperkite は Apache-2.0 ライセンスです。AndroidX と Jetpack Compose、Tesseract4Android と Tesseract、PdfBox-Android、ZXing（いずれも Apache-2.0）、および独自の寛容ライセンスの Leptonica と Bouncy Castle を使用しています。</string>
+    <string name="search_help">ヘルプを検索</string>
+    <string name="welcome_title">Kit を紹介します</string>
+    <string name="welcome_text">ページをスキャンし、文字を読み取り、署名して PDF を作成。すべてこのスマートフォン内に残ります。</string>
+    <string name="welcome_language">使用する言語</string>
+    <string name="welcome_language_text">あとで設定から変更できます。</string>
+    <string name="welcome_camera">カメラ</string>
+    <string name="skip">スキップ</string>
+    <string name="shared_where">画像：%1$d。どこに追加しますか？</string>
+    <string name="new_document">新しい書類</string>
+    <string-array name="tips">
+        <item>紙より暗い面にページを置いてください。</item>
+        <item>横からの自然光はフラッシュより影が出にくいです。</item>
+        <item>書類の文字を読み取っておくと、後でどの言葉からでも探せます。</item>
+        <item>タグはフォルダをまたぎます。1 つの書類に複数付けられます。</item>
+        <item>カードは身分証モードで両面を実寸印刷できます。</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>ページのスキャン</item>
+        <item>カードと本</item>
+        <item>ページの修正</item>
+        <item>文字と検索</item>
+        <item>署名</item>
+        <item>PDF ツール</item>
+        <item>QR コード</item>
+        <item>削除した書類</item>
+        <item>ファイルとプライバシー</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>「スキャン」をタップし、ページの上にかざして枠が出るのを待ちます。自動がオンなら静止すると撮影されます。オフなら「撮影」をタップします。全ページ撮れたら「完了」。</item>
+        <item>身分証モードは表と裏を撮り、1 枚に実寸で印刷できます。本モードは見開き 2 ページの写真を 2 つに分割します。</item>
+        <item>ページを開くと切り抜き、回転、見た目の変更ができます。元の写真は残るので、いつでもやり直せます。</item>
+        <item>書類で「文字を読み取る」をタップすると、ライブラリ検索で中の言葉が見つかり、PDF も検索可能にできます。ページにある言語だけを選んでください。使う前に読み取り結果を確認してください。</item>
+        <item>ページを開いて「署名」をタップします。一度描いた署名はどのページにも置けます。描いた署名は画像であり、証明書による電子署名ではありません。</item>
+        <item>PDF の閲覧、結合、分割、圧縮、ロック、透かし、画像化、署名ができます。元のファイルは変更されません。忘れたパスワードは復元できません。</item>
+        <item>カメラで読み取るか、画像からコードを読みます。特に支払いでは、開く前に内容を確認してください。コードの作成もできます。</item>
+        <item>削除した書類は「最近削除した項目」に 30 日間残ります。設定での全データ消去は元に戻せません。</item>
+        <item>このアプリにインターネット権限はありません。ファイルが外に出るのは共有したときだけです。アプリを削除すると書類も消えるため、必要なものは先に書き出してください。</item>
+    </string-array>
+    <string name="select">選択</string>
+    <string name="merge_n">%1$d 件を結合</string>
+    <string name="delete_n">%1$d 件を削除</string>
+    <string name="delete_n_q">%1$d 件の書類を「最近削除した項目」に移動しますか？</string>
+    <string name="cut_between">%1$d ページと %2$d ページの間で分割</string>
+    <string name="keep_original">元の書類を残す</string>
+    <string name="split_into">%1$d 件の書類に分割</string>
+    <string name="suggest_name">名前を提案</string>
+    <string name="no_heading">この書類の文字に見出しが見つかりません。</string>
+    <string name="delete_tag_q">すべての書類からタグ「%1$s」を削除しますか？</string>
+    <string name="no_tags">タグは書類の画面から追加します。</string>
+    <string name="naming">新しい書類の名前</string>
+    <string name="naming_help">{date}、{time}、{datetime}、{year}、{month}、{day}、{weekday}、番号には {n} が使えます。</string>
+    <string name="new_template">新しいテンプレート</string>
+    <string name="export_folder">フォルダを書き出す</string>
+    <string name="one_pdf">1 つの PDF として保存</string>
+    <string name="zip_pdfs">PDF の ZIP を保存</string>
+    <string name="edit_text">文字を編集</string>
+    <string name="preview">プレビュー</string>
+</resources>

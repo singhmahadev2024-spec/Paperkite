@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">내 책상</string>
+    <string name="scan">스캔</string>
+    <string name="import_images">이미지 가져오기</string>
+    <string name="empty">아직 문서가 없습니다. 페이지를 스캔해 첫 문서를 만드세요.</string>
+    <string name="pages">%1$d페이지</string>
+    <string name="back">뒤로</string>
+    <string name="cancel">취소</string>
+    <string name="delete">삭제</string>
+    <string name="rename">이름 바꾸기</string>
+    <string name="save">저장</string>
+    <string name="name">이름</string>
+    <string name="delete_doc">\"%1$s\"을(를) 완전히 삭제할까요?</string>
+    <string name="add_pages">페이지 추가</string>
+    <string name="scan_pages">페이지 스캔</string>
+    <string name="export_pdf">PDF 내보내기</string>
+    <string name="page_n">%1$d페이지</string>
+    <string name="check_crop">자르기 확인</string>
+    <string name="earlier">앞으로 이동</string>
+    <string name="later">뒤로 이동</string>
+    <string name="mode_document">문서</string>
+    <string name="mode_id">신분증</string>
+    <string name="mode_book">책</string>
+    <string name="card_standard">표준 카드</string>
+    <string name="card_passport">여권 페이지</string>
+    <string name="card_id2">ID-2 카드</string>
+    <string name="portrait_card">세로 카드</string>
+    <string name="capture">촬영</string>
+    <string name="auto">자동</string>
+    <string name="grid">격자</string>
+    <string name="torch">손전등</string>
+    <string name="import_short">가져오기</string>
+    <string name="retake">다시 찍기</string>
+    <string name="remove">제거</string>
+    <string name="done_pages">완료 (%1$d)</string>
+    <string name="discard">이번 스캔의 페이지를 버릴까요?</string>
+    <string name="discard_yes">버리기</string>
+    <string name="front">앞면</string>
+    <string name="back_side">뒷면</string>
+    <string name="facing">펼친 두 페이지</string>
+    <string name="both_done">양면을 찍었습니다. 완료를 누르세요.</string>
+    <string name="too_dark">너무 어둡습니다. 밝게 하거나 손전등을 켜세요.</string>
+    <string name="glare">카드에 빛이 반사됩니다. 살짝 기울이세요.</string>
+    <string name="darker">페이지를 더 어두운 바닥에 놓으세요.</string>
+    <string name="steady">움직이지 말거나 더 가까이 대세요.</string>
+    <string name="ready_tap">준비됐습니다. 촬영을 누르세요.</string>
+    <string name="hold">그대로…</string>
+    <string name="ready">준비 완료.</string>
+    <string name="camera_needed">스캔하려면 카메라가 필요합니다. 사진을 가져올 수도 있습니다.</string>
+    <string name="allow_camera">카메라 허용</string>
+    <string name="no_camera">사용할 카메라가 없습니다. 사진을 가져올 수 있습니다.</string>
+    <string name="photo_failed">사진을 저장하지 못했습니다. 공간을 비우고 다시 시도하세요.</string>
+    <string name="import_failed">일부 이미지를 읽지 못했습니다.</string>
+    <string name="working">처리 중…</string>
+    <string name="crop">자르기</string>
+    <string name="detect">가장자리 찾기</string>
+    <string name="rotate_left">왼쪽으로 회전</string>
+    <string name="rotate_right">오른쪽으로 회전</string>
+    <string name="reset_crop">자르기 초기화</string>
+    <string name="apply_crop">자르기 적용</string>
+    <string name="crop_help">모서리를 페이지 가장자리로 끌어 주세요.</string>
+    <string name="no_edges">가장자리를 찾지 못했습니다. 모서리를 끌어 맞추세요.</string>
+    <string name="adjust">조정</string>
+    <string name="intensity">세기</string>
+    <string name="brightness">밝기</string>
+    <string name="contrast">대비</string>
+    <string name="saturation">채도</string>
+    <string name="sharpness">선명도</string>
+    <string name="compare">길게 눌러 비교</string>
+    <string name="reset_adjust">조정 초기화</string>
+    <string name="apply_all">이 모양을 모든 페이지에 적용</string>
+    <string name="delete_page">페이지 삭제</string>
+    <string name="delete_page_q">이 페이지를 삭제할까요?</string>
+    <string name="f_original">원본</string>
+    <string name="f_auto">자동</string>
+    <string name="f_magic">매직 컬러</string>
+    <string name="f_natural">자연스럽게</string>
+    <string name="f_grayscale">회색조</string>
+    <string name="f_bw">흑백</string>
+    <string name="f_whiteboard">화이트보드</string>
+    <string name="f_faded">흐린 글자</string>
+    <string name="f_vivid">선명하게</string>
+    <string name="f_screen">화면</string>
+    <string name="page_size">용지 크기</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">이미지에 맞춤</string>
+    <string name="orientation">방향</string>
+    <string name="o_auto">자동</string>
+    <string name="o_portrait">세로</string>
+    <string name="o_landscape">가로</string>
+    <string name="two_per_sheet">한 장에 두 페이지</string>
+    <string name="book_layout">책 배치</string>
+    <string name="margin">여백: %1$d pt</string>
+    <string name="numbers">페이지 번호</string>
+    <string name="real_size">앞뒷면을 A4 한 장에 실제 크기로</string>
+    <string name="save_pdf">PDF 저장</string>
+    <string name="share_pdf">PDF 공유</string>
+    <string name="save_zip">이미지 ZIP 저장</string>
+    <string name="saved_downloads">다운로드에 저장했습니다</string>
+    <string name="export_failed">내보내지 못했습니다. 페이지 수를 줄여 보세요.</string>
+    <string name="scan_name">스캔</string>
+    <string name="new_folder">새 폴더</string>
+    <string name="trash">최근 삭제됨</string>
+    <string name="delete_folder">폴더 삭제</string>
+    <string name="delete_folder_q">\"%1$s\" 폴더를 삭제할까요? 문서는 남습니다.</string>
+    <string name="search">이름, 태그, 본문 검색</string>
+    <string name="sort_updated">최신순</string>
+    <string name="sort_name">이름</string>
+    <string name="sort_pages">페이지 많은 순</string>
+    <string name="no_results">일치하는 항목이 없습니다.</string>
+    <string name="nothing_here">아무것도 없습니다.</string>
+    <string name="empty_trash">최근 삭제됨 비우기</string>
+    <string name="empty_trash_q">문서 %1$d개를 영구 삭제할까요?</string>
+    <string name="days_left">남은 일수: %1$d</string>
+    <string name="restore">복원</string>
+    <string name="delete_forever">완전히 삭제</string>
+    <string name="to_trash_q">“%1$s”을(를) 최근 삭제 항목으로 옮길까요?</string>
+    <string name="move">이동</string>
+    <string name="no_folder">폴더 없음</string>
+    <string name="tags">태그</string>
+    <string name="new_tag">새 태그</string>
+    <string name="add_tag">태그 추가</string>
+    <string name="done">완료</string>
+    <string name="read_text">글자 읽기</string>
+    <string name="text">텍스트</string>
+    <string name="copy">복사</string>
+    <string name="copied">복사됨</string>
+    <string name="share">공유</string>
+    <string name="save_txt">텍스트 파일 저장</string>
+    <string name="read_again">다시 읽기</string>
+    <string name="languages">읽기 언어</string>
+    <string name="languages_help">페이지에 있는 언어만 고른 뒤 다시 읽으세요.</string>
+    <string name="find">본문에서 찾기</string>
+    <string name="not_read">아직 읽지 않았거나 이후 변경되었습니다. 다시 읽기를 누르세요.</string>
+    <string name="no_text">이 페이지에서 글자를 찾지 못했습니다.</string>
+    <string name="read_failed">글자를 읽지 못했습니다.</string>
+    <string name="searchable">검색 가능한 텍스트</string>
+    <string name="sign">서명</string>
+    <string name="ink_navy">남색</string>
+    <string name="ink_black">검정</string>
+    <string name="ink_blue">파랑</string>
+    <string name="ink_red">빨강</string>
+    <string name="draw_signature">서명 그리기</string>
+    <string name="draw_here">손가락으로 여기에 그리세요</string>
+    <string name="clear">지우기</string>
+    <string name="add_text">텍스트 추가</string>
+    <string name="add_date">날짜 추가</string>
+    <string name="add_tick">체크 추가</string>
+    <string name="add_box">상자 추가</string>
+    <string name="saved_signatures">저장한 서명 (눌러서 배치)</string>
+    <string name="signature_n">서명 %1$d</string>
+    <string name="smaller">작게</string>
+    <string name="larger">크게</string>
+    <string name="remove_mark">페이지에서 제거</string>
+    <string name="page_to_sign">서명 중인 페이지. 항목을 끌어 옮기세요.</string>
+    <string name="mark">페이지의 항목</string>
+    <string name="delete_signature_q">저장한 이 서명을 삭제할까요?</string>
+    <string name="qr">QR 코드</string>
+    <string name="scan_code">코드 스캔</string>
+    <string name="make_code">코드 만들기</string>
+    <string name="qr_link">링크</string>
+    <string name="qr_upi">UPI 결제</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">연락처</string>
+    <string name="qr_email">이메일</string>
+    <string name="qr_phone">전화</string>
+    <string name="qr_text">텍스트</string>
+    <string name="insecure">이 링크는 암호화되지 않았습니다(http).</string>
+    <string name="open">열기</string>
+    <string name="save_contact">연락처 저장</string>
+    <string name="wifi_settings">비밀번호 복사 후 Wi-Fi 설정 열기</string>
+    <string name="no_app">이 항목을 열 수 있는 앱이 없습니다.</string>
+    <string name="network">네트워크 이름</string>
+    <string name="password">비밀번호</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">받는 사람 이름</string>
+    <string name="amount">금액</string>
+    <string name="your_code">내 QR 코드</string>
+    <string name="from_picture">사진에서 읽기</string>
+    <string name="no_code">사진에서 코드를 찾지 못했습니다.</string>
+    <string name="history">기록</string>
+    <string name="clear_history">기록 지우기</string>
+    <string name="scan_another">다음 코드 스캔</string>
+    <string name="tools">PDF 도구</string>
+    <string name="tool_read">PDF 읽기</string>
+    <string name="tool_merge">합치기</string>
+    <string name="tool_split">나누기</string>
+    <string name="tool_compress">압축</string>
+    <string name="tool_password">비밀번호</string>
+    <string name="tool_watermark">워터마크</string>
+    <string name="tool_images">PDF를 이미지로</string>
+    <string name="tool_sign">PDF에 서명</string>
+    <string name="ready_files">파일: %1$d</string>
+    <string name="save_all">다운로드에 저장</string>
+    <string name="pdf_failed">이 PDF로는 할 수 없습니다.</string>
+    <string name="wrong_password">비밀번호가 틀렸거나 파일이 손상되었습니다.</string>
+    <string name="choose_pdf">PDF 선택</string>
+    <string name="add_pdfs">PDF 추가</string>
+    <string name="by_ranges">페이지 범위별</string>
+    <string name="every_n">몇 페이지마다</string>
+    <string name="pages_each">파일당 페이지 수</string>
+    <string name="ranges_hint">범위 (예: 1-3, 5)</string>
+    <string name="watermark_text">워터마크 글자</string>
+    <string name="diagonal">대각선</string>
+    <string name="tiled">반복</string>
+    <string name="first_only">첫 페이지만</string>
+    <string name="size_percent">크기: %1$d%%%</string>
+    <string name="opacity_percent">불투명도: %1$d%%%</string>
+    <string name="sign_help">서명을 고른 뒤 넣을 위치를 누르세요.</string>
+    <string name="previous">이전</string>
+    <string name="next">다음</string>
+    <string name="compress_help">현재 %1$d KB. 페이지가 이미지가 되어 글자를 선택할 수 없게 됩니다.</string>
+    <string name="c_high">고화질</string>
+    <string name="c_medium">중간</string>
+    <string name="c_small">가장 작게</string>
+    <string name="new_size">새 크기: %1$d KB</string>
+    <string name="new_password">새 비밀번호</string>
+    <string name="restrict">편집 차단</string>
+    <string name="add_password">비밀번호 설정</string>
+    <string name="remove_password">비밀번호 해제</string>
+    <string name="to_library">라이브러리에 페이지 추가</string>
+    <string name="image_to_text">이미지에서 글자</string>
+    <string name="widget_actions">빠른 작업</string>
+    <string name="widget_favourites">자주 쓰는 도구</string>
+    <string name="widget_recent">최근 문서</string>
+    <string name="settings">설정</string>
+    <string name="help">도움말</string>
+    <string name="close">닫기</string>
+    <string name="follow_system">시스템 따르기</string>
+    <string name="theme">테마</string>
+    <string name="light">밝게</string>
+    <string name="dark">어둡게</string>
+    <string name="black">완전한 검정</string>
+    <string name="app_language">앱 언어</string>
+    <string name="scanning">스캔</string>
+    <string name="storage">저장 공간</string>
+    <string name="storage_use">사진: %1$d MB · 임시 파일: %2$d MB</string>
+    <string name="clear_cache">임시 파일 지우기</string>
+    <string name="erase">모든 데이터 삭제</string>
+    <string name="erase_q">이 휴대전화의 모든 문서, 폴더, 서명, 코드를 삭제할까요? 되돌릴 수 없습니다.</string>
+    <string name="about">정보</string>
+    <string name="version">버전 %1$s</string>
+    <string name="about_text">Paperkite는 휴대전화 안에서 문서를 스캔하고 읽고 정리합니다. 인터넷 권한이 없어 어디에도 전송하지 않습니다.</string>
+    <string name="licences">Paperkite는 Apache-2.0 라이선스입니다. AndroidX와 Jetpack Compose, Tesseract4Android와 Tesseract, PdfBox-Android, ZXing(모두 Apache-2.0), 그리고 자체 허용 라이선스의 Leptonica와 Bouncy Castle을 사용합니다.</string>
+    <string name="search_help">도움말 검색</string>
+    <string name="welcome_title">Kit를 소개합니다</string>
+    <string name="welcome_text">페이지를 스캔하고 글자를 읽고 서명해 PDF를 만드세요. 모든 것이 이 휴대전화에 남습니다.</string>
+    <string name="welcome_language">사용할 언어</string>
+    <string name="welcome_language_text">나중에 설정에서 바꿀 수 있습니다.</string>
+    <string name="welcome_camera">카메라</string>
+    <string name="skip">건너뛰기</string>
+    <string name="shared_where">이미지: %1$d개. 어디에 넣을까요?</string>
+    <string name="new_document">새 문서</string>
+    <string-array name="tips">
+        <item>종이보다 어두운 바닥에 페이지를 놓으세요.</item>
+        <item>옆에서 드는 자연광이 플래시보다 그림자가 적습니다.</item>
+        <item>문서의 글자를 읽어 두면 나중에 어떤 단어로도 찾을 수 있습니다.</item>
+        <item>태그는 폴더를 넘나듭니다. 한 문서에 여러 개를 달 수 있습니다.</item>
+        <item>카드는 신분증 모드로 앞뒤를 실제 크기로 인쇄하세요.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>페이지 스캔</item>
+        <item>카드와 책</item>
+        <item>페이지 고치기</item>
+        <item>글자와 검색</item>
+        <item>서명</item>
+        <item>PDF 도구</item>
+        <item>QR 코드</item>
+        <item>삭제한 문서</item>
+        <item>파일과 개인정보</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>스캔을 누르고 페이지 위에 휴대전화를 들고 윤곽선을 기다리세요. 자동이 켜져 있으면 가만히 있을 때 촬영되고, 아니면 촬영을 누르세요. 모든 페이지를 찍었으면 완료를 누르세요.</item>
+        <item>신분증 모드는 앞뒤를 찍어 한 장에 실제 크기로 인쇄할 수 있습니다. 책 모드는 펼친 두 페이지 사진을 둘로 나눕니다.</item>
+        <item>페이지를 열어 자르고 돌리거나 모양을 바꾸세요. 원본 사진은 남아 있어 언제든 바꿀 수 있습니다.</item>
+        <item>문서에서 글자 읽기를 누르면 라이브러리 검색이 안의 단어를 찾고 PDF도 검색 가능해집니다. 페이지에 있는 언어만 고르세요. 믿기 전에 읽은 내용을 확인하세요.</item>
+        <item>페이지를 열고 서명을 누르세요. 한 번 그린 서명은 어느 페이지에나 놓을 수 있습니다. 그린 서명은 그림이며 인증서 기반 전자서명이 아닙니다.</item>
+        <item>PDF를 읽고, 합치고, 나누고, 압축하고, 잠그고, 워터마크를 넣고, 이미지로 바꾸거나 서명하세요. 원본 파일은 바뀌지 않습니다. 잊은 비밀번호는 복구할 수 없습니다.</item>
+        <item>카메라로 스캔하거나 사진에서 코드를 읽으세요. 특히 결제는 열기 전에 내용을 확인하세요. 코드를 직접 만들 수도 있습니다.</item>
+        <item>삭제한 문서는 최근 삭제 항목에 30일 동안 남습니다. 설정의 모든 데이터 삭제는 되돌릴 수 없습니다.</item>
+        <item>앱에는 인터넷 권한이 없습니다. 파일은 공유할 때만 휴대전화를 벗어납니다. 앱을 삭제하면 문서도 사라지니 필요한 것은 먼저 내보내세요.</item>
+    </string-array>
+    <string name="select">선택</string>
+    <string name="merge_n">%1$d개 합치기</string>
+    <string name="delete_n">%1$d개 삭제</string>
+    <string name="delete_n_q">문서 %1$d개를 최근 삭제 항목으로 옮길까요?</string>
+    <string name="cut_between">%1$d쪽과 %2$d쪽 사이에서 나누기</string>
+    <string name="keep_original">원본 남기기</string>
+    <string name="split_into">%1$d개 문서로 나누기</string>
+    <string name="suggest_name">이름 제안</string>
+    <string name="no_heading">이 문서의 글자에서 제목을 찾지 못했습니다.</string>
+    <string name="delete_tag_q">모든 문서에서 “%1$s” 태그를 삭제할까요?</string>
+    <string name="no_tags">태그는 문서에서 추가하세요.</string>
+    <string name="naming">새 문서 이름</string>
+    <string name="naming_help">{date}, {time}, {datetime}, {year}, {month}, {day}, {weekday}, 번호는 {n}을 사용하세요.</string>
+    <string name="new_template">새 양식</string>
+    <string name="export_folder">폴더 내보내기</string>
+    <string name="one_pdf">PDF 하나로 저장</string>
+    <string name="zip_pdfs">PDF를 ZIP으로 저장</string>
+    <string name="edit_text">글자 편집</string>
+    <string name="preview">미리보기</string>
+</resources>

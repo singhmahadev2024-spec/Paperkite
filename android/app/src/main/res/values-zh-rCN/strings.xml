@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">你的书桌</string>
+    <string name="scan">扫描</string>
+    <string name="import_images">导入图片</string>
+    <string name="empty">还没有文档。扫描一页即可创建第一个。</string>
+    <string name="pages">%1$d 页</string>
+    <string name="back">返回</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="rename">重命名</string>
+    <string name="save">保存</string>
+    <string name="name">名称</string>
+    <string name="delete_doc">彻底删除“%1$s”？</string>
+    <string name="add_pages">添加页面</string>
+    <string name="scan_pages">扫描页面</string>
+    <string name="export_pdf">导出 PDF</string>
+    <string name="page_n">第 %1$d 页</string>
+    <string name="check_crop">检查裁剪</string>
+    <string name="earlier">前移</string>
+    <string name="later">后移</string>
+    <string name="mode_document">文档</string>
+    <string name="mode_id">身份证件</string>
+    <string name="mode_book">书本</string>
+    <string name="card_standard">标准卡片</string>
+    <string name="card_passport">护照页</string>
+    <string name="card_id2">ID-2 卡片</string>
+    <string name="portrait_card">竖版卡片</string>
+    <string name="capture">拍摄</string>
+    <string name="auto">自动</string>
+    <string name="grid">网格</string>
+    <string name="torch">手电筒</string>
+    <string name="import_short">导入</string>
+    <string name="retake">重拍</string>
+    <string name="remove">移除</string>
+    <string name="done_pages">完成（%1$d）</string>
+    <string name="discard">放弃本次扫描的页面？</string>
+    <string name="discard_yes">丢弃</string>
+    <string name="front">正面</string>
+    <string name="back_side">背面</string>
+    <string name="facing">左右两页</string>
+    <string name="both_done">正反面均已拍摄。点“完成”。</string>
+    <string name="too_dark">太暗了。请补光或打开手电筒。</string>
+    <string name="glare">卡片反光。稍微倾斜一下。</string>
+    <string name="darker">请把页面放在颜色更深的表面上。</string>
+    <string name="steady">拿稳或靠近一些。</string>
+    <string name="ready_tap">已就绪。点“拍摄”。</string>
+    <string name="hold">拿稳…</string>
+    <string name="ready">已就绪。</string>
+    <string name="camera_needed">扫描需要使用相机。您也可以导入照片。</string>
+    <string name="allow_camera">允许使用相机</string>
+    <string name="no_camera">这里没有可用的相机。你可以导入照片。</string>
+    <string name="photo_failed">无法保存该照片。请腾出空间后重试。</string>
+    <string name="import_failed">部分图片无法读取。</string>
+    <string name="working">处理中…</string>
+    <string name="crop">裁剪</string>
+    <string name="detect">检测边缘</string>
+    <string name="rotate_left">向左旋转</string>
+    <string name="rotate_right">向右旋转</string>
+    <string name="reset_crop">重置裁剪</string>
+    <string name="apply_crop">应用裁剪</string>
+    <string name="crop_help">将四角拖到页面边缘。</string>
+    <string name="no_edges">未找到边缘。请拖动四角。</string>
+    <string name="adjust">调整</string>
+    <string name="intensity">强度</string>
+    <string name="brightness">亮度</string>
+    <string name="contrast">对比度</string>
+    <string name="saturation">饱和度</string>
+    <string name="sharpness">锐度</string>
+    <string name="compare">按住对比</string>
+    <string name="reset_adjust">重置调整</string>
+    <string name="apply_all">将效果应用到所有页面</string>
+    <string name="delete_page">删除页面</string>
+    <string name="delete_page_q">删除此页？</string>
+    <string name="f_original">原图</string>
+    <string name="f_auto">自动</string>
+    <string name="f_magic">魔法增色</string>
+    <string name="f_natural">自然</string>
+    <string name="f_grayscale">灰度</string>
+    <string name="f_bw">黑白</string>
+    <string name="f_whiteboard">白板</string>
+    <string name="f_faded">淡字增强</string>
+    <string name="f_vivid">鲜艳</string>
+    <string name="f_screen">屏幕</string>
+    <string name="page_size">纸张大小</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">适应图片</string>
+    <string name="orientation">方向</string>
+    <string name="o_auto">自动</string>
+    <string name="o_portrait">纵向</string>
+    <string name="o_landscape">横向</string>
+    <string name="two_per_sheet">每张纸两页</string>
+    <string name="book_layout">书籍版式</string>
+    <string name="margin">页边距：%1$d pt</string>
+    <string name="numbers">页码</string>
+    <string name="real_size">正反面按实际尺寸排在一张 A4 纸上</string>
+    <string name="save_pdf">保存 PDF</string>
+    <string name="share_pdf">分享 PDF</string>
+    <string name="save_zip">保存图片 ZIP</string>
+    <string name="saved_downloads">已保存到“下载”</string>
+    <string name="export_failed">导出失败。请减少页数后重试。</string>
+    <string name="scan_name">扫描</string>
+    <string name="new_folder">新建文件夹</string>
+    <string name="trash">最近删除</string>
+    <string name="delete_folder">删除文件夹</string>
+    <string name="delete_folder_q">删除文件夹“%1$s”？其中的文档会保留。</string>
+    <string name="search">搜索名称、标签和文字</string>
+    <string name="sort_updated">最新创建</string>
+    <string name="sort_name">名称</string>
+    <string name="sort_pages">页数最多</string>
+    <string name="no_results">没有匹配项。</string>
+    <string name="nothing_here">这里什么都没有。</string>
+    <string name="empty_trash">清空“最近删除”</string>
+    <string name="empty_trash_q">永久删除 %1$d 个文档？</string>
+    <string name="days_left">剩余天数：%1$d</string>
+    <string name="restore">恢复</string>
+    <string name="delete_forever">彻底删除</string>
+    <string name="to_trash_q">将“%1$s”移至“最近删除”？</string>
+    <string name="move">移动</string>
+    <string name="no_folder">不放入文件夹</string>
+    <string name="tags">标签</string>
+    <string name="new_tag">新标签</string>
+    <string name="add_tag">添加标签</string>
+    <string name="done">完成</string>
+    <string name="read_text">识别文字</string>
+    <string name="text">文字</string>
+    <string name="copy">复制</string>
+    <string name="copied">已复制</string>
+    <string name="share">分享</string>
+    <string name="save_txt">保存文本文件</string>
+    <string name="read_again">重新识别</string>
+    <string name="languages">识别语言</string>
+    <string name="languages_help">只选择页面上的语言，然后重新识别。</string>
+    <string name="find">在文字中查找</string>
+    <string name="not_read">尚未识别或已更改。点按“重新识别”。</string>
+    <string name="no_text">此页未发现文字。</string>
+    <string name="read_failed">无法识别文字。</string>
+    <string name="searchable">可搜索文字</string>
+    <string name="sign">签名</string>
+    <string name="ink_navy">藏青</string>
+    <string name="ink_black">黑色</string>
+    <string name="ink_blue">蓝色</string>
+    <string name="ink_red">红色</string>
+    <string name="draw_signature">手写签名</string>
+    <string name="draw_here">用手指在此书写</string>
+    <string name="clear">清除</string>
+    <string name="add_text">添加文字</string>
+    <string name="add_date">添加日期</string>
+    <string name="add_tick">添加对勾</string>
+    <string name="add_box">添加方框</string>
+    <string name="saved_signatures">已保存的签名（点按放置）</string>
+    <string name="signature_n">签名 %1$d</string>
+    <string name="smaller">缩小</string>
+    <string name="larger">放大</string>
+    <string name="remove_mark">从页面移除</string>
+    <string name="page_to_sign">正在签署的页面。拖动项目即可移动。</string>
+    <string name="mark">页面上的项目</string>
+    <string name="delete_signature_q">删除这个已保存的签名？</string>
+    <string name="qr">二维码</string>
+    <string name="scan_code">扫描二维码</string>
+    <string name="make_code">生成二维码</string>
+    <string name="qr_link">链接</string>
+    <string name="qr_upi">UPI 付款</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">联系人</string>
+    <string name="qr_email">电子邮件</string>
+    <string name="qr_phone">电话</string>
+    <string name="qr_text">文字</string>
+    <string name="insecure">此链接未加密（http）。</string>
+    <string name="open">打开</string>
+    <string name="save_contact">保存联系人</string>
+    <string name="wifi_settings">复制密码并打开 Wi-Fi 设置</string>
+    <string name="no_app">没有应用可以打开它。</string>
+    <string name="network">网络名称</string>
+    <string name="password">密码</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">收款人姓名</string>
+    <string name="amount">金额</string>
+    <string name="your_code">你的二维码</string>
+    <string name="from_picture">从图片识别</string>
+    <string name="no_code">图片中未发现二维码。</string>
+    <string name="history">历史</string>
+    <string name="clear_history">清空历史</string>
+    <string name="scan_another">继续扫下一个</string>
+    <string name="tools">PDF 工具</string>
+    <string name="tool_read">阅读 PDF</string>
+    <string name="tool_merge">合并</string>
+    <string name="tool_split">拆分</string>
+    <string name="tool_compress">压缩</string>
+    <string name="tool_password">密码</string>
+    <string name="tool_watermark">水印</string>
+    <string name="tool_images">PDF 转图片</string>
+    <string name="tool_sign">签署 PDF</string>
+    <string name="ready_files">文件：%1$d</string>
+    <string name="save_all">保存到“下载”</string>
+    <string name="pdf_failed">无法对此 PDF 执行该操作。</string>
+    <string name="wrong_password">密码错误或文件已损坏。</string>
+    <string name="choose_pdf">选择 PDF</string>
+    <string name="add_pdfs">添加 PDF</string>
+    <string name="by_ranges">按页码范围</string>
+    <string name="every_n">每隔若干页</string>
+    <string name="pages_each">每个文件的页数</string>
+    <string name="ranges_hint">范围，例如 1-3, 5</string>
+    <string name="watermark_text">水印文字</string>
+    <string name="diagonal">斜向</string>
+    <string name="tiled">平铺</string>
+    <string name="first_only">仅第一页</string>
+    <string name="size_percent">大小：%1$d%%%</string>
+    <string name="opacity_percent">不透明度：%1$d%%%</string>
+    <string name="sign_help">选择签名，然后点按页面上要放置的位置。</string>
+    <string name="previous">上一页</string>
+    <string name="next">下一步</string>
+    <string name="compress_help">当前 %1$d KB。页面将变为图片，文字将无法再选择。</string>
+    <string name="c_high">高质量</string>
+    <string name="c_medium">中等</string>
+    <string name="c_small">最小</string>
+    <string name="new_size">新大小：%1$d KB</string>
+    <string name="new_password">新密码</string>
+    <string name="restrict">禁止编辑</string>
+    <string name="add_password">添加密码</string>
+    <string name="remove_password">移除密码</string>
+    <string name="to_library">将页面添加到文档库</string>
+    <string name="image_to_text">图片转文字</string>
+    <string name="widget_actions">快捷操作</string>
+    <string name="widget_favourites">常用工具</string>
+    <string name="widget_recent">最近文档</string>
+    <string name="settings">设置</string>
+    <string name="help">帮助</string>
+    <string name="close">关闭</string>
+    <string name="follow_system">跟随系统</string>
+    <string name="theme">主题</string>
+    <string name="light">浅色</string>
+    <string name="dark">深色</string>
+    <string name="black">纯黑</string>
+    <string name="app_language">应用语言</string>
+    <string name="scanning">扫描</string>
+    <string name="storage">存储</string>
+    <string name="storage_use">照片：%1$d MB · 临时文件：%2$d MB</string>
+    <string name="clear_cache">清除临时文件</string>
+    <string name="erase">清除所有数据</string>
+    <string name="erase_q">删除此手机上的所有文档、文件夹、签名和二维码？此操作无法撤销。</string>
+    <string name="about">关于</string>
+    <string name="version">版本 %1$s</string>
+    <string name="about_text">Paperkite 在手机上扫描、识别和整理文档。它没有联网权限，不会向任何地方发送内容。</string>
+    <string name="licences">Paperkite 采用 Apache-2.0 许可。使用了 AndroidX 和 Jetpack Compose、Tesseract4Android 和 Tesseract、PdfBox-Android、ZXing（均为 Apache-2.0），以及采用各自宽松许可的 Leptonica 和 Bouncy Castle。</string>
+    <string name="search_help">搜索帮助</string>
+    <string name="welcome_title">认识一下 Kit</string>
+    <string name="welcome_text">扫描页面、识别文字、签名并生成 PDF。一切都保留在这部手机上。</string>
+    <string name="welcome_language">你的语言</string>
+    <string name="welcome_language_text">以后可在设置中更改。</string>
+    <string name="welcome_camera">相机</string>
+    <string name="skip">跳过</string>
+    <string name="shared_where">图片：%1$d 张。放到哪里？</string>
+    <string name="new_document">新文档</string>
+    <string-array name="tips">
+        <item>将页面放在比纸张颜色更深的表面上。</item>
+        <item>侧面照来的日光比闪光灯阴影更少。</item>
+        <item>识别文档文字后，可用其中任意词语找到它。</item>
+        <item>标签可跨文件夹使用：一个文档可以有多个。</item>
+        <item>卡片请使用证件模式，按实际尺寸打印正反面。</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>扫描页面</item>
+        <item>卡片和书籍</item>
+        <item>修改页面</item>
+        <item>文字与搜索</item>
+        <item>签名</item>
+        <item>PDF 工具</item>
+        <item>二维码</item>
+        <item>已删除的文档</item>
+        <item>您的文件和隐私</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>点按“扫描”，将手机举在页面上方，等待出现轮廓。开启自动后，手机稳定时即拍照；否则点按“拍摄”。拍完所有页面后点按“完成”。</item>
+        <item>证件模式拍摄正反面，并可按实际尺寸打印在一张纸上。书籍模式将对开两页的照片分成两页。</item>
+        <item>打开页面即可裁剪、旋转或更改外观。原始照片会保留，随时可以改回。</item>
+        <item>在文档上点按“识别文字”。之后文档库搜索能找到其中的词语，PDF 也可搜索。只选择页面上有的语言。使用前请核对识别结果。</item>
+        <item>打开页面并点按“签名”。签名写一次即可放到任意页面。手写签名只是图片，并非基于证书的数字签名。</item>
+        <item>阅读、合并、拆分、压缩、加锁、加水印、转为图片或签署 PDF。原始文件不会被修改。忘记的密码无法找回。</item>
+        <item>用相机扫描或从图片识别二维码。打开前请先查看内容，付款时尤其要注意。也可以生成自己的二维码。</item>
+        <item>删除的文档在“最近删除”中保留 30 天。在设置中清除所有数据无法撤销。</item>
+        <item>本应用没有联网权限。只有您分享时文件才会离开手机。卸载应用会删除文档，请先导出需要的内容。</item>
+    </string-array>
+    <string name="select">选择</string>
+    <string name="merge_n">合并 %1$d 项</string>
+    <string name="delete_n">删除 %1$d 项</string>
+    <string name="delete_n_q">将 %1$d 个文档移至“最近删除”？</string>
+    <string name="cut_between">在第 %1$d 页和第 %2$d 页之间拆分</string>
+    <string name="keep_original">保留原文档</string>
+    <string name="split_into">拆分为 %1$d 个文档</string>
+    <string name="suggest_name">推荐名称</string>
+    <string name="no_heading">此文档文字中未找到标题。</string>
+    <string name="delete_tag_q">从所有文档中删除标签“%1$s”？</string>
+    <string name="no_tags">请在文档中添加标签。</string>
+    <string name="naming">新文档名称</string>
+    <string name="naming_help">可用 {date}、{time}、{datetime}、{year}、{month}、{day}、{weekday}，编号用 {n}。</string>
+    <string name="new_template">新模板</string>
+    <string name="export_folder">导出文件夹</string>
+    <string name="one_pdf">保存为一个 PDF</string>
+    <string name="zip_pdfs">保存 PDF 的 ZIP 包</string>
+    <string name="edit_text">编辑文字</string>
+    <string name="preview">预览</string>
+</resources>

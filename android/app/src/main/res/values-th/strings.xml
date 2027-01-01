@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">โต๊ะของคุณ</string>
+    <string name="scan">สแกน</string>
+    <string name="import_images">นำเข้ารูปภาพ</string>
+    <string name="empty">ยังไม่มีเอกสาร สแกนหนึ่งหน้าเพื่อสร้างเอกสารแรก</string>
+    <string name="pages">%1$d หน้า</string>
+    <string name="back">กลับ</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="delete">ลบ</string>
+    <string name="rename">เปลี่ยนชื่อ</string>
+    <string name="save">บันทึก</string>
+    <string name="name">ชื่อ</string>
+    <string name="delete_doc">ลบ \"%1$s\" ถาวรหรือไม่</string>
+    <string name="add_pages">เพิ่มหน้า</string>
+    <string name="scan_pages">สแกนหน้า</string>
+    <string name="export_pdf">ส่งออก PDF</string>
+    <string name="page_n">หน้า %1$d</string>
+    <string name="check_crop">ตรวจการครอบตัด</string>
+    <string name="earlier">เลื่อนไปก่อนหน้า</string>
+    <string name="later">เลื่อนไปถัดไป</string>
+    <string name="mode_document">ตัวเอกสาร</string>
+    <string name="mode_id">บัตรประจำตัว</string>
+    <string name="mode_book">หนังสือ</string>
+    <string name="card_standard">บัตรมาตรฐาน</string>
+    <string name="card_passport">หน้าหนังสือเดินทาง</string>
+    <string name="card_id2">บัตร ID-2</string>
+    <string name="portrait_card">บัตรแนวตั้ง</string>
+    <string name="capture">ถ่าย</string>
+    <string name="auto">อัตโนมัติ</string>
+    <string name="grid">เส้นตาราง</string>
+    <string name="torch">ไฟฉาย</string>
+    <string name="import_short">นำเข้า</string>
+    <string name="retake">ถ่ายใหม่</string>
+    <string name="remove">เอาออก</string>
+    <string name="done_pages">เสร็จ (%1$d)</string>
+    <string name="discard">ทิ้งหน้าของการสแกนนี้หรือไม่</string>
+    <string name="discard_yes">ทิ้ง</string>
+    <string name="front">ด้านหน้า</string>
+    <string name="back_side">ด้านหลัง</string>
+    <string name="facing">หน้าคู่ที่เปิดอยู่</string>
+    <string name="both_done">ถ่ายครบสองด้านแล้ว แตะเสร็จ</string>
+    <string name="too_dark">มืดเกินไป เพิ่มแสงหรือใช้ไฟฉาย</string>
+    <string name="glare">บัตรสะท้อนแสง เอียงเล็กน้อย</string>
+    <string name="darker">วางหน้าบนพื้นที่สีเข้มกว่านี้</string>
+    <string name="steady">ถือนิ่ง ๆ หรือเข้าใกล้ขึ้น</string>
+    <string name="ready_tap">พร้อมแล้ว แตะถ่าย</string>
+    <string name="hold">ถือนิ่ง ๆ…</string>
+    <string name="ready">พร้อม</string>
+    <string name="camera_needed">Paperkite ต้องใช้กล้องเพื่อสแกน คุณนำเข้ารูปภาพแทนได้</string>
+    <string name="allow_camera">อนุญาตกล้อง</string>
+    <string name="no_camera">ที่นี่ไม่มีกล้อง นำเข้ารูปถ่ายได้</string>
+    <string name="photo_failed">บันทึกรูปนั้นไม่ได้ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
+    <string name="import_failed">อ่านรูปภาพบางรูปไม่ได้</string>
+    <string name="working">กำลังประมวลผล…</string>
+    <string name="crop">ครอบตัด</string>
+    <string name="detect">ตรวจหาขอบ</string>
+    <string name="rotate_left">หมุนซ้าย</string>
+    <string name="rotate_right">หมุนขวา</string>
+    <string name="reset_crop">รีเซ็ตการครอบตัด</string>
+    <string name="apply_crop">ใช้การครอบตัด</string>
+    <string name="crop_help">ลากมุมไปที่ขอบของหน้า</string>
+    <string name="no_edges">ไม่พบขอบ ลากมุมเอง</string>
+    <string name="adjust">ปรับแต่ง</string>
+    <string name="intensity">ความเข้ม</string>
+    <string name="brightness">ความสว่าง</string>
+    <string name="contrast">คอนทราสต์</string>
+    <string name="saturation">ความอิ่มสี</string>
+    <string name="sharpness">ความคมชัด</string>
+    <string name="compare">กดค้างเพื่อเปรียบเทียบ</string>
+    <string name="reset_adjust">รีเซ็ตการปรับ</string>
+    <string name="apply_all">ใช้ลักษณะนี้กับทุกหน้า</string>
+    <string name="delete_page">ลบหน้า</string>
+    <string name="delete_page_q">ลบหน้านี้หรือไม่</string>
+    <string name="f_original">ต้นฉบับ</string>
+    <string name="f_auto">อัตโนมัติ</string>
+    <string name="f_magic">สีมหัศจรรย์</string>
+    <string name="f_natural">ธรรมชาติ</string>
+    <string name="f_grayscale">ระดับสีเทา</string>
+    <string name="f_bw">ขาวดำ</string>
+    <string name="f_whiteboard">ไวท์บอร์ด</string>
+    <string name="f_faded">ข้อความจาง</string>
+    <string name="f_vivid">สีสด</string>
+    <string name="f_screen">หน้าจอ</string>
+    <string name="page_size">ขนาดกระดาษ</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">พอดีกับรูปภาพ</string>
+    <string name="orientation">การวางแนว</string>
+    <string name="o_auto">อัตโนมัติ</string>
+    <string name="o_portrait">แนวตั้ง</string>
+    <string name="o_landscape">แนวนอน</string>
+    <string name="two_per_sheet">สองหน้าต่อแผ่น</string>
+    <string name="book_layout">เลย์เอาต์หนังสือ</string>
+    <string name="margin">ขอบกระดาษ: %1$d pt</string>
+    <string name="numbers">เลขหน้า</string>
+    <string name="real_size">หน้าหลังบน A4 แผ่นเดียวตามขนาดจริง</string>
+    <string name="save_pdf">บันทึก PDF</string>
+    <string name="share_pdf">แชร์ PDF</string>
+    <string name="save_zip">บันทึก ZIP ของรูป</string>
+    <string name="saved_downloads">บันทึกไว้ในดาวน์โหลดแล้ว</string>
+    <string name="export_failed">ส่งออกไม่ได้ ลองใช้จำนวนหน้าน้อยลง</string>
+    <string name="scan_name">สแกน</string>
+    <string name="new_folder">โฟลเดอร์ใหม่</string>
+    <string name="trash">เพิ่งลบ</string>
+    <string name="delete_folder">ลบโฟลเดอร์</string>
+    <string name="delete_folder_q">ลบโฟลเดอร์ \"%1$s\" หรือไม่ เอกสารข้างในยังอยู่</string>
+    <string name="search">ค้นหาชื่อ แท็ก และข้อความ</string>
+    <string name="sort_updated">ใหม่สุด</string>
+    <string name="sort_name">ชื่อ</string>
+    <string name="sort_pages">จำนวนหน้ามากสุด</string>
+    <string name="no_results">ไม่พบรายการที่ตรงกัน</string>
+    <string name="nothing_here">ไม่มีอะไรที่นี่</string>
+    <string name="empty_trash">ล้างเพิ่งลบ</string>
+    <string name="empty_trash_q">ลบ %1$d เอกสารอย่างถาวรหรือไม่</string>
+    <string name="days_left">เหลืออีก %1$d วัน</string>
+    <string name="restore">กู้คืน</string>
+    <string name="delete_forever">ลบถาวร</string>
+    <string name="to_trash_q">ย้าย “%1$s” ไปที่ลบล่าสุดหรือไม่</string>
+    <string name="move">ย้าย</string>
+    <string name="no_folder">ไม่อยู่ในโฟลเดอร์</string>
+    <string name="tags">แท็ก</string>
+    <string name="new_tag">แท็กใหม่</string>
+    <string name="add_tag">เพิ่มแท็ก</string>
+    <string name="done">เสร็จ</string>
+    <string name="read_text">อ่านข้อความ</string>
+    <string name="text">ข้อความ</string>
+    <string name="copy">คัดลอก</string>
+    <string name="copied">คัดลอกแล้ว</string>
+    <string name="share">แชร์</string>
+    <string name="save_txt">บันทึกเป็นไฟล์ข้อความ</string>
+    <string name="read_again">อ่านอีกครั้ง</string>
+    <string name="languages">ภาษาที่อ่าน</string>
+    <string name="languages_help">เลือกเฉพาะภาษาที่อยู่บนหน้า แล้วอ่านอีกครั้ง</string>
+    <string name="find">ค้นหาในข้อความ</string>
+    <string name="not_read">ยังไม่ได้อ่าน หรือมีการเปลี่ยนแปลง แตะอ่านอีกครั้ง</string>
+    <string name="no_text">ไม่พบข้อความในหน้านี้</string>
+    <string name="read_failed">อ่านข้อความไม่ได้</string>
+    <string name="searchable">ข้อความค้นหาได้</string>
+    <string name="sign">ลงลายเซ็น</string>
+    <string name="ink_navy">สีกรมท่า</string>
+    <string name="ink_black">สีดำ</string>
+    <string name="ink_blue">สีน้ำเงิน</string>
+    <string name="ink_red">สีแดง</string>
+    <string name="draw_signature">วาดลายเซ็น</string>
+    <string name="draw_here">ใช้นิ้ววาดที่นี่</string>
+    <string name="clear">ล้าง</string>
+    <string name="add_text">เพิ่มข้อความ</string>
+    <string name="add_date">เพิ่มวันที่</string>
+    <string name="add_tick">เพิ่มเครื่องหมายถูก</string>
+    <string name="add_box">เพิ่มกล่อง</string>
+    <string name="saved_signatures">ลายเซ็นที่บันทึกไว้ (แตะเพื่อวาง)</string>
+    <string name="signature_n">ลายเซ็น %1$d</string>
+    <string name="smaller">เล็กลง</string>
+    <string name="larger">ใหญ่ขึ้น</string>
+    <string name="remove_mark">เอาออกจากหน้า</string>
+    <string name="page_to_sign">หน้าที่กำลังลงนาม ลากรายการเพื่อย้าย</string>
+    <string name="mark">รายการบนหน้า</string>
+    <string name="delete_signature_q">ลบลายเซ็นที่บันทึกนี้หรือไม่</string>
+    <string name="qr">คิวอาร์โค้ด</string>
+    <string name="scan_code">สแกนโค้ด</string>
+    <string name="make_code">สร้างโค้ด</string>
+    <string name="qr_link">ลิงก์</string>
+    <string name="qr_upi">การจ่ายเงิน UPI</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">ผู้ติดต่อ</string>
+    <string name="qr_email">อีเมล</string>
+    <string name="qr_phone">โทรศัพท์</string>
+    <string name="qr_text">ข้อความ</string>
+    <string name="insecure">ลิงก์นี้ไม่ได้เข้ารหัส (http)</string>
+    <string name="open">เปิด</string>
+    <string name="save_contact">บันทึกผู้ติดต่อ</string>
+    <string name="wifi_settings">คัดลอกรหัสผ่านและเปิดการตั้งค่า Wi-Fi</string>
+    <string name="no_app">ไม่มีแอปที่เปิดสิ่งนี้ได้</string>
+    <string name="network">ชื่อเครือข่าย</string>
+    <string name="password">รหัสผ่าน</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">ชื่อผู้รับ</string>
+    <string name="amount">จำนวนเงิน</string>
+    <string name="your_code">คิวอาร์โค้ดของคุณ</string>
+    <string name="from_picture">อ่านจากรูปภาพ</string>
+    <string name="no_code">ไม่พบโค้ดในรูปภาพนั้น</string>
+    <string name="history">ประวัติ</string>
+    <string name="clear_history">ล้างประวัติ</string>
+    <string name="scan_another">สแกนอันถัดไป</string>
+    <string name="tools">เครื่องมือ PDF</string>
+    <string name="tool_read">อ่าน PDF</string>
+    <string name="tool_merge">รวมไฟล์</string>
+    <string name="tool_split">แยก</string>
+    <string name="tool_compress">บีบอัด</string>
+    <string name="tool_password">รหัสผ่าน</string>
+    <string name="tool_watermark">ลายน้ำ</string>
+    <string name="tool_images">PDF เป็นรูป</string>
+    <string name="tool_sign">ลงนาม PDF</string>
+    <string name="ready_files">ไฟล์: %1$d</string>
+    <string name="save_all">บันทึกในดาวน์โหลด</string>
+    <string name="pdf_failed">ทำสิ่งนั้นกับ PDF นี้ไม่ได้</string>
+    <string name="wrong_password">รหัสผ่านผิดหรือไฟล์เสียหาย</string>
+    <string name="choose_pdf">เลือก PDF</string>
+    <string name="add_pdfs">เพิ่ม PDF</string>
+    <string name="by_ranges">ตามช่วงหน้า</string>
+    <string name="every_n">ทุกๆ กี่หน้า</string>
+    <string name="pages_each">จำนวนหน้าต่อไฟล์</string>
+    <string name="ranges_hint">ช่วง เช่น 1-3, 5</string>
+    <string name="watermark_text">ข้อความลายน้ำ</string>
+    <string name="diagonal">แนวทแยง</string>
+    <string name="tiled">แบบซ้ำ</string>
+    <string name="first_only">เฉพาะหน้าแรก</string>
+    <string name="size_percent">ขนาด: %1$d%%%</string>
+    <string name="opacity_percent">ความทึบ: %1$d%%%</string>
+    <string name="sign_help">เลือกลายเซ็น แล้วแตะตำแหน่งบนหน้า</string>
+    <string name="previous">ก่อนหน้า</string>
+    <string name="next">ถัดไป</string>
+    <string name="compress_help">ตอนนี้ %1$d KB หน้าจะกลายเป็นรูปภาพ จึงเลือกข้อความไม่ได้อีก</string>
+    <string name="c_high">คุณภาพสูง</string>
+    <string name="c_medium">ปานกลาง</string>
+    <string name="c_small">เล็กที่สุด</string>
+    <string name="new_size">ขนาดใหม่: %1$d KB</string>
+    <string name="new_password">รหัสผ่านใหม่</string>
+    <string name="restrict">ห้ามแก้ไข</string>
+    <string name="add_password">ตั้งรหัสผ่าน</string>
+    <string name="remove_password">เอารหัสผ่านออก</string>
+    <string name="to_library">เพิ่มหน้าเข้าคลัง</string>
+    <string name="image_to_text">รูปเป็นข้อความ</string>
+    <string name="widget_actions">ทางลัด</string>
+    <string name="widget_favourites">เครื่องมือโปรด</string>
+    <string name="widget_recent">เอกสารล่าสุด</string>
+    <string name="settings">ตั้งค่า</string>
+    <string name="help">ช่วยเหลือ</string>
+    <string name="close">ปิด</string>
+    <string name="follow_system">ใช้ตามระบบ</string>
+    <string name="theme">ธีม</string>
+    <string name="light">สว่าง</string>
+    <string name="dark">มืด</string>
+    <string name="black">ดำสนิท</string>
+    <string name="app_language">ภาษาของแอป</string>
+    <string name="scanning">การสแกน</string>
+    <string name="storage">พื้นที่จัดเก็บ</string>
+    <string name="storage_use">รูปภาพ: %1$d MB · ไฟล์ชั่วคราว: %2$d MB</string>
+    <string name="clear_cache">ล้างไฟล์ชั่วคราว</string>
+    <string name="erase">ลบข้อมูลทั้งหมด</string>
+    <string name="erase_q">ลบเอกสาร โฟลเดอร์ ลายเซ็น และโค้ดทั้งหมดจากโทรศัพท์นี้หรือไม่ ย้อนกลับไม่ได้</string>
+    <string name="about">เกี่ยวกับ</string>
+    <string name="version">เวอร์ชัน %1$s</string>
+    <string name="about_text">Paperkite สแกน อ่าน และจัดระเบียบเอกสารในโทรศัพท์ ไม่มีสิทธิ์อินเทอร์เน็ต จึงไม่ส่งข้อมูลไปที่ใด</string>
+    <string name="licences">Paperkite ใช้สัญญาอนุญาต Apache-2.0 ใช้ AndroidX และ Jetpack Compose, Tesseract4Android และ Tesseract, PdfBox-Android และ ZXing (ทั้งหมด Apache-2.0) รวมถึง Leptonica และ Bouncy Castle ตามสัญญาอนุญาตแบบเปิดของแต่ละตัว</string>
+    <string name="search_help">ค้นหาในส่วนช่วยเหลือ</string>
+    <string name="welcome_title">พบกับ Kit</string>
+    <string name="welcome_text">สแกนหน้า อ่านข้อความ ลงนาม และสร้าง PDF ทุกอย่างอยู่ในโทรศัพท์นี้</string>
+    <string name="welcome_language">ภาษาของคุณ</string>
+    <string name="welcome_language_text">เปลี่ยนภายหลังได้ในการตั้งค่า</string>
+    <string name="welcome_camera">กล้อง</string>
+    <string name="skip">ข้าม</string>
+    <string name="shared_where">รูปภาพ: %1$d จะเก็บไว้ที่ใด</string>
+    <string name="new_document">เอกสารใหม่</string>
+    <string-array name="tips">
+        <item>วางหน้าบนพื้นผิวที่เข้มกว่ากระดาษ</item>
+        <item>แสงแดดจากด้านข้างเกิดเงาน้อยกว่าแฟลช</item>
+        <item>อ่านข้อความในเอกสารไว้ แล้วค้นหาได้ด้วยคำใดก็ได้</item>
+        <item>แท็กใช้ข้ามโฟลเดอร์ได้ เอกสารหนึ่งมีได้หลายแท็ก</item>
+        <item>สำหรับบัตร ใช้โหมดบัตรประจำตัวเพื่อพิมพ์ทั้งสองด้านขนาดจริง</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>การสแกนหน้า</item>
+        <item>บัตรและหนังสือ</item>
+        <item>การแก้ไขหน้า</item>
+        <item>ข้อความและการค้นหา</item>
+        <item>การลงนาม</item>
+        <item>เครื่องมือ PDF</item>
+        <item>คิวอาร์โค้ด</item>
+        <item>เอกสารที่ลบ</item>
+        <item>ไฟล์และความเป็นส่วนตัวของคุณ</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>แตะสแกน ถือโทรศัพท์เหนือหน้าแล้วรอเส้นกรอบ เมื่อเปิดอัตโนมัติ จะถ่ายเมื่อถือนิ่ง มิฉะนั้นแตะถ่าย แตะเสร็จเมื่อได้ครบทุกหน้า</item>
+        <item>โหมดบัตรประจำตัวถ่ายด้านหน้าและหลัง และพิมพ์ลงแผ่นเดียวขนาดจริงได้ โหมดหนังสือแบ่งรูปสองหน้าที่อยู่คู่กันเป็นสองหน้า</item>
+        <item>เปิดหน้าเพื่อครอบตัด หมุน หรือเปลี่ยนลักษณะ รูปต้นฉบับยังเก็บไว้ จึงเปลี่ยนใจได้ทุกเมื่อ</item>
+        <item>แตะอ่านข้อความในเอกสาร จากนั้นการค้นหาในคลังจะพบคำในเอกสาร และ PDF ค้นหาได้ เลือกเฉพาะภาษาที่มีบนหน้า ตรวจสิ่งที่อ่านได้ก่อนนำไปใช้</item>
+        <item>เปิดหน้าแล้วแตะลงนาม วาดลายเซ็นครั้งเดียวแล้ววางบนหน้าใดก็ได้ ลายเซ็นที่วาดเป็นรูปภาพ ไม่ใช่ลายเซ็นดิจิทัลแบบใช้ใบรับรอง</item>
+        <item>อ่าน รวม แยก บีบอัด ล็อก ใส่ลายน้ำ แปลงเป็นรูปภาพ หรือลงนาม PDF ไฟล์ต้นฉบับไม่ถูกแก้ไข รหัสผ่านที่ลืมกู้คืนไม่ได้</item>
+        <item>สแกนด้วยกล้องหรืออ่านโค้ดจากรูปภาพ ดูเนื้อหาก่อนเปิด โดยเฉพาะการชำระเงิน คุณสร้างโค้ดเองได้ด้วย</item>
+        <item>เอกสารที่ลบอยู่ในลบล่าสุด 30 วัน การลบข้อมูลทั้งหมดในการตั้งค่าย้อนกลับไม่ได้</item>
+        <item>แอปไม่มีสิทธิ์อินเทอร์เน็ต ไฟล์ออกจากโทรศัพท์เมื่อคุณแชร์เท่านั้น การลบแอปจะลบเอกสารด้วย จึงควรส่งออกสิ่งที่ต้องการก่อน</item>
+    </string-array>
+    <string name="select">เลือก</string>
+    <string name="merge_n">รวม %1$d</string>
+    <string name="delete_n">ลบ %1$d</string>
+    <string name="delete_n_q">ย้าย %1$d เอกสารไปที่ลบล่าสุดหรือไม่</string>
+    <string name="cut_between">ตัดระหว่างหน้า %1$d และ %2$d</string>
+    <string name="keep_original">เก็บต้นฉบับไว้</string>
+    <string name="split_into">แยกเป็น %1$d เอกสาร</string>
+    <string name="suggest_name">แนะนำชื่อ</string>
+    <string name="no_heading">ไม่พบหัวเรื่องในข้อความของเอกสารนี้</string>
+    <string name="delete_tag_q">ลบแท็ก “%1$s” จากทุกเอกสารหรือไม่</string>
+    <string name="no_tags">เพิ่มแท็กได้จากหน้าเอกสาร</string>
+    <string name="naming">ชื่อเอกสารใหม่</string>
+    <string name="naming_help">ใช้ {date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} หรือ {n} สำหรับเลขลำดับ</string>
+    <string name="new_template">แม่แบบใหม่</string>
+    <string name="export_folder">ส่งออกโฟลเดอร์</string>
+    <string name="one_pdf">บันทึกเป็น PDF เดียว</string>
+    <string name="zip_pdfs">บันทึก ZIP รวม PDF</string>
+    <string name="edit_text">แก้ไขข้อความ</string>
+    <string name="preview">ตัวอย่างก่อนบันทึก</string>
+</resources>
