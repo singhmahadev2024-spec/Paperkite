@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">તમારું ટેબલ</string>
+    <string name="scan">સ્કૅન</string>
+    <string name="import_images">છબીઓ આયાત કરો</string>
+    <string name="empty">હજી કોઈ દસ્તાવેજ નથી. પહેલો બનાવવા એક પાનું સ્કેન કરો.</string>
+    <string name="pages">%1$d પાનું</string>
+    <string name="back">પાછળ</string>
+    <string name="cancel">રદ કરો</string>
+    <string name="delete">કાઢી નાખો</string>
+    <string name="rename">નામ બદલો</string>
+    <string name="save">સાચવો</string>
+    <string name="name">નામ</string>
+    <string name="delete_doc">\"%1$s\" કાયમ માટે કાઢવું છે?</string>
+    <string name="add_pages">પાનાં ઉમેરો</string>
+    <string name="scan_pages">પાનાં સ્કૅન કરો</string>
+    <string name="export_pdf">PDF નિકાસ કરો</string>
+    <string name="page_n">પાનું %1$d</string>
+    <string name="check_crop">ક્રોપ તપાસો</string>
+    <string name="earlier">આગળ ખસેડો</string>
+    <string name="later">પાછળ ખસેડો</string>
+    <string name="mode_document">દસ્તાવેજ</string>
+    <string name="mode_id">ઓળખપત્ર</string>
+    <string name="mode_book">ચોપડી</string>
+    <string name="card_standard">સામાન્ય કાર્ડ</string>
+    <string name="card_passport">પાસપોર્ટનું પાનું</string>
+    <string name="card_id2">ID-2 કાર્ડ</string>
+    <string name="portrait_card">ઊભું કાર્ડ</string>
+    <string name="capture">ફોટો લો</string>
+    <string name="auto">ઑટો</string>
+    <string name="grid">ગ્રિડ</string>
+    <string name="torch">ટૉર્ચ</string>
+    <string name="import_short">આયાત</string>
+    <string name="retake">ફરી લો</string>
+    <string name="remove">દૂર કરો</string>
+    <string name="done_pages">થઈ ગયું (%1$d)</string>
+    <string name="discard">આ સ્કૅનનાં પાનાં રદ કરવાં છે?</string>
+    <string name="discard_yes">કાઢી નાખો</string>
+    <string name="front">આગળની બાજુ</string>
+    <string name="back_side">પાછળની બાજુ</string>
+    <string name="facing">ખુલ્લાં બંને પાનાં</string>
+    <string name="both_done">બંને બાજુ લેવાઈ ગઈ. થઈ ગયું દબાવો.</string>
+    <string name="too_dark">બહુ અંધારું છે. અજવાળું વધારો કે ટૉર્ચ વાપરો.</string>
+    <string name="glare">કાર્ડ પર ચમક છે. થોડું ત્રાંસું કરો.</string>
+    <string name="darker">પાનું વધુ ઘેરી સપાટી પર મૂકો.</string>
+    <string name="steady">સ્થિર પકડો કે નજીક લાવો.</string>
+    <string name="ready_tap">તૈયાર. ફોટો લો દબાવો.</string>
+    <string name="hold">સ્થિર રાખો…</string>
+    <string name="ready">તૈયાર.</string>
+    <string name="camera_needed">સ્કેન કરવા Paperkite ને કૅમેરા જોઈએ. તમે ફોટા ઇમ્પોર્ટ પણ કરી શકો.</string>
+    <string name="allow_camera">કૅમેરાને પરવાનગી આપો</string>
+    <string name="no_camera">અહીં કૅમેરા નથી. તમે ફોટા આયાત કરી શકો.</string>
+    <string name="photo_failed">તે ફોટો સાચવી શકાયો નહીં. જગ્યા ખાલી કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="import_failed">કેટલીક છબીઓ વાંચી શકાઈ નહીં.</string>
+    <string name="working">કામ ચાલુ છે…</string>
+    <string name="crop">ક્રૉપ</string>
+    <string name="detect">કિનારી શોધો</string>
+    <string name="rotate_left">ડાબે ફેરવો</string>
+    <string name="rotate_right">જમણે ફેરવો</string>
+    <string name="reset_crop">ક્રૉપ રીસેટ કરો</string>
+    <string name="apply_crop">ક્રૉપ લાગુ કરો</string>
+    <string name="crop_help">ખૂણા પાનાની ધાર સુધી ખેંચો.</string>
+    <string name="no_edges">કિનારીઓ મળી નહીં. ખૂણા ખેંચો.</string>
+    <string name="adjust">ગોઠવણ</string>
+    <string name="intensity">તીવ્રતા</string>
+    <string name="brightness">ઉજાશ</string>
+    <string name="contrast">કૉન્ટ્રાસ્ટ</string>
+    <string name="saturation">રંગઘેરાશ</string>
+    <string name="sharpness">ધાર</string>
+    <string name="compare">સરખાવવા દબાવી રાખો</string>
+    <string name="reset_adjust">ગોઠવણ રીસેટ કરો</string>
+    <string name="apply_all">આ દેખાવ બધાં પાનાં પર લગાવો</string>
+    <string name="delete_page">પાનું કાઢો</string>
+    <string name="delete_page_q">આ પાનું કાઢવું છે?</string>
+    <string name="f_original">મૂળ</string>
+    <string name="f_auto">ઑટો</string>
+    <string name="f_magic">જાદુઈ રંગ</string>
+    <string name="f_natural">કુદરતી</string>
+    <string name="f_grayscale">રાખોડી</string>
+    <string name="f_bw">કાળું-ધોળું</string>
+    <string name="f_whiteboard">વ્હાઇટબોર્ડ</string>
+    <string name="f_faded">ઝાંખું લખાણ</string>
+    <string name="f_vivid">તેજદાર</string>
+    <string name="f_screen">સ્ક્રીન</string>
+    <string name="page_size">કાગળનું માપ</string>
+    <string name="letter">લેટર</string>
+    <string name="legal">લીગલ</string>
+    <string name="fit">છબીના માપે</string>
+    <string name="orientation">દિશા</string>
+    <string name="o_auto">આપમેળે</string>
+    <string name="o_portrait">ઊભી</string>
+    <string name="o_landscape">આડી</string>
+    <string name="two_per_sheet">દરેક કાગળ પર બે પાનાં</string>
+    <string name="book_layout">પુસ્તક ગોઠવણ</string>
+    <string name="margin">હાંસિયો: %1$d pt</string>
+    <string name="numbers">પાના નંબર</string>
+    <string name="real_size">આગળ-પાછળ એક A4 પાના પર અસલ માપે</string>
+    <string name="save_pdf">PDF સાચવો</string>
+    <string name="share_pdf">PDF શેર કરો</string>
+    <string name="save_zip">છબીઓની ZIP સાચવો</string>
+    <string name="saved_downloads">ડાઉનલોડમાં સેવ થયું</string>
+    <string name="export_failed">એક્સપોર્ટ થઈ શક્યું નહીં. ઓછાં પાનાં અજમાવો.</string>
+    <string name="scan_name">સ્કૅન</string>
+    <string name="new_folder">નવું ફોલ્ડર</string>
+    <string name="trash">તાજેતરમાં કાઢેલાં</string>
+    <string name="delete_folder">ફોલ્ડર કાઢો</string>
+    <string name="delete_folder_q">\"%1$s\" ફોલ્ડર કાઢવું છે? અંદરના દસ્તાવેજ રહેશે.</string>
+    <string name="search">નામ, ટૅગ અને લખાણ શોધો</string>
+    <string name="sort_updated">નવાં પહેલાં</string>
+    <string name="sort_name">નામ</string>
+    <string name="sort_pages">સૌથી વધુ પાનાં</string>
+    <string name="no_results">કંઈ મળ્યું નહીં.</string>
+    <string name="nothing_here">અહીં કંઈ નથી.</string>
+    <string name="empty_trash">તાજેતરમાં કાઢેલાં ખાલી કરો</string>
+    <string name="empty_trash_q">%1$d દસ્તાવેજ કાયમ માટે ડિલીટ કરવા?</string>
+    <string name="days_left">બાકી દિવસ: %1$d</string>
+    <string name="restore">પાછું લાવો</string>
+    <string name="delete_forever">કાયમ માટે કાઢો</string>
+    <string name="to_trash_q">“%1$s” ને તાજેતરમાં ડિલીટ કરેલામાં ખસેડવું?</string>
+    <string name="move">ખસેડો</string>
+    <string name="no_folder">ફોલ્ડર નહીં</string>
+    <string name="tags">ટૅગ</string>
+    <string name="new_tag">નવો ટૅગ</string>
+    <string name="add_tag">ટૅગ ઉમેરો</string>
+    <string name="done">થઈ ગયું</string>
+    <string name="read_text">લખાણ વાંચો</string>
+    <string name="text">લખાણ</string>
+    <string name="copy">કૉપિ</string>
+    <string name="copied">કૉપિ થયું</string>
+    <string name="share">શેર</string>
+    <string name="save_txt">ટેક્સ્ટ ફાઇલ સેવ કરો</string>
+    <string name="read_again">ફરી વાંચો</string>
+    <string name="languages">વાંચવાની ભાષાઓ</string>
+    <string name="languages_help">ફક્ત પાના પરની ભાષાઓ પસંદ કરી ફરી વાંચો.</string>
+    <string name="find">લખાણમાં શોધો</string>
+    <string name="not_read">હજી વાંચ્યું નથી, અથવા પછી બદલાયું છે. ફરી વાંચો દબાવો.</string>
+    <string name="no_text">આ પાના પર લખાણ મળ્યું નહીં.</string>
+    <string name="read_failed">લખાણ વાંચી શકાયું નહીં.</string>
+    <string name="searchable">શોધી શકાય તેવું લખાણ</string>
+    <string name="sign">સહી</string>
+    <string name="ink_navy">ઘેરો વાદળી</string>
+    <string name="ink_black">કાળો</string>
+    <string name="ink_blue">વાદળી</string>
+    <string name="ink_red">લાલ</string>
+    <string name="draw_signature">સહી દોરો</string>
+    <string name="draw_here">અહીં આંગળીથી દોરો</string>
+    <string name="clear">સાફ કરો</string>
+    <string name="add_text">લખાણ ઉમેરો</string>
+    <string name="add_date">તારીખ ઉમેરો</string>
+    <string name="add_tick">ટિક ઉમેરો</string>
+    <string name="add_box">ખાનું ઉમેરો</string>
+    <string name="saved_signatures">સેવ કરેલી સહીઓ (મૂકવા દબાવો)</string>
+    <string name="signature_n">સહી %1$d</string>
+    <string name="smaller">નાનું</string>
+    <string name="larger">મોટું</string>
+    <string name="remove_mark">પાના પરથી હટાવો</string>
+    <string name="page_to_sign">સહી થતું પાનું. ખસેડવા વસ્તુ ખેંચો.</string>
+    <string name="mark">પાના પરની વસ્તુ</string>
+    <string name="delete_signature_q">આ સેવ કરેલી સહી ડિલીટ કરવી?</string>
+    <string name="qr">QR કોડ</string>
+    <string name="scan_code">કોડ સ્કેન કરો</string>
+    <string name="make_code">કોડ બનાવો</string>
+    <string name="qr_link">લિંક</string>
+    <string name="qr_upi">UPI ચુકવણી</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">સંપર્ક</string>
+    <string name="qr_email">ઇમેઇલ</string>
+    <string name="qr_phone">ફોન</string>
+    <string name="qr_text">લખાણ</string>
+    <string name="insecure">આ લિંક એન્ક્રિપ્ટ કરેલી નથી (http).</string>
+    <string name="open">ખોલો</string>
+    <string name="save_contact">સંપર્ક સાચવો</string>
+    <string name="wifi_settings">પાસવર્ડ કૉપિ કરી Wi-Fi સેટિંગ ખોલો</string>
+    <string name="no_app">કોઈ ઍપ આ ખોલી શકતી નથી.</string>
+    <string name="network">નેટવર્કનું નામ</string>
+    <string name="password">પાસવર્ડ</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">લેનારનું નામ</string>
+    <string name="amount">રકમ</string>
+    <string name="your_code">તમારો QR કોડ</string>
+    <string name="from_picture">છબીમાંથી વાંચો</string>
+    <string name="no_code">એ છબીમાં કોઈ કોડ મળ્યો નહીં.</string>
+    <string name="history">ઇતિહાસ</string>
+    <string name="clear_history">ઇતિહાસ ભૂંસો</string>
+    <string name="scan_another">બીજો સ્કૅન કરો</string>
+    <string name="tools">PDF સાધનો</string>
+    <string name="tool_read">PDF વાંચો</string>
+    <string name="tool_merge">જોડો</string>
+    <string name="tool_split">ભાગ પાડો</string>
+    <string name="tool_compress">નાની કરો</string>
+    <string name="tool_password">પાસવર્ડ</string>
+    <string name="tool_watermark">વૉટરમાર્ક</string>
+    <string name="tool_images">PDF માંથી છબીઓ</string>
+    <string name="tool_sign">PDF પર સહી કરો</string>
+    <string name="ready_files">ફાઇલો: %1$d</string>
+    <string name="save_all">ડાઉનલોડમાં સેવ કરો</string>
+    <string name="pdf_failed">આ PDF સાથે તે થઈ શક્યું નહીં.</string>
+    <string name="wrong_password">ખોટો પાસવર્ડ, અથવા ફાઇલ ખરાબ છે.</string>
+    <string name="choose_pdf">PDF પસંદ કરો</string>
+    <string name="add_pdfs">PDF ઉમેરો</string>
+    <string name="by_ranges">પાનાંની રેન્જ પ્રમાણે</string>
+    <string name="every_n">દર થોડાં પાને</string>
+    <string name="pages_each">દરેક ફાઇલમાં પાનાં</string>
+    <string name="ranges_hint">રેન્જ, જેમ કે 1-3, 5</string>
+    <string name="watermark_text">વૉટરમાર્કનું લખાણ</string>
+    <string name="diagonal">ત્રાંસું</string>
+    <string name="tiled">વારંવાર</string>
+    <string name="first_only">ફક્ત પહેલું પાનું</string>
+    <string name="size_percent">કદ: %1$d%%%</string>
+    <string name="opacity_percent">અપારદર્શિતા: %1$d%%%</string>
+    <string name="sign_help">સહી પસંદ કરો, પછી પાના પર જ્યાં મૂકવી ત્યાં દબાવો.</string>
+    <string name="previous">પાછલું</string>
+    <string name="next">આગળ</string>
+    <string name="compress_help">હાલ %1$d KB. પાનાં ચિત્ર બને છે, તેથી લખાણ પસંદ નહીં થઈ શકે.</string>
+    <string name="c_high">ઉચ્ચ ગુણવત્તા</string>
+    <string name="c_medium">મધ્યમ</string>
+    <string name="c_small">સૌથી નાની</string>
+    <string name="new_size">નવું કદ: %1$d KB</string>
+    <string name="new_password">નવો પાસવર્ડ</string>
+    <string name="restrict">ફેરફાર રોકો</string>
+    <string name="add_password">પાસવર્ડ મૂકો</string>
+    <string name="remove_password">પાસવર્ડ દૂર કરો</string>
+    <string name="to_library">લાઇબ્રેરીમાં પાનાં ઉમેરો</string>
+    <string name="image_to_text">છબીમાંથી લખાણ</string>
+    <string name="widget_actions">ઝડપી ક્રિયાઓ</string>
+    <string name="widget_favourites">મનપસંદ સાધનો</string>
+    <string name="widget_recent">તાજેતરના દસ્તાવેજ</string>
+    <string name="settings">સેટિંગ</string>
+    <string name="help">મદદ</string>
+    <string name="close">બંધ કરો</string>
+    <string name="follow_system">સિસ્ટમ પ્રમાણે</string>
+    <string name="theme">થીમ</string>
+    <string name="light">આછી</string>
+    <string name="dark">ઘેરી</string>
+    <string name="black">પૂરી કાળી</string>
+    <string name="app_language">ઍપની ભાષા</string>
+    <string name="scanning">સ્કૅનિંગ</string>
+    <string name="storage">સ્ટોરેજ</string>
+    <string name="storage_use">ફોટા: %1$d MB · કામચલાઉ ફાઇલો: %2$d MB</string>
+    <string name="clear_cache">કામચલાઉ ફાઇલો સાફ કરો</string>
+    <string name="erase">બધો ડેટા ભૂંસો</string>
+    <string name="erase_q">આ ફોનમાંથી બધા દસ્તાવેજ, ફોલ્ડર, સહી અને કોડ ડિલીટ કરવા? આ પાછું નહીં થાય.</string>
+    <string name="about">વિશે</string>
+    <string name="version">આવૃત્તિ %1$s</string>
+    <string name="about_text">Paperkite તમારા ફોનમાં જ દસ્તાવેજ સ્કેન કરે, વાંચે અને ગોઠવે છે. તેને ઇન્ટરનેટ પરવાનગી નથી, તેથી ક્યાંય કંઈ મોકલાતું નથી.</string>
+    <string name="licences">Paperkite Apache-2.0 લાઇસન્સ હેઠળ છે. તે AndroidX અને Jetpack Compose, Tesseract4Android અને Tesseract, PdfBox-Android અને ZXing (બધાં Apache-2.0), તેમજ પોતાના ઉદાર લાઇસન્સવાળા Leptonica અને Bouncy Castle વાપરે છે.</string>
+    <string name="search_help">મદદમાં શોધો</string>
+    <string name="welcome_title">Kit ને મળો</string>
+    <string name="welcome_text">પાનાં સ્કેન કરો, લખાણ વાંચો, સહી કરો અને PDF બનાવો. બધું આ ફોનમાં જ રહે છે.</string>
+    <string name="welcome_language">તમારી ભાષા</string>
+    <string name="welcome_language_text">પછી સેટિંગમાં બદલી શકાય.</string>
+    <string name="welcome_camera">કૅમેરા</string>
+    <string name="skip">છોડી દો</string>
+    <string name="shared_where">છબીઓ: %1$d. ક્યાં મૂકવી?</string>
+    <string name="new_document">નવો દસ્તાવેજ</string>
+    <string-array name="tips">
+        <item>કાગળ કરતાં ઘેરી સપાટી પર પાનું મૂકો.</item>
+        <item>બાજુથી આવતા દિવસના અજવાળામાં ફ્લેશ કરતાં ઓછો પડછાયો પડે છે.</item>
+        <item>દસ્તાવેજનું લખાણ વંચાવી લો, પછી કોઈ પણ શબ્દથી શોધી શકશો.</item>
+        <item>ટૅગ ફોલ્ડરથી પર છે: એક દસ્તાવેજને ઘણા હોઈ શકે.</item>
+        <item>કાર્ડની બંને બાજુ અસલ માપે છાપવા ID કાર્ડ મોડ વાપરો.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>પાનું સ્કેન કરવું</item>
+        <item>કાર્ડ અને પુસ્તકો</item>
+        <item>પાનું સુધારવું</item>
+        <item>લખાણ અને શોધ</item>
+        <item>સહી કરવી</item>
+        <item>PDF સાધનો</item>
+        <item>QR કોડ</item>
+        <item>ડિલીટ કરેલા દસ્તાવેજ</item>
+        <item>તમારી ફાઇલો અને ગોપનીયતા</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>સ્કેન દબાવો, ફોન પાના પર પકડો અને રૂપરેખાની રાહ જુઓ. ઑટો ચાલુ હોય તો સ્થિર રહેતાં ફોટો પડે; નહીંતર ફોટો લો દબાવો. બધાં પાનાં થાય એટલે થઈ ગયું દબાવો.</item>
+        <item>ID કાર્ડ મોડ આગળ-પાછળ બંને લે છે અને અસલ માપે એક કાગળ પર છાપી શકે છે. પુસ્તક મોડ સામસામેનાં બે પાનાંના એક ફોટાને બેમાં વહેંચે છે.</item>
+        <item>ક્રોપ કરવા, ફેરવવા કે દેખાવ બદલવા પાનું ખોલો. મૂળ ફોટો સચવાય છે, એટલે ગમે ત્યારે વિચાર બદલી શકો.</item>
+        <item>દસ્તાવેજ પર લખાણ વાંચો દબાવો. પછી લાઇબ્રેરીની શોધ અંદરના શબ્દો શોધે છે અને PDF શોધી શકાય તેવી બને છે. ફક્ત પાના પરની ભાષાઓ પસંદ કરો. ભરોસો કરતાં પહેલાં વાંચેલું તપાસો.</item>
+        <item>પાનું ખોલી સહી દબાવો. એક વાર સહી દોરી કોઈ પણ પાના પર મૂકો. દોરેલી સહી ચિત્ર છે, પ્રમાણપત્ર આધારિત ડિજિટલ સહી નથી.</item>
+        <item>PDF વાંચો, જોડો, વિભાજો, નાની કરો, લૉક કરો, વૉટરમાર્ક મૂકો, ચિત્રો બનાવો કે સહી કરો. મૂળ ફાઇલ કદી બદલાતી નથી. ભૂલાયેલો પાસવર્ડ પાછો મળતો નથી.</item>
+        <item>કૅમેરાથી સ્કેન કરો અથવા છબીમાંથી કોડ વાંચો. ખોલતાં પહેલાં કોડમાં શું છે તે જુઓ, ખાસ કરીને ચુકવણીમાં. તમે પોતાના કોડ પણ બનાવી શકો.</item>
+        <item>ડિલીટ કરેલા દસ્તાવેજ તાજેતરમાં ડિલીટ કરેલામાં 30 દિવસ રહે છે. સેટિંગમાં બધો ડેટા ભૂંસ્યા પછી પાછો નહીં આવે.</item>
+        <item>ઍપને ઇન્ટરનેટ પરવાનગી નથી. તમે શેર કરો ત્યારે જ ફાઇલ ફોનની બહાર જાય છે. ઍપ કાઢતાં દસ્તાવેજ પણ જાય છે, એટલે જરૂરી પહેલાં એક્સપોર્ટ કરો.</item>
+    </string-array>
+    <string name="select">પસંદ કરો</string>
+    <string name="merge_n">%1$d જોડો</string>
+    <string name="delete_n">%1$d ડિલીટ કરો</string>
+    <string name="delete_n_q">%1$d દસ્તાવેજ તાજેતરમાં ડિલીટ કરેલામાં ખસેડવા?</string>
+    <string name="cut_between">પાનું %1$d અને %2$d વચ્ચે કાપો</string>
+    <string name="keep_original">મૂળ રાખો</string>
+    <string name="split_into">%1$d દસ્તાવેજોમાં વહેંચો</string>
+    <string name="suggest_name">નામ સૂચવો</string>
+    <string name="no_heading">આ દસ્તાવેજના લખાણમાં કોઈ શીર્ષક મળ્યું નહીં.</string>
+    <string name="delete_tag_q">બધા દસ્તાવેજમાંથી “%1$s” ટૅગ કાઢવો?</string>
+    <string name="no_tags">દસ્તાવેજમાંથી ટૅગ ઉમેરો.</string>
+    <string name="naming">નવા દસ્તાવેજનાં નામ</string>
+    <string name="naming_help">{date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} અથવા નંબર માટે {n} વાપરો.</string>
+    <string name="new_template">નવો ઢાંચો</string>
+    <string name="export_folder">ફોલ્ડર એક્સપોર્ટ</string>
+    <string name="one_pdf">એક PDF તરીકે સેવ કરો</string>
+    <string name="zip_pdfs">PDF ની ZIP સેવ કરો</string>
+    <string name="edit_text">લખાણ સુધારો</string>
+    <string name="preview">ઝલક</string>
+</resources>

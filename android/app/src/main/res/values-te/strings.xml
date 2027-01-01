@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">మీ డెస్క్</string>
+    <string name="scan">స్కాన్</string>
+    <string name="import_images">చిత్రాలు దిగుమతి చేయి</string>
+    <string name="empty">ఇంకా పత్రాలు లేవు. మొదటిదానికి ఒక పేజీ స్కాన్ చేయండి.</string>
+    <string name="pages">%1$d పేజీ</string>
+    <string name="back">వెనుకకు</string>
+    <string name="cancel">రద్దు</string>
+    <string name="delete">తొలగించు</string>
+    <string name="rename">పేరు మార్చు</string>
+    <string name="save">సేవ్</string>
+    <string name="name">పేరు</string>
+    <string name="delete_doc">\"%1$s\"ను శాశ్వతంగా తొలగించాలా?</string>
+    <string name="add_pages">పేజీలు చేర్చు</string>
+    <string name="scan_pages">పేజీలు స్కాన్ చేయి</string>
+    <string name="export_pdf">PDF ఎగుమతి</string>
+    <string name="page_n">పేజీ %1$d</string>
+    <string name="check_crop">క్రాప్ సరిచూడండి</string>
+    <string name="earlier">ముందుకు జరపండి</string>
+    <string name="later">వెనుకకు జరపండి</string>
+    <string name="mode_document">పత్రం</string>
+    <string name="mode_id">గుర్తింపు కార్డు</string>
+    <string name="mode_book">పుస్తకం</string>
+    <string name="card_standard">సాధారణ కార్డ్</string>
+    <string name="card_passport">పాస్‌పోర్ట్ పేజీ</string>
+    <string name="card_id2">ID-2 కార్డ్</string>
+    <string name="portrait_card">నిలువు కార్డు</string>
+    <string name="capture">ఫోటో తీయి</string>
+    <string name="auto">ఆటో</string>
+    <string name="grid">గ్రిడ్</string>
+    <string name="torch">టార్చ్</string>
+    <string name="import_short">దిగుమతి</string>
+    <string name="retake">మళ్లీ తీయి</string>
+    <string name="remove">తీసివేయి</string>
+    <string name="done_pages">పూర్తయింది (%1$d)</string>
+    <string name="discard">ఈ స్కాన్ పేజీలు వదిలేయాలా?</string>
+    <string name="discard_yes">వదిలేయండి</string>
+    <string name="front">ముందు వైపు</string>
+    <string name="back_side">వెనుక వైపు</string>
+    <string name="facing">తెరిచిన రెండు పేజీలు</string>
+    <string name="both_done">రెండు వైపులా తీశాం. పూర్తయింది తాకండి.</string>
+    <string name="too_dark">చాలా చీకటిగా ఉంది. వెలుతురు పెంచండి లేదా టార్చ్ వాడండి.</string>
+    <string name="glare">కార్డుపై మెరుపు ఉంది. కొద్దిగా వంచండి.</string>
+    <string name="darker">పేజీని ముదురు ఉపరితలంపై పెట్టండి.</string>
+    <string name="steady">కదలకుండా పట్టండి లేదా దగ్గరకు రండి.</string>
+    <string name="ready_tap">సిద్ధం. ఫోటో తీయి తాకండి.</string>
+    <string name="hold">కదలకండి…</string>
+    <string name="ready">సిద్ధం.</string>
+    <string name="camera_needed">స్కాన్ చేయడానికి Paperkite కు కెమెరా కావాలి. ఫోటోలు దిగుమతి కూడా చేయవచ్చు.</string>
+    <string name="allow_camera">కెమెరాను అనుమతించు</string>
+    <string name="no_camera">ఇక్కడ కెమెరా లేదు. ఫోటోలు దిగుమతి చేయవచ్చు.</string>
+    <string name="photo_failed">ఆ ఫోటో సేవ్ చేయలేకపోయాం. చోటు ఖాళీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="import_failed">కొన్ని చిత్రాలు చదవలేకపోయాం.</string>
+    <string name="working">పని జరుగుతోంది…</string>
+    <string name="crop">క్రాప్</string>
+    <string name="detect">అంచులు గుర్తించు</string>
+    <string name="rotate_left">ఎడమకు తిప్పు</string>
+    <string name="rotate_right">కుడికి తిప్పు</string>
+    <string name="reset_crop">క్రాప్ రీసెట్</string>
+    <string name="apply_crop">క్రాప్ వర్తింపజేయి</string>
+    <string name="crop_help">మూలలను పేజీ అంచులకు లాగండి.</string>
+    <string name="no_edges">అంచులు దొరకలేదు. మూలలను లాగండి.</string>
+    <string name="adjust">సర్దుబాటు</string>
+    <string name="intensity">తీవ్రత</string>
+    <string name="brightness">ప్రకాశం</string>
+    <string name="contrast">కాంట్రాస్ట్</string>
+    <string name="saturation">రంగు గాఢత</string>
+    <string name="sharpness">పదును</string>
+    <string name="compare">పోల్చడానికి నొక్కి పట్టు</string>
+    <string name="reset_adjust">సర్దుబాట్లు రీసెట్</string>
+    <string name="apply_all">ఈ రూపాన్ని అన్ని పేజీలకు వర్తింపజేయి</string>
+    <string name="delete_page">పేజీ తొలగించు</string>
+    <string name="delete_page_q">ఈ పేజీ తొలగించాలా?</string>
+    <string name="f_original">అసలు</string>
+    <string name="f_auto">ఆటో</string>
+    <string name="f_magic">మాయా రంగు</string>
+    <string name="f_natural">సహజం</string>
+    <string name="f_grayscale">బూడిద ఛాయలు</string>
+    <string name="f_bw">నలుపు-తెలుపు</string>
+    <string name="f_whiteboard">వైట్‌బోర్డ్</string>
+    <string name="f_faded">వెలిసిన పాఠ్యం</string>
+    <string name="f_vivid">ప్రకాశవంతం</string>
+    <string name="f_screen">స్క్రీన్</string>
+    <string name="page_size">కాగితం పరిమాణం</string>
+    <string name="letter">లెటర్</string>
+    <string name="legal">లీగల్</string>
+    <string name="fit">చిత్రం కొలతకు</string>
+    <string name="orientation">దిశ</string>
+    <string name="o_auto">ఆటోమేటిక్</string>
+    <string name="o_portrait">నిలువు</string>
+    <string name="o_landscape">అడ్డం</string>
+    <string name="two_per_sheet">కాగితానికి రెండు పేజీలు</string>
+    <string name="book_layout">పుస్తక అమరిక</string>
+    <string name="margin">మార్జిన్: %1$d pt</string>
+    <string name="numbers">పేజీ సంఖ్యలు</string>
+    <string name="real_size">ముందు, వెనుక ఒకే A4 కాగితంపై అసలు పరిమాణంలో</string>
+    <string name="save_pdf">PDF సేవ్ చేయి</string>
+    <string name="share_pdf">PDF షేర్ చేయి</string>
+    <string name="save_zip">చిత్రాల ZIP సేవ్ చేయి</string>
+    <string name="saved_downloads">డౌన్‌లోడ్స్‌లో భద్రమైంది</string>
+    <string name="export_failed">ఎగుమతి కాలేదు. తక్కువ పేజీలతో ప్రయత్నించండి.</string>
+    <string name="scan_name">స్కాన్</string>
+    <string name="new_folder">కొత్త ఫోల్డర్</string>
+    <string name="trash">ఇటీవల తొలగించినవి</string>
+    <string name="delete_folder">ఫోల్డర్ తొలగించు</string>
+    <string name="delete_folder_q">\"%1$s\" ఫోల్డర్ తొలగించాలా? అందులోని పత్రాలు అలాగే ఉంటాయి.</string>
+    <string name="search">పేర్లు, ట్యాగ్‌లు, పాఠ్యం వెతకండి</string>
+    <string name="sort_updated">కొత్తవి ముందు</string>
+    <string name="sort_name">పేరు</string>
+    <string name="sort_pages">ఎక్కువ పేజీలు</string>
+    <string name="no_results">ఏదీ సరిపోలలేదు.</string>
+    <string name="nothing_here">ఇక్కడ ఏమీ లేదు.</string>
+    <string name="empty_trash">ఇటీవల తొలగించినవి ఖాళీ చేయి</string>
+    <string name="empty_trash_q">%1$d పత్రాలను శాశ్వతంగా తొలగించాలా?</string>
+    <string name="days_left">మిగిలిన రోజులు: %1$d</string>
+    <string name="restore">తిరిగి తెచ్చు</string>
+    <string name="delete_forever">శాశ్వతంగా తొలగించు</string>
+    <string name="to_trash_q">“%1$s” ను ఇటీవల తొలగించినవాటికి జరపాలా?</string>
+    <string name="move">జరపండి</string>
+    <string name="no_folder">ఫోల్డర్ లేదు</string>
+    <string name="tags">ట్యాగ్‌లు</string>
+    <string name="new_tag">కొత్త ట్యాగ్</string>
+    <string name="add_tag">ట్యాగ్ చేర్చు</string>
+    <string name="done">పూర్తయింది</string>
+    <string name="read_text">పాఠ్యం చదవండి</string>
+    <string name="text">పాఠ్యం</string>
+    <string name="copy">కాపీ</string>
+    <string name="copied">కాపీ అయింది</string>
+    <string name="share">షేర్</string>
+    <string name="save_txt">టెక్స్ట్ ఫైల్ భద్రపరచండి</string>
+    <string name="read_again">మళ్లీ చదువు</string>
+    <string name="languages">చదివే భాషలు</string>
+    <string name="languages_help">పేజీలో ఉన్న భాషలే ఎంచుకొని మళ్లీ చదవండి.</string>
+    <string name="find">పాఠ్యంలో వెతకండి</string>
+    <string name="not_read">ఇంకా చదవలేదు, లేదా తర్వాత మారింది. మళ్లీ చదవండి నొక్కండి.</string>
+    <string name="no_text">ఈ పేజీలో పాఠ్యం లేదు.</string>
+    <string name="read_failed">పాఠ్యం చదవలేకపోయాం.</string>
+    <string name="searchable">వెతకగల పాఠ్యం</string>
+    <string name="sign">సంతకం</string>
+    <string name="ink_navy">ముదురు నీలం</string>
+    <string name="ink_black">నలుపు</string>
+    <string name="ink_blue">నీలం</string>
+    <string name="ink_red">ఎరుపు</string>
+    <string name="draw_signature">సంతకం గీయండి</string>
+    <string name="draw_here">ఇక్కడ వేలితో గీయండి</string>
+    <string name="clear">తుడవండి</string>
+    <string name="add_text">పాఠ్యం చేర్చు</string>
+    <string name="add_date">తేదీ చేర్చు</string>
+    <string name="add_tick">టిక్ జోడించండి</string>
+    <string name="add_box">పెట్టె జోడించండి</string>
+    <string name="saved_signatures">భద్రపరచిన సంతకాలు (ఉంచడానికి నొక్కండి)</string>
+    <string name="signature_n">సంతకం %1$d</string>
+    <string name="smaller">చిన్నది</string>
+    <string name="larger">పెద్దది</string>
+    <string name="remove_mark">పేజీ నుంచి తీసేయండి</string>
+    <string name="page_to_sign">సంతకం చేస్తున్న పేజీ. జరపడానికి అంశాన్ని లాగండి.</string>
+    <string name="mark">పేజీలోని అంశం</string>
+    <string name="delete_signature_q">భద్రపరచిన ఈ సంతకాన్ని తొలగించాలా?</string>
+    <string name="qr">QR కోడ్‌లు</string>
+    <string name="scan_code">కోడ్ స్కాన్ చేయండి</string>
+    <string name="make_code">కోడ్ తయారు చేయండి</string>
+    <string name="qr_link">లింక్</string>
+    <string name="qr_upi">UPI చెల్లింపు</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">పరిచయం</string>
+    <string name="qr_email">ఈమెయిల్</string>
+    <string name="qr_phone">ఫోన్</string>
+    <string name="qr_text">పాఠ్యం</string>
+    <string name="insecure">ఈ లింక్ గుప్తీకరించబడలేదు (http).</string>
+    <string name="open">తెరువు</string>
+    <string name="save_contact">పరిచయం సేవ్ చేయి</string>
+    <string name="wifi_settings">పాస్‌వర్డ్ కాపీ చేసి Wi-Fi సెట్టింగ్‌లు తెరవండి</string>
+    <string name="no_app">దీన్ని తెరవగల యాప్ లేదు.</string>
+    <string name="network">నెట్‌వర్క్ పేరు</string>
+    <string name="password">పాస్‌వర్డ్</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">గ్రహీత పేరు</string>
+    <string name="amount">మొత్తం</string>
+    <string name="your_code">మీ QR కోడ్</string>
+    <string name="from_picture">చిత్రం నుంచి చదవండి</string>
+    <string name="no_code">ఆ చిత్రంలో కోడ్ దొరకలేదు.</string>
+    <string name="history">చరిత్ర</string>
+    <string name="clear_history">చరిత్ర తుడిచేయి</string>
+    <string name="scan_another">మరొకటి స్కాన్ చేయి</string>
+    <string name="tools">PDF సాధనాలు</string>
+    <string name="tool_read">PDF చదువు</string>
+    <string name="tool_merge">కలుపు</string>
+    <string name="tool_split">విభజించు</string>
+    <string name="tool_compress">కుదించు</string>
+    <string name="tool_password">పాస్‌వర్డ్</string>
+    <string name="tool_watermark">వాటర్‌మార్క్</string>
+    <string name="tool_images">PDF నుంచి చిత్రాలు</string>
+    <string name="tool_sign">PDF పై సంతకం చేయండి</string>
+    <string name="ready_files">ఫైళ్లు: %1$d</string>
+    <string name="save_all">డౌన్‌లోడ్స్‌లో భద్రపరచండి</string>
+    <string name="pdf_failed">ఈ PDF తో అది చేయలేకపోయాం.</string>
+    <string name="wrong_password">తప్పు పాస్‌వర్డ్, లేదా ఫైల్ పాడైంది.</string>
+    <string name="choose_pdf">PDF ఎంచుకోండి</string>
+    <string name="add_pdfs">PDFలు జోడించండి</string>
+    <string name="by_ranges">పేజీ పరిధుల ప్రకారం</string>
+    <string name="every_n">ప్రతి కొన్ని పేజీలకు</string>
+    <string name="pages_each">ఒక్కో ఫైల్‌లో పేజీలు</string>
+    <string name="ranges_hint">పరిధులు, ఉదా. 1-3, 5</string>
+    <string name="watermark_text">వాటర్‌మార్క్ పాఠ్యం</string>
+    <string name="diagonal">ఐమూలగా</string>
+    <string name="tiled">పునరావృతం</string>
+    <string name="first_only">మొదటి పేజీ మాత్రమే</string>
+    <string name="size_percent">పరిమాణం: %1$d%%%</string>
+    <string name="opacity_percent">అపారదర్శకత: %1$d%%%</string>
+    <string name="sign_help">సంతకం ఎంచుకొని, పేజీలో ఉంచాల్సిన చోట నొక్కండి.</string>
+    <string name="previous">మునుపటిది</string>
+    <string name="next">తర్వాత</string>
+    <string name="compress_help">ఇప్పుడు %1$d KB. పేజీలు చిత్రాలవుతాయి కాబట్టి పాఠ్యం ఎంచుకోలేరు.</string>
+    <string name="c_high">అధిక నాణ్యత</string>
+    <string name="c_medium">మధ్యస్థం</string>
+    <string name="c_small">అతి చిన్నది</string>
+    <string name="new_size">కొత్త పరిమాణం: %1$d KB</string>
+    <string name="new_password">కొత్త పాస్‌వర్డ్</string>
+    <string name="restrict">సవరణ నిరోధించండి</string>
+    <string name="add_password">పాస్‌వర్డ్ పెట్టు</string>
+    <string name="remove_password">పాస్‌వర్డ్ తీసివేయి</string>
+    <string name="to_library">లైబ్రరీకి పేజీలు జోడించండి</string>
+    <string name="image_to_text">చిత్రం నుంచి పాఠ్యం</string>
+    <string name="widget_actions">త్వరిత చర్యలు</string>
+    <string name="widget_favourites">ఇష్టమైన సాధనాలు</string>
+    <string name="widget_recent">ఇటీవలి పత్రాలు</string>
+    <string name="settings">సెట్టింగ్‌లు</string>
+    <string name="help">సహాయం</string>
+    <string name="close">మూసివేయి</string>
+    <string name="follow_system">సిస్టమ్‌ను అనుసరించు</string>
+    <string name="theme">థీమ్</string>
+    <string name="light">లేత</string>
+    <string name="dark">ముదురు</string>
+    <string name="black">పూర్తి నలుపు</string>
+    <string name="app_language">యాప్ భాష</string>
+    <string name="scanning">స్కానింగ్</string>
+    <string name="storage">నిల్వ</string>
+    <string name="storage_use">ఫోటోలు: %1$d MB · తాత్కాలిక ఫైళ్లు: %2$d MB</string>
+    <string name="clear_cache">తాత్కాలిక ఫైళ్లు తుడవండి</string>
+    <string name="erase">మొత్తం డేటా తుడవండి</string>
+    <string name="erase_q">ఈ ఫోన్ నుంచి అన్ని పత్రాలు, ఫోల్డర్లు, సంతకాలు, కోడ్‌లు తొలగించాలా? ఇది వెనక్కి తీసుకోలేరు.</string>
+    <string name="about">గురించి</string>
+    <string name="version">వెర్షన్ %1$s</string>
+    <string name="about_text">Paperkite మీ ఫోన్‌లోనే పత్రాలను స్కాన్ చేసి, చదివి, సర్దుతుంది. దీనికి ఇంటర్నెట్ అనుమతి లేదు, కాబట్టి ఎక్కడికీ ఏమీ పంపదు.</string>
+    <string name="licences">Paperkite Apache-2.0 లైసెన్స్‌లో ఉంది. AndroidX, Jetpack Compose, Tesseract4Android, Tesseract, PdfBox-Android, ZXing (అన్నీ Apache-2.0), అలాగే సొంత ఉదార లైసెన్సుల Leptonica, Bouncy Castle వాడుతుంది.</string>
+    <string name="search_help">సహాయంలో వెతుకు</string>
+    <string name="welcome_title">Kitను కలవండి</string>
+    <string name="welcome_text">పేజీలు స్కాన్ చేయండి, పాఠ్యం చదవండి, సంతకం చేయండి, PDF తయారు చేయండి. అంతా ఈ ఫోన్‌లోనే ఉంటుంది.</string>
+    <string name="welcome_language">మీ భాష</string>
+    <string name="welcome_language_text">తర్వాత సెట్టింగ్‌లలో మార్చవచ్చు.</string>
+    <string name="welcome_camera">కెమెరా</string>
+    <string name="skip">దాటవేయి</string>
+    <string name="shared_where">చిత్రాలు: %1$d. ఎక్కడ ఉంచాలి?</string>
+    <string name="new_document">కొత్త పత్రం</string>
+    <string-array name="tips">
+        <item>కాగితం కంటే ముదురు ఉపరితలంపై పేజీ ఉంచండి.</item>
+        <item>పక్క నుంచి వచ్చే పగటి వెలుతురులో ఫ్లాష్ కంటే నీడలు తక్కువ.</item>
+        <item>పత్రంలోని పాఠ్యం చదివిస్తే, తర్వాత ఏ పదంతోనైనా కనుగొనవచ్చు.</item>
+        <item>ట్యాగ్‌లు ఫోల్డర్లకు అతీతం: ఒక పత్రానికి చాలా ఉండవచ్చు.</item>
+        <item>కార్డు రెండు వైపులా అసలు కొలతలో ముద్రించడానికి గుర్తింపు కార్డు విధానం వాడండి.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>పేజీ స్కాన్ చేయడం</item>
+        <item>కార్డులు, పుస్తకాలు</item>
+        <item>పేజీ సరిచేయడం</item>
+        <item>పాఠ్యం, వెతుకులాట</item>
+        <item>సంతకం చేయడం</item>
+        <item>PDF సాధనాలు</item>
+        <item>QR కోడ్‌లు</item>
+        <item>తొలగించిన పత్రాలు</item>
+        <item>మీ ఫైళ్లు, గోప్యత</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>స్కాన్ నొక్కి, ఫోన్‌ను పేజీపై పట్టుకొని అంచుల గీత కోసం ఆగండి. ఆటో ఆన్‌లో ఉంటే కదలకుండా పట్టుకున్నప్పుడు ఫోటో తీస్తుంది; లేదంటే ఫోటో తీయండి నొక్కండి. అన్ని పేజీలయ్యాక పూర్తయింది నొక్కండి.</item>
+        <item>గుర్తింపు కార్డు విధానం ముందు, వెనుక తీసి అసలు కొలతలో ఒకే కాగితంపై ముద్రించగలదు. పుస్తక విధానం ఎదురెదురు రెండు పేజీల ఫోటోను రెండుగా విభజిస్తుంది.</item>
+        <item>క్రాప్ చేయడానికి, తిప్పడానికి, రూపం మార్చడానికి పేజీ తెరవండి. అసలు ఫోటో ఉంటుంది కాబట్టి ఎప్పుడైనా మనసు మార్చుకోవచ్చు.</item>
+        <item>పత్రంలో పాఠ్యం చదవండి నొక్కండి. తర్వాత లైబ్రరీ వెతుకులాట లోపలి పదాలను కనుగొంటుంది, PDF లోనూ వెతకవచ్చు. పేజీలో ఉన్న భాషలే ఎంచుకోండి. నమ్మే ముందు చదివినదాన్ని సరిచూడండి.</item>
+        <item>పేజీ తెరిచి సంతకం నొక్కండి. ఒకసారి సంతకం గీసి ఏ పేజీపైనైనా ఉంచండి. గీసిన సంతకం ఒక చిత్రమే, సర్టిఫికెట్ ఆధారిత డిజిటల్ సంతకం కాదు.</item>
+        <item>PDF చదవండి, కలపండి, విభజించండి, కుదించండి, లాక్ చేయండి, వాటర్‌మార్క్ వేయండి, చిత్రాలుగా మార్చండి లేదా సంతకం చేయండి. అసలు ఫైల్ మారదు. మర్చిపోయిన పాస్‌వర్డ్ తిరిగి రాదు.</item>
+        <item>కెమెరాతో స్కాన్ చేయండి లేదా చిత్రం నుంచి కోడ్ చదవండి. తెరిచే ముందు, ముఖ్యంగా చెల్లింపుల్లో, కోడ్‌లో ఏముందో చూడండి. సొంత కోడ్‌లు కూడా తయారు చేయవచ్చు.</item>
+        <item>తొలగించిన పత్రాలు ఇటీవల తొలగించినవాటిలో 30 రోజులు ఉంటాయి. సెట్టింగ్‌లలో మొత్తం డేటా తుడిస్తే తిరిగి రాదు.</item>
+        <item>యాప్‌కు ఇంటర్నెట్ అనుమతి లేదు. మీరు పంచుకున్నప్పుడే ఫైళ్లు ఫోన్ దాటతాయి. యాప్ తీసేస్తే పత్రాలూ పోతాయి, కావలసినవి ముందే ఎగుమతి చేయండి.</item>
+    </string-array>
+    <string name="select">ఎంచుకో</string>
+    <string name="merge_n">%1$d కలపండి</string>
+    <string name="delete_n">%1$d తొలగించండి</string>
+    <string name="delete_n_q">%1$d పత్రాలను ఇటీవల తొలగించినవాటికి జరపాలా?</string>
+    <string name="cut_between">పేజీ %1$d, %2$d మధ్య కత్తిరించండి</string>
+    <string name="keep_original">అసలుది ఉంచు</string>
+    <string name="split_into">%1$d పత్రాలుగా విభజించు</string>
+    <string name="suggest_name">పేరు సూచించు</string>
+    <string name="no_heading">ఈ పత్రం పాఠ్యంలో శీర్షిక దొరకలేదు.</string>
+    <string name="delete_tag_q">అన్ని పత్రాల నుంచి “%1$s” ట్యాగ్ తొలగించాలా?</string>
+    <string name="no_tags">పత్రం నుంచి ట్యాగ్‌లు చేర్చండి.</string>
+    <string name="naming">కొత్త పత్రాల పేర్లు</string>
+    <string name="naming_help">{date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} లేదా సంఖ్యకు {n} వాడండి.</string>
+    <string name="new_template">కొత్త మూస</string>
+    <string name="export_folder">ఫోల్డర్ ఎగుమతి</string>
+    <string name="one_pdf">ఒకే PDF గా భద్రపరచండి</string>
+    <string name="zip_pdfs">PDFల ZIP భద్రపరచండి</string>
+    <string name="edit_text">పాఠ్యం సవరించు</string>
+    <string name="preview">ముందుచూపు</string>
+</resources>

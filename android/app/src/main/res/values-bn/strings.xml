@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">আপনার ডেস্ক</string>
+    <string name="scan">স্ক্যান</string>
+    <string name="import_images">ছবি আমদানি</string>
+    <string name="empty">এখনও কোনো নথি নেই। প্রথমটি বানাতে একটি পাতা স্ক্যান করুন।</string>
+    <string name="pages">%1$d পাতা</string>
+    <string name="back">পেছনে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="delete">মুছুন</string>
+    <string name="rename">নাম বদলান</string>
+    <string name="save">সেভ</string>
+    <string name="name">নাম</string>
+    <string name="delete_doc">\"%1$s\" চিরতরে মুছবেন?</string>
+    <string name="add_pages">পৃষ্ঠা যোগ করুন</string>
+    <string name="scan_pages">পৃষ্ঠা স্ক্যান করুন</string>
+    <string name="export_pdf">PDF রপ্তানি</string>
+    <string name="page_n">পৃষ্ঠা %1$d</string>
+    <string name="check_crop">ক্রপ যাচাই করুন</string>
+    <string name="earlier">আগে সরান</string>
+    <string name="later">পরে সরান</string>
+    <string name="mode_document">নথি</string>
+    <string name="mode_id">পরিচয়পত্র</string>
+    <string name="mode_book">বই</string>
+    <string name="card_standard">সাধারণ কার্ড</string>
+    <string name="card_passport">পাসপোর্টের পাতা</string>
+    <string name="card_id2">ID-2 কার্ড</string>
+    <string name="portrait_card">লম্বা কার্ড</string>
+    <string name="capture">তুলুন</string>
+    <string name="auto">অটো</string>
+    <string name="grid">গ্রিড</string>
+    <string name="torch">টর্চ</string>
+    <string name="import_short">আমদানি</string>
+    <string name="retake">আবার তুলুন</string>
+    <string name="remove">সরান</string>
+    <string name="done_pages">হয়ে গেছে (%1$d)</string>
+    <string name="discard">এই স্ক্যানের পৃষ্ঠাগুলো বাদ দেবেন?</string>
+    <string name="discard_yes">বাতিল করুন</string>
+    <string name="front">সামনের পিঠ</string>
+    <string name="back_side">পেছনের পিঠ</string>
+    <string name="facing">খোলা দুই পৃষ্ঠা</string>
+    <string name="both_done">দুই পিঠ তোলা হয়েছে। হয়ে গেছে চাপুন।</string>
+    <string name="too_dark">খুব অন্ধকার। আলো বাড়ান বা টর্চ জ্বালান।</string>
+    <string name="glare">কার্ডে আলো ঝলকাচ্ছে। একটু কাত করুন।</string>
+    <string name="darker">পৃষ্ঠাটি গাঢ় কিছুর ওপর রাখুন।</string>
+    <string name="steady">স্থির রাখুন বা কাছে আনুন।</string>
+    <string name="ready_tap">তৈরি। তুলুন চাপুন।</string>
+    <string name="hold">স্থির রাখুন…</string>
+    <string name="ready">তৈরি।</string>
+    <string name="camera_needed">স্ক্যান করতে Paperkite-এর ক্যামেরা দরকার। ছবি ইমপোর্টও করতে পারেন।</string>
+    <string name="allow_camera">ক্যামেরার অনুমতি দিন</string>
+    <string name="no_camera">এখানে কোনো ক্যামেরা নেই। ছবি আমদানি করতে পারেন।</string>
+    <string name="photo_failed">ছবিটি সেভ করা গেল না। জায়গা খালি করে আবার চেষ্টা করুন।</string>
+    <string name="import_failed">কিছু ছবি পড়া যায়নি।</string>
+    <string name="working">কাজ চলছে…</string>
+    <string name="crop">ক্রপ</string>
+    <string name="detect">কিনারা খুঁজুন</string>
+    <string name="rotate_left">বাঁয়ে ঘোরান</string>
+    <string name="rotate_right">ডানে ঘোরান</string>
+    <string name="reset_crop">ক্রপ রিসেট</string>
+    <string name="apply_crop">ক্রপ প্রয়োগ</string>
+    <string name="crop_help">কোণগুলো পাতার কিনারায় টেনে আনুন।</string>
+    <string name="no_edges">কিনারা পাওয়া যায়নি। কোণগুলো টানুন।</string>
+    <string name="adjust">সমন্বয়</string>
+    <string name="intensity">তীব্রতা</string>
+    <string name="brightness">উজ্জ্বলতা</string>
+    <string name="contrast">কনট্রাস্ট</string>
+    <string name="saturation">রঙের ঘনতা</string>
+    <string name="sharpness">তীক্ষ্ণতা</string>
+    <string name="compare">তুলনা করতে চেপে ধরুন</string>
+    <string name="reset_adjust">সমন্বয় রিসেট</string>
+    <string name="apply_all">এই রূপ সব পৃষ্ঠায় দিন</string>
+    <string name="delete_page">পৃষ্ঠা মুছুন</string>
+    <string name="delete_page_q">এই পৃষ্ঠা মুছবেন?</string>
+    <string name="f_original">আসল</string>
+    <string name="f_auto">অটো</string>
+    <string name="f_magic">ম্যাজিক রং</string>
+    <string name="f_natural">স্বাভাবিক</string>
+    <string name="f_grayscale">ধূসর</string>
+    <string name="f_bw">সাদা-কালো</string>
+    <string name="f_whiteboard">হোয়াইটবোর্ড</string>
+    <string name="f_faded">ফিকে লেখা</string>
+    <string name="f_vivid">উজ্জ্বল</string>
+    <string name="f_screen">স্ক্রিন</string>
+    <string name="page_size">পাতার মাপ</string>
+    <string name="letter">লেটার</string>
+    <string name="legal">লিগ্যাল</string>
+    <string name="fit">ছবির মাপে</string>
+    <string name="orientation">অভিমুখ</string>
+    <string name="o_auto">স্বয়ংক্রিয়</string>
+    <string name="o_portrait">লম্বালম্বি</string>
+    <string name="o_landscape">আড়াআড়ি</string>
+    <string name="two_per_sheet">প্রতি কাগজে দুই পাতা</string>
+    <string name="book_layout">বইয়ের বিন্যাস</string>
+    <string name="margin">মার্জিন: %1$d pt</string>
+    <string name="numbers">পৃষ্ঠা নম্বর</string>
+    <string name="real_size">সামনে ও পেছন এক A4 পাতায় আসল মাপে</string>
+    <string name="save_pdf">PDF সেভ করুন</string>
+    <string name="share_pdf">PDF শেয়ার করুন</string>
+    <string name="save_zip">ছবির ZIP সেভ করুন</string>
+    <string name="saved_downloads">ডাউনলোডে সেভ হয়েছে</string>
+    <string name="export_failed">এক্সপোর্ট করা যায়নি। কম পাতা দিয়ে চেষ্টা করুন।</string>
+    <string name="scan_name">স্ক্যান</string>
+    <string name="new_folder">নতুন ফোল্ডার</string>
+    <string name="trash">সম্প্রতি মোছা</string>
+    <string name="delete_folder">ফোল্ডার মুছুন</string>
+    <string name="delete_folder_q">\"%1$s\" ফোল্ডার মুছবেন? ভেতরের নথি থেকে যাবে।</string>
+    <string name="search">নাম, ট্যাগ ও লেখা খুঁজুন</string>
+    <string name="sort_updated">নতুন আগে</string>
+    <string name="sort_name">নাম</string>
+    <string name="sort_pages">সবচেয়ে বেশি পাতা</string>
+    <string name="no_results">কিছুই মেলেনি।</string>
+    <string name="nothing_here">এখানে কিছু নেই।</string>
+    <string name="empty_trash">সম্প্রতি মোছা খালি করুন</string>
+    <string name="empty_trash_q">%1$dটি নথি স্থায়ীভাবে মুছবেন?</string>
+    <string name="days_left">বাকি দিন: %1$d</string>
+    <string name="restore">ফিরিয়ে আনুন</string>
+    <string name="delete_forever">চিরতরে মুছুন</string>
+    <string name="to_trash_q">“%1$s” সম্প্রতি মোছা-তে সরাবেন?</string>
+    <string name="move">সরান</string>
+    <string name="no_folder">ফোল্ডার ছাড়া</string>
+    <string name="tags">ট্যাগ</string>
+    <string name="new_tag">নতুন ট্যাগ</string>
+    <string name="add_tag">ট্যাগ যোগ করুন</string>
+    <string name="done">হয়ে গেছে</string>
+    <string name="read_text">লেখা পড়ুন</string>
+    <string name="text">লেখা</string>
+    <string name="copy">কপি</string>
+    <string name="copied">কপি হয়েছে</string>
+    <string name="share">শেয়ার</string>
+    <string name="save_txt">টেক্সট ফাইল সেভ করুন</string>
+    <string name="read_again">আবার পড়ুন</string>
+    <string name="languages">পড়ার ভাষা</string>
+    <string name="languages_help">শুধু পাতায় থাকা ভাষা বেছে আবার পড়ুন।</string>
+    <string name="find">লেখায় খুঁজুন</string>
+    <string name="not_read">এখনও পড়া হয়নি, বা পরে বদলেছে। আবার পড়ুন চাপুন।</string>
+    <string name="no_text">এই পৃষ্ঠায় কোনো লেখা পাওয়া যায়নি।</string>
+    <string name="read_failed">লেখা পড়া যায়নি।</string>
+    <string name="searchable">খোঁজার যোগ্য লেখা</string>
+    <string name="sign">সই</string>
+    <string name="ink_navy">গাঢ় নীল</string>
+    <string name="ink_black">কালো</string>
+    <string name="ink_blue">নীল</string>
+    <string name="ink_red">লাল</string>
+    <string name="draw_signature">সই আঁকুন</string>
+    <string name="draw_here">এখানে আঙুল দিয়ে আঁকুন</string>
+    <string name="clear">সাফ করুন</string>
+    <string name="add_text">লেখা যোগ করুন</string>
+    <string name="add_date">তারিখ যোগ করুন</string>
+    <string name="add_tick">টিক যোগ করুন</string>
+    <string name="add_box">বাক্স যোগ করুন</string>
+    <string name="saved_signatures">সেভ করা সই (বসাতে চাপুন)</string>
+    <string name="signature_n">সই %1$d</string>
+    <string name="smaller">ছোট</string>
+    <string name="larger">বড়</string>
+    <string name="remove_mark">পাতা থেকে সরান</string>
+    <string name="page_to_sign">সই করা হচ্ছে এমন পাতা। সরাতে কোনো জিনিস টানুন।</string>
+    <string name="mark">পাতার উপরের জিনিস</string>
+    <string name="delete_signature_q">এই সেভ করা সই মুছবেন?</string>
+    <string name="qr">QR কোড</string>
+    <string name="scan_code">কোড স্ক্যান করুন</string>
+    <string name="make_code">কোড বানান</string>
+    <string name="qr_link">লিংক</string>
+    <string name="qr_upi">UPI পেমেন্ট</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">পরিচিতি</string>
+    <string name="qr_email">ইমেল</string>
+    <string name="qr_phone">ফোন</string>
+    <string name="qr_text">লেখা</string>
+    <string name="insecure">এই লিংকটি এনক্রিপ্ট করা নয় (http)।</string>
+    <string name="open">খুলুন</string>
+    <string name="save_contact">পরিচিতি সেভ করুন</string>
+    <string name="wifi_settings">পাসওয়ার্ড কপি করে Wi-Fi সেটিংস খুলুন</string>
+    <string name="no_app">কোনো অ্যাপ এটি খুলতে পারে না।</string>
+    <string name="network">নেটওয়ার্কের নাম</string>
+    <string name="password">পাসওয়ার্ড</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">প্রাপকের নাম</string>
+    <string name="amount">পরিমাণ</string>
+    <string name="your_code">আপনার QR কোড</string>
+    <string name="from_picture">ছবি থেকে পড়ুন</string>
+    <string name="no_code">ওই ছবিতে কোনো কোড পাওয়া যায়নি।</string>
+    <string name="history">ইতিহাস</string>
+    <string name="clear_history">ইতিহাস মুছুন</string>
+    <string name="scan_another">আরেকটি স্ক্যান করুন</string>
+    <string name="tools">PDF টুল</string>
+    <string name="tool_read">PDF পড়ুন</string>
+    <string name="tool_merge">জুড়ুন</string>
+    <string name="tool_split">ভাগ করুন</string>
+    <string name="tool_compress">ছোট করুন</string>
+    <string name="tool_password">পাসওয়ার্ড</string>
+    <string name="tool_watermark">জলছাপ</string>
+    <string name="tool_images">PDF থেকে ছবি</string>
+    <string name="tool_sign">PDF-এ সই করুন</string>
+    <string name="ready_files">ফাইল: %1$d</string>
+    <string name="save_all">ডাউনলোডে সেভ করুন</string>
+    <string name="pdf_failed">এই PDF দিয়ে তা করা যায়নি।</string>
+    <string name="wrong_password">ভুল পাসওয়ার্ড, বা ফাইল নষ্ট।</string>
+    <string name="choose_pdf">একটি PDF বাছুন</string>
+    <string name="add_pdfs">PDF যোগ করুন</string>
+    <string name="by_ranges">পাতার পরিসর অনুযায়ী</string>
+    <string name="every_n">প্রতি কয়েক পাতায়</string>
+    <string name="pages_each">প্রতি ফাইলে পাতা</string>
+    <string name="ranges_hint">পরিসর, যেমন 1-3, 5</string>
+    <string name="watermark_text">ওয়াটারমার্কের লেখা</string>
+    <string name="diagonal">কোনাকুনি</string>
+    <string name="tiled">বারবার</string>
+    <string name="first_only">শুধু প্রথম পৃষ্ঠা</string>
+    <string name="size_percent">আকার: %1$d%%%</string>
+    <string name="opacity_percent">অস্বচ্ছতা: %1$d%%%</string>
+    <string name="sign_help">একটি সই বাছুন, তারপর পাতার যেখানে বসবে সেখানে চাপুন।</string>
+    <string name="previous">আগেরটি</string>
+    <string name="next">পরবর্তী</string>
+    <string name="compress_help">এখন %1$d KB। পাতা ছবি হয়ে যায়, তাই লেখা আর বাছা যাবে না।</string>
+    <string name="c_high">উচ্চ মান</string>
+    <string name="c_medium">মাঝারি</string>
+    <string name="c_small">সবচেয়ে ছোট</string>
+    <string name="new_size">নতুন আকার: %1$d KB</string>
+    <string name="new_password">নতুন পাসওয়ার্ড</string>
+    <string name="restrict">সম্পাদনা আটকান</string>
+    <string name="add_password">পাসওয়ার্ড দিন</string>
+    <string name="remove_password">পাসওয়ার্ড সরান</string>
+    <string name="to_library">লাইব্রেরিতে পাতা যোগ করুন</string>
+    <string name="image_to_text">ছবি থেকে লেখা</string>
+    <string name="widget_actions">দ্রুত কাজ</string>
+    <string name="widget_favourites">প্রিয় টুল</string>
+    <string name="widget_recent">সাম্প্রতিক নথি</string>
+    <string name="settings">সেটিংস</string>
+    <string name="help">সাহায্য</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="follow_system">সিস্টেম অনুযায়ী</string>
+    <string name="theme">থিম</string>
+    <string name="light">হালকা</string>
+    <string name="dark">গাঢ়</string>
+    <string name="black">পুরো কালো</string>
+    <string name="app_language">অ্যাপের ভাষা</string>
+    <string name="scanning">স্ক্যান করা</string>
+    <string name="storage">স্টোরেজ</string>
+    <string name="storage_use">ছবি: %1$d MB · অস্থায়ী ফাইল: %2$d MB</string>
+    <string name="clear_cache">অস্থায়ী ফাইল সাফ করুন</string>
+    <string name="erase">সব ডেটা মুছুন</string>
+    <string name="erase_q">এই ফোন থেকে সব নথি, ফোল্ডার, সই ও কোড মুছবেন? এটি ফেরানো যাবে না।</string>
+    <string name="about">পরিচিতি</string>
+    <string name="version">সংস্করণ %1$s</string>
+    <string name="about_text">Paperkite আপনার ফোনেই নথি স্ক্যান করে, পড়ে ও গুছিয়ে রাখে। এর ইন্টারনেট অনুমতি নেই, তাই কোথাও কিছু পাঠানো হয় না।</string>
+    <string name="licences">Paperkite Apache-2.0 লাইসেন্সের। এটি AndroidX ও Jetpack Compose, Tesseract4Android ও Tesseract, PdfBox-Android ও ZXing (সবই Apache-2.0), এবং নিজস্ব উদার লাইসেন্সের Leptonica ও Bouncy Castle ব্যবহার করে।</string>
+    <string name="search_help">সাহায্যে খুঁজুন</string>
+    <string name="welcome_title">Kit-এর সঙ্গে পরিচিত হন</string>
+    <string name="welcome_text">পাতা স্ক্যান করুন, লেখা পড়ুন, সই করুন ও PDF বানান। সবকিছু এই ফোনেই থাকে।</string>
+    <string name="welcome_language">আপনার ভাষা</string>
+    <string name="welcome_language_text">পরে সেটিংস থেকে বদলাতে পারবেন।</string>
+    <string name="welcome_camera">ক্যামেরা</string>
+    <string name="skip">এড়িয়ে যান</string>
+    <string name="shared_where">ছবি: %1$dটি। কোথায় রাখবেন?</string>
+    <string name="new_document">নতুন নথি</string>
+    <string-array name="tips">
+        <item>কাগজের চেয়ে গাঢ় জায়গায় পাতা রাখুন।</item>
+        <item>পাশ থেকে আসা দিনের আলোয় ফ্ল্যাশের চেয়ে ছায়া কম পড়ে।</item>
+        <item>নথির লেখা পড়িয়ে নিলে পরে যেকোনো শব্দ দিয়ে খুঁজে পাবেন।</item>
+        <item>ট্যাগ ফোল্ডারের বাইরেও চলে: এক নথিতে একাধিক থাকতে পারে।</item>
+        <item>কার্ডের দুই পিঠ আসল মাপে ছাপতে আইডি কার্ড মোড ব্যবহার করুন।</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>পাতা স্ক্যান করা</item>
+        <item>কার্ড ও বই</item>
+        <item>পাতা ঠিক করা</item>
+        <item>লেখা ও খোঁজ</item>
+        <item>সই করা</item>
+        <item>PDF টুল</item>
+        <item>QR কোড</item>
+        <item>মোছা নথি</item>
+        <item>আপনার ফাইল ও গোপনীয়তা</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>স্ক্যান চাপুন, ফোনটি পাতার উপর ধরুন ও রূপরেখার জন্য অপেক্ষা করুন। অটো চালু থাকলে স্থির থাকলেই ছবি ওঠে; নইলে ছবি তুলুন চাপুন। সব পাতা হলে হয়ে গেছে চাপুন।</item>
+        <item>আইডি কার্ড মোড সামনে ও পিছনের ছবি তোলে এবং আসল মাপে এক কাগজে ছাপতে পারে। বই মোড পাশাপাশি দুই পাতার একটি ছবিকে দুই ভাগ করে।</item>
+        <item>ক্রপ করতে, ঘোরাতে বা চেহারা বদলাতে পাতা খুলুন। আসল ছবি রাখা থাকে, তাই যখন খুশি মত বদলাতে পারেন।</item>
+        <item>নথিতে লেখা পড়ুন চাপুন। এরপর লাইব্রেরির খোঁজ ভিতরের শব্দ পায়, আর PDF-এ খোঁজা যায়। শুধু পাতায় থাকা ভাষা বাছুন। ভরসা করার আগে পড়া লেখা যাচাই করুন।</item>
+        <item>পাতা খুলে সই চাপুন। একবার সই এঁকে যেকোনো পাতায় বসান। আঁকা সই একটি ছবি, সার্টিফিকেট-ভিত্তিক ডিজিটাল সই নয়।</item>
+        <item>PDF পড়ুন, জুড়ুন, ভাগ করুন, ছোট করুন, লক করুন, ওয়াটারমার্ক দিন, ছবি বানান বা সই করুন। আসল ফাইল কখনও বদলায় না। ভোলা পাসওয়ার্ড ফেরানো যায় না।</item>
+        <item>ক্যামেরায় স্ক্যান করুন বা ছবি থেকে কোড পড়ুন। খোলার আগে কোডে কী আছে দেখুন, বিশেষ করে টাকা দেওয়ার সময়। নিজের কোডও বানাতে পারেন।</item>
+        <item>মোছা নথি সম্প্রতি মোছা-তে ৩০ দিন থাকে। সেটিংসে সব ডেটা মুছলে ফেরানো যায় না।</item>
+        <item>অ্যাপটির ইন্টারনেট অনুমতি নেই। আপনি শেয়ার করলেই কেবল ফাইল ফোন থেকে বাইরে যায়। অ্যাপ সরালে নথিও মুছে যায়, তাই দরকারিগুলো আগে এক্সপোর্ট করুন।</item>
+    </string-array>
+    <string name="select">বাছুন</string>
+    <string name="merge_n">%1$dটি জুড়ুন</string>
+    <string name="delete_n">%1$dটি মুছুন</string>
+    <string name="delete_n_q">%1$dটি নথি সম্প্রতি মোছা-তে সরাবেন?</string>
+    <string name="cut_between">পাতা %1$d ও %2$d-এর মাঝে কাটুন</string>
+    <string name="keep_original">মূলটি রাখুন</string>
+    <string name="split_into">%1$dটি নথিতে ভাগ করুন</string>
+    <string name="suggest_name">নাম সুপারিশ</string>
+    <string name="no_heading">এই নথির লেখায় কোনো শিরোনাম পাওয়া যায়নি।</string>
+    <string name="delete_tag_q">সব নথি থেকে “%1$s” ট্যাগ মুছবেন?</string>
+    <string name="no_tags">কোনো নথি থেকে ট্যাগ যোগ করুন।</string>
+    <string name="naming">নতুন নথির নাম</string>
+    <string name="naming_help">{date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} বা সংখ্যার জন্য {n} ব্যবহার করুন।</string>
+    <string name="new_template">নতুন ছাঁচ</string>
+    <string name="export_folder">ফোল্ডার এক্সপোর্ট</string>
+    <string name="one_pdf">একটি PDF হিসেবে সেভ</string>
+    <string name="zip_pdfs">PDF-এর ZIP সেভ করুন</string>
+    <string name="edit_text">লেখা সম্পাদনা</string>
+    <string name="preview">প্রিভিউ</string>
+</resources>

@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">നിങ്ങളുടെ മേശ</string>
+    <string name="scan">സ്കാൻ</string>
+    <string name="import_images">ചിത്രങ്ങൾ ഇറക്കുമതി ചെയ്യുക</string>
+    <string name="empty">ഇനിയും രേഖകളില്ല. ആദ്യത്തേതിനായി ഒരു പേജ് സ്കാൻ ചെയ്യുക.</string>
+    <string name="pages">%1$d പേജ്</string>
+    <string name="back">പിന്നോട്ട്</string>
+    <string name="cancel">റദ്ദാക്കുക</string>
+    <string name="delete">ഇല്ലാതാക്കുക</string>
+    <string name="rename">പേര് മാറ്റുക</string>
+    <string name="save">സേവ്</string>
+    <string name="name">പേര്</string>
+    <string name="delete_doc">\"%1$s\" എന്നേക്കുമായി ഇല്ലാതാക്കണോ?</string>
+    <string name="add_pages">പേജുകൾ ചേർക്കുക</string>
+    <string name="scan_pages">പേജുകൾ സ്കാൻ ചെയ്യുക</string>
+    <string name="export_pdf">PDF കയറ്റുമതി</string>
+    <string name="page_n">പേജ് %1$d</string>
+    <string name="check_crop">ക്രോപ്പ് പരിശോധിക്കുക</string>
+    <string name="earlier">മുന്നോട്ട് നീക്കുക</string>
+    <string name="later">പിന്നോട്ട് നീക്കുക</string>
+    <string name="mode_document">രേഖ</string>
+    <string name="mode_id">തിരിച്ചറിയൽ കാർഡ്</string>
+    <string name="mode_book">പുസ്തകം</string>
+    <string name="card_standard">സാധാരണ കാർഡ്</string>
+    <string name="card_passport">പാസ്‌പോർട്ട് പേജ്</string>
+    <string name="card_id2">ID-2 കാർഡ്</string>
+    <string name="portrait_card">നെടുകെയുള്ള കാർഡ്</string>
+    <string name="capture">ഫോട്ടോ എടുക്കുക</string>
+    <string name="auto">ഓട്ടോ</string>
+    <string name="grid">ഗ്രിഡ്</string>
+    <string name="torch">ടോർച്ച്</string>
+    <string name="import_short">ഇറക്കുമതി</string>
+    <string name="retake">വീണ്ടും എടുക്കുക</string>
+    <string name="remove">നീക്കുക</string>
+    <string name="done_pages">കഴിഞ്ഞു (%1$d)</string>
+    <string name="discard">ഈ സ്കാനിലെ പേജുകൾ ഉപേക്ഷിക്കണോ?</string>
+    <string name="discard_yes">ഉപേക്ഷിക്കുക</string>
+    <string name="front">മുൻവശം</string>
+    <string name="back_side">പിൻവശം</string>
+    <string name="facing">തുറന്ന രണ്ടു പേജുകളും</string>
+    <string name="both_done">രണ്ടു വശവും എടുത്തു. കഴിഞ്ഞു എന്നതിൽ തൊടുക.</string>
+    <string name="too_dark">വല്ലാതെ ഇരുട്ടാണ്. വെളിച്ചം കൂട്ടുക അല്ലെങ്കിൽ ടോർച്ച് ഉപയോഗിക്കുക.</string>
+    <string name="glare">കാർഡിൽ തിളക്കമുണ്ട്. അല്പം ചരിക്കുക.</string>
+    <string name="darker">പേജ് കടുത്ത നിറമുള്ള പ്രതലത്തിൽ വെക്കുക.</string>
+    <string name="steady">അനക്കാതെ പിടിക്കുക അല്ലെങ്കിൽ അടുത്തേക്ക് വരിക.</string>
+    <string name="ready_tap">തയ്യാർ. ഫോട്ടോ എടുക്കുക എന്നതിൽ തൊടുക.</string>
+    <string name="hold">അനങ്ങാതെ…</string>
+    <string name="ready">തയ്യാർ.</string>
+    <string name="camera_needed">സ്കാൻ ചെയ്യാൻ Paperkite-ന് ക്യാമറ വേണം. ഫോട്ടോകൾ ഇറക്കുമതി ചെയ്യുകയുമാകാം.</string>
+    <string name="allow_camera">ക്യാമറ അനുവദിക്കുക</string>
+    <string name="no_camera">ഇവിടെ ക്യാമറയില്ല. ഫോട്ടോകൾ ഇറക്കുമതി ചെയ്യാം.</string>
+    <string name="photo_failed">ആ ഫോട്ടോ സേവ് ചെയ്യാനായില്ല. ഇടം ഒഴിവാക്കി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="import_failed">ചില ചിത്രങ്ങൾ വായിക്കാനായില്ല.</string>
+    <string name="working">പ്രവർത്തിക്കുന്നു…</string>
+    <string name="crop">ക്രോപ്പ്</string>
+    <string name="detect">അരികുകൾ കണ്ടെത്തുക</string>
+    <string name="rotate_left">ഇടത്തോട്ട് തിരിക്കുക</string>
+    <string name="rotate_right">വലത്തോട്ട് തിരിക്കുക</string>
+    <string name="reset_crop">ക്രോപ്പ് പുനഃസജ്ജമാക്കുക</string>
+    <string name="apply_crop">ക്രോപ്പ് പ്രയോഗിക്കുക</string>
+    <string name="crop_help">മൂലകൾ പേജിന്റെ അരികുകളിലേക്ക് വലിക്കുക.</string>
+    <string name="no_edges">അരികുകൾ കണ്ടെത്തിയില്ല. മൂലകൾ വലിക്കുക.</string>
+    <string name="adjust">ക്രമപ്പെടുത്തുക</string>
+    <string name="intensity">തീവ്രത</string>
+    <string name="brightness">തെളിച്ചം</string>
+    <string name="contrast">കോൺട്രാസ്റ്റ്</string>
+    <string name="saturation">നിറക്കടുപ്പം</string>
+    <string name="sharpness">മൂർച്ച</string>
+    <string name="compare">താരതമ്യത്തിന് അമർത്തിപ്പിടിക്കുക</string>
+    <string name="reset_adjust">ക്രമപ്പെടുത്തൽ പുനഃസജ്ജമാക്കുക</string>
+    <string name="apply_all">ഈ രൂപം എല്ലാ പേജിലും പ്രയോഗിക്കുക</string>
+    <string name="delete_page">പേജ് ഇല്ലാതാക്കുക</string>
+    <string name="delete_page_q">ഈ പേജ് ഇല്ലാതാക്കണോ?</string>
+    <string name="f_original">അസ്സൽ</string>
+    <string name="f_auto">ഓട്ടോ</string>
+    <string name="f_magic">മാജിക് നിറം</string>
+    <string name="f_natural">സ്വാഭാവികം</string>
+    <string name="f_grayscale">ചാരനിറം</string>
+    <string name="f_bw">കറുപ്പും വെളുപ്പും</string>
+    <string name="f_whiteboard">വൈറ്റ്ബോർഡ്</string>
+    <string name="f_faded">മങ്ങിയ എഴുത്ത്</string>
+    <string name="f_vivid">തെളിച്ചനിറം</string>
+    <string name="f_screen">സ്ക്രീൻ</string>
+    <string name="page_size">താളിന്റെ വലുപ്പം</string>
+    <string name="letter">ലെറ്റർ</string>
+    <string name="legal">ലീഗൽ</string>
+    <string name="fit">ചിത്രത്തിനനുസരിച്ച്</string>
+    <string name="orientation">ദിശ</string>
+    <string name="o_auto">തനിയെ</string>
+    <string name="o_portrait">നെടുകെ</string>
+    <string name="o_landscape">കുറുകെ</string>
+    <string name="two_per_sheet">ഒരു താളിൽ രണ്ടു പേജ്</string>
+    <string name="book_layout">പുസ്തക വിന്യാസം</string>
+    <string name="margin">മാർജിൻ: %1$d pt</string>
+    <string name="numbers">പേജ് നമ്പറുകൾ</string>
+    <string name="real_size">മുന്നും പിന്നും ഒരു A4 താളിൽ യഥാർഥ വലുപ്പത്തിൽ</string>
+    <string name="save_pdf">PDF സേവ് ചെയ്യുക</string>
+    <string name="share_pdf">PDF പങ്കിടുക</string>
+    <string name="save_zip">ചിത്രങ്ങളുടെ ZIP സേവ് ചെയ്യുക</string>
+    <string name="saved_downloads">ഡൗൺലോഡ്സിൽ സേവ് ചെയ്തു</string>
+    <string name="export_failed">കയറ്റുമതി ചെയ്യാനായില്ല. കുറച്ച് പേജുകൾ ശ്രമിക്കുക.</string>
+    <string name="scan_name">സ്കാൻ</string>
+    <string name="new_folder">പുതിയ ഫോൾഡർ</string>
+    <string name="trash">അടുത്തിടെ ഇല്ലാതാക്കിയവ</string>
+    <string name="delete_folder">ഫോൾഡർ ഇല്ലാതാക്കുക</string>
+    <string name="delete_folder_q">\"%1$s\" ഫോൾഡർ ഇല്ലാതാക്കണോ? അതിലെ രേഖകൾ നിലനിൽക്കും.</string>
+    <string name="search">പേര്, ടാഗ്, എഴുത്ത് തിരയുക</string>
+    <string name="sort_updated">പുതിയത് ആദ്യം</string>
+    <string name="sort_name">പേര്</string>
+    <string name="sort_pages">കൂടുതൽ പേജുള്ളവ</string>
+    <string name="no_results">ഒന്നും പൊരുത്തപ്പെട്ടില്ല.</string>
+    <string name="nothing_here">ഇവിടെ ഒന്നുമില്ല.</string>
+    <string name="empty_trash">അടുത്തിടെ ഇല്ലാതാക്കിയവ ഒഴിവാക്കുക</string>
+    <string name="empty_trash_q">%1$d രേഖകൾ എന്നേക്കുമായി ഇല്ലാതാക്കണോ?</string>
+    <string name="days_left">ബാക്കി ദിവസം: %1$d</string>
+    <string name="restore">വീണ്ടെടുക്കുക</string>
+    <string name="delete_forever">എന്നേക്കുമായി ഇല്ലാതാക്കുക</string>
+    <string name="to_trash_q">“%1$s” അടുത്തിടെ ഇല്ലാതാക്കിയവയിലേക്ക് നീക്കണോ?</string>
+    <string name="move">നീക്കുക</string>
+    <string name="no_folder">ഫോൾഡറില്ല</string>
+    <string name="tags">ടാഗുകൾ</string>
+    <string name="new_tag">പുതിയ ടാഗ്</string>
+    <string name="add_tag">ടാഗ് ചേർക്കുക</string>
+    <string name="done">കഴിഞ്ഞു</string>
+    <string name="read_text">എഴുത്ത് വായിക്കുക</string>
+    <string name="text">എഴുത്ത്</string>
+    <string name="copy">പകർത്തുക</string>
+    <string name="copied">പകർത്തി</string>
+    <string name="share">പങ്കിടുക</string>
+    <string name="save_txt">ടെക്സ്റ്റ് ഫയൽ സേവ് ചെയ്യുക</string>
+    <string name="read_again">വീണ്ടും വായിക്കുക</string>
+    <string name="languages">വായനാ ഭാഷകൾ</string>
+    <string name="languages_help">പേജിലുള്ള ഭാഷകൾ മാത്രം തിരഞ്ഞെടുത്ത് വീണ്ടും വായിക്കുക.</string>
+    <string name="find">എഴുത്തിൽ കണ്ടെത്തുക</string>
+    <string name="not_read">ഇനിയും വായിച്ചിട്ടില്ല, അല്ലെങ്കിൽ പിന്നീട് മാറി. വീണ്ടും വായിക്കുക തൊടുക.</string>
+    <string name="no_text">ഈ പേജിൽ എഴുത്ത് കണ്ടെത്തിയില്ല.</string>
+    <string name="read_failed">എഴുത്ത് വായിക്കാനായില്ല.</string>
+    <string name="searchable">തിരയാവുന്ന എഴുത്ത്</string>
+    <string name="sign">ഒപ്പ്</string>
+    <string name="ink_navy">കടുംനീല</string>
+    <string name="ink_black">കറുപ്പ്</string>
+    <string name="ink_blue">നീല</string>
+    <string name="ink_red">ചുവപ്പ്</string>
+    <string name="draw_signature">ഒപ്പ് വരയ്ക്കുക</string>
+    <string name="draw_here">ഇവിടെ വിരൽകൊണ്ട് വരയ്ക്കുക</string>
+    <string name="clear">മായ്ക്കുക</string>
+    <string name="add_text">എഴുത്ത് ചേർക്കുക</string>
+    <string name="add_date">തീയതി ചേർക്കുക</string>
+    <string name="add_tick">ടിക്ക് ചേർക്കുക</string>
+    <string name="add_box">പെട്ടി ചേർക്കുക</string>
+    <string name="saved_signatures">സേവ് ചെയ്ത ഒപ്പുകൾ (വെക്കാൻ തൊടുക)</string>
+    <string name="signature_n">ഒപ്പ് %1$d</string>
+    <string name="smaller">ചെറുതാക്കുക</string>
+    <string name="larger">വലുതാക്കുക</string>
+    <string name="remove_mark">പേജിൽനിന്ന് നീക്കുക</string>
+    <string name="page_to_sign">ഒപ്പിടുന്ന പേജ്. നീക്കാൻ ഇനം വലിക്കുക.</string>
+    <string name="mark">പേജിലെ ഇനം</string>
+    <string name="delete_signature_q">സേവ് ചെയ്ത ഈ ഒപ്പ് ഇല്ലാതാക്കണോ?</string>
+    <string name="qr">QR കോഡുകൾ</string>
+    <string name="scan_code">കോഡ് സ്കാൻ ചെയ്യുക</string>
+    <string name="make_code">കോഡ് ഉണ്ടാക്കുക</string>
+    <string name="qr_link">ലിങ്ക്</string>
+    <string name="qr_upi">UPI പണമിടപാട്</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">കോൺടാക്റ്റ്</string>
+    <string name="qr_email">ഇമെയിൽ</string>
+    <string name="qr_phone">ഫോൺ</string>
+    <string name="qr_text">എഴുത്ത്</string>
+    <string name="insecure">ഈ ലിങ്ക് എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ല (http).</string>
+    <string name="open">തുറക്കുക</string>
+    <string name="save_contact">കോൺടാക്റ്റ് സേവ് ചെയ്യുക</string>
+    <string name="wifi_settings">പാസ്‌വേഡ് പകർത്തി Wi-Fi സെറ്റിംഗ്സ് തുറക്കുക</string>
+    <string name="no_app">ഇത് തുറക്കാൻ ഒരു ആപ്പുമില്ല.</string>
+    <string name="network">ശൃംഖലയുടെ പേര്</string>
+    <string name="password">പാസ്‌വേഡ്</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">സ്വീകർത്താവിന്റെ പേര്</string>
+    <string name="amount">തുക</string>
+    <string name="your_code">നിങ്ങളുടെ QR കോഡ്</string>
+    <string name="from_picture">ചിത്രത്തിൽനിന്ന് വായിക്കുക</string>
+    <string name="no_code">ആ ചിത്രത്തിൽ കോഡ് കണ്ടില്ല.</string>
+    <string name="history">ചരിത്രം</string>
+    <string name="clear_history">ചരിത്രം മായ്ക്കുക</string>
+    <string name="scan_another">മറ്റൊന്ന് സ്കാൻ ചെയ്യുക</string>
+    <string name="tools">PDF ടൂളുകൾ</string>
+    <string name="tool_read">PDF വായിക്കുക</string>
+    <string name="tool_merge">ചേർക്കുക</string>
+    <string name="tool_split">വിഭജിക്കുക</string>
+    <string name="tool_compress">ചുരുക്കുക</string>
+    <string name="tool_password">പാസ്‌വേഡ്</string>
+    <string name="tool_watermark">വാട്ടർമാർക്ക്</string>
+    <string name="tool_images">PDF-ൽനിന്ന് ചിത്രങ്ങൾ</string>
+    <string name="tool_sign">PDF-ൽ ഒപ്പിടുക</string>
+    <string name="ready_files">ഫയലുകൾ: %1$d</string>
+    <string name="save_all">ഡൗൺലോഡ്സിലേക്ക് സേവ് ചെയ്യുക</string>
+    <string name="pdf_failed">ഈ PDF കൊണ്ട് അത് ചെയ്യാനായില്ല.</string>
+    <string name="wrong_password">തെറ്റായ പാസ്‌വേഡ്, അല്ലെങ്കിൽ ഫയൽ കേടാണ്.</string>
+    <string name="choose_pdf">PDF തിരഞ്ഞെടുക്കുക</string>
+    <string name="add_pdfs">PDF ചേർക്കുക</string>
+    <string name="by_ranges">പേജ് ശ്രേണികൾ അനുസരിച്ച്</string>
+    <string name="every_n">ഏതാനും പേജ് ഇടവിട്ട്</string>
+    <string name="pages_each">ഓരോ ഫയലിലും പേജുകൾ</string>
+    <string name="ranges_hint">ശ്രേണികൾ, ഉദാ. 1-3, 5</string>
+    <string name="watermark_text">വാട്ടർമാർക്ക് എഴുത്ത്</string>
+    <string name="diagonal">കോണോടുകോൺ</string>
+    <string name="tiled">ആവർത്തിച്ച്</string>
+    <string name="first_only">ആദ്യ പേജിൽ മാത്രം</string>
+    <string name="size_percent">വലുപ്പം: %1$d%%%</string>
+    <string name="opacity_percent">അതാര്യത: %1$d%%%</string>
+    <string name="sign_help">ഒപ്പ് തിരഞ്ഞെടുത്ത് പേജിൽ വെക്കേണ്ട ഇടത്ത് തൊടുക.</string>
+    <string name="previous">മുമ്പത്തേത്</string>
+    <string name="next">അടുത്തത്</string>
+    <string name="compress_help">ഇപ്പോൾ %1$d KB. പേജുകൾ ചിത്രങ്ങളാകുന്നതിനാൽ എഴുത്ത് തിരഞ്ഞെടുക്കാനാവില്ല.</string>
+    <string name="c_high">ഉയർന്ന നിലവാരം</string>
+    <string name="c_medium">ഇടത്തരം</string>
+    <string name="c_small">ഏറ്റവും ചെറുത്</string>
+    <string name="new_size">പുതിയ വലുപ്പം: %1$d KB</string>
+    <string name="new_password">പുതിയ പാസ്‌വേഡ്</string>
+    <string name="restrict">തിരുത്തൽ തടയുക</string>
+    <string name="add_password">പാസ്‌വേഡ് ഇടുക</string>
+    <string name="remove_password">പാസ്‌വേഡ് നീക്കുക</string>
+    <string name="to_library">ശേഖരത്തിൽ പേജുകൾ ചേർക്കുക</string>
+    <string name="image_to_text">ചിത്രത്തിൽനിന്ന് എഴുത്ത്</string>
+    <string name="widget_actions">പെട്ടെന്നുള്ള പ്രവർത്തനങ്ങൾ</string>
+    <string name="widget_favourites">ഇഷ്ട ടൂളുകൾ</string>
+    <string name="widget_recent">സമീപകാല രേഖകൾ</string>
+    <string name="settings">സെറ്റിംഗ്സ്</string>
+    <string name="help">സഹായം</string>
+    <string name="close">അടയ്ക്കുക</string>
+    <string name="follow_system">സിസ്റ്റം പോലെ</string>
+    <string name="theme">തീം</string>
+    <string name="light">ഇളം</string>
+    <string name="dark">ഇരുണ്ടത്</string>
+    <string name="black">തനി കറുപ്പ്</string>
+    <string name="app_language">ആപ്പ് ഭാഷ</string>
+    <string name="scanning">സ്കാനിംഗ്</string>
+    <string name="storage">സ്റ്റോറേജ്</string>
+    <string name="storage_use">ഫോട്ടോകൾ: %1$d MB · താൽക്കാലിക ഫയലുകൾ: %2$d MB</string>
+    <string name="clear_cache">താൽക്കാലിക ഫയലുകൾ മായ്ക്കുക</string>
+    <string name="erase">എല്ലാ ഡാറ്റയും മായ്ക്കുക</string>
+    <string name="erase_q">ഈ ഫോണിലെ എല്ലാ രേഖകളും ഫോൾഡറുകളും ഒപ്പുകളും കോഡുകളും ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാവില്ല.</string>
+    <string name="about">വിവരം</string>
+    <string name="version">പതിപ്പ് %1$s</string>
+    <string name="about_text">Paperkite നിങ്ങളുടെ ഫോണിൽത്തന്നെ രേഖകൾ സ്കാൻ ചെയ്ത് വായിച്ച് അടുക്കുന്നു. ഇന്റർനെറ്റ് അനുമതിയില്ലാത്തതിനാൽ ഒന്നും എങ്ങോട്ടും അയയ്ക്കില്ല.</string>
+    <string name="licences">Paperkite Apache-2.0 ലൈസൻസിലാണ്. AndroidX, Jetpack Compose, Tesseract4Android, Tesseract, PdfBox-Android, ZXing (എല്ലാം Apache-2.0), സ്വന്തം ഉദാര ലൈസൻസുള്ള Leptonica, Bouncy Castle എന്നിവ ഉപയോഗിക്കുന്നു.</string>
+    <string name="search_help">സഹായത്തിൽ തിരയുക</string>
+    <string name="welcome_title">Kit-നെ പരിചയപ്പെടൂ</string>
+    <string name="welcome_text">പേജുകൾ സ്കാൻ ചെയ്യുക, എഴുത്ത് വായിക്കുക, ഒപ്പിടുക, PDF ഉണ്ടാക്കുക. എല്ലാം ഈ ഫോണിൽത്തന്നെ.</string>
+    <string name="welcome_language">നിങ്ങളുടെ ഭാഷ</string>
+    <string name="welcome_language_text">പിന്നീട് സെറ്റിംഗ്സിൽ മാറ്റാം.</string>
+    <string name="welcome_camera">ക്യാമറ</string>
+    <string name="skip">ഒഴിവാക്കുക</string>
+    <string name="shared_where">ചിത്രങ്ങൾ: %1$d. എവിടെ വെക്കണം?</string>
+    <string name="new_document">പുതിയ രേഖ</string>
+    <string-array name="tips">
+        <item>കടലാസിനെക്കാൾ കടുത്ത പ്രതലത്തിൽ പേജ് വെക്കുക.</item>
+        <item>വശത്തുനിന്നുള്ള പകൽവെളിച്ചത്തിൽ ഫ്ലാഷിനെക്കാൾ നിഴൽ കുറവാണ്.</item>
+        <item>രേഖയിലെ എഴുത്ത് വായിപ്പിച്ചാൽ പിന്നീട് ഏതു വാക്കുകൊണ്ടും കണ്ടെത്താം.</item>
+        <item>ടാഗുകൾ ഫോൾഡറുകൾക്കപ്പുറം: ഒരു രേഖയ്ക്ക് പലതാകാം.</item>
+        <item>കാർഡിന്റെ രണ്ടു വശവും യഥാർഥ വലുപ്പത്തിൽ അച്ചടിക്കാൻ തിരിച്ചറിയൽ കാർഡ് രീതി ഉപയോഗിക്കുക.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>പേജ് സ്കാൻ ചെയ്യൽ</item>
+        <item>കാർഡുകളും പുസ്തകങ്ങളും</item>
+        <item>പേജ് ശരിയാക്കൽ</item>
+        <item>എഴുത്തും തിരയലും</item>
+        <item>ഒപ്പിടൽ</item>
+        <item>PDF ടൂളുകൾ</item>
+        <item>QR കോഡുകൾ</item>
+        <item>ഇല്ലാതാക്കിയ രേഖകൾ</item>
+        <item>നിങ്ങളുടെ ഫയലുകളും സ്വകാര്യതയും</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>സ്കാൻ തൊട്ട് ഫോൺ പേജിനു മുകളിൽ പിടിച്ച് ചട്ടക്കൂടിനായി കാക്കുക. ഓട്ടോ ഓണാണെങ്കിൽ അനങ്ങാതെ പിടിക്കുമ്പോൾ ഫോട്ടോ എടുക്കും; അല്ലെങ്കിൽ ഫോട്ടോ എടുക്കുക തൊടുക. എല്ലാ പേജും ആയാൽ കഴിഞ്ഞു തൊടുക.</item>
+        <item>തിരിച്ചറിയൽ കാർഡ് രീതി മുന്നും പിന്നും എടുത്ത് യഥാർഥ വലുപ്പത്തിൽ ഒരു താളിൽ അച്ചടിക്കും. പുസ്തക രീതി അടുത്തടുത്ത രണ്ടു പേജിന്റെ ഫോട്ടോ രണ്ടാക്കും.</item>
+        <item>ക്രോപ്പ് ചെയ്യാനോ തിരിക്കാനോ രൂപം മാറ്റാനോ പേജ് തുറക്കുക. അസ്സൽ ഫോട്ടോ സൂക്ഷിക്കുന്നതിനാൽ എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.</item>
+        <item>രേഖയിൽ എഴുത്ത് വായിക്കുക തൊടുക. പിന്നെ ശേഖരത്തിലെ തിരയൽ അകത്തെ വാക്കുകൾ കണ്ടെത്തും, PDF-ലും തിരയാം. പേജിലുള്ള ഭാഷകൾ മാത്രം തിരഞ്ഞെടുക്കുക. വിശ്വസിക്കുംമുമ്പ് വായിച്ചത് പരിശോധിക്കുക.</item>
+        <item>പേജ് തുറന്ന് ഒപ്പ് തൊടുക. ഒരിക്കൽ ഒപ്പ് വരച്ച് ഏതു പേജിലും വെക്കാം. വരച്ച ഒപ്പ് ഒരു ചിത്രമാണ്, സർട്ടിഫിക്കറ്റ് അധിഷ്ഠിത ഡിജിറ്റൽ ഒപ്പല്ല.</item>
+        <item>PDF വായിക്കുക, ചേർക്കുക, വിഭജിക്കുക, ചുരുക്കുക, പൂട്ടുക, വാട്ടർമാർക്ക് ഇടുക, ചിത്രമാക്കുക, ഒപ്പിടുക. അസ്സൽ ഫയൽ ഒരിക്കലും മാറില്ല. മറന്ന പാസ്‌വേഡ് വീണ്ടെടുക്കാനാവില്ല.</item>
+        <item>ക്യാമറ കൊണ്ട് സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ ചിത്രത്തിൽനിന്ന് കോഡ് വായിക്കുക. തുറക്കുംമുമ്പ്, പ്രത്യേകിച്ച് പണമിടപാടിൽ, കോഡിലെന്താണെന്ന് നോക്കുക. സ്വന്തം കോഡും ഉണ്ടാക്കാം.</item>
+        <item>ഇല്ലാതാക്കിയ രേഖകൾ അടുത്തിടെ ഇല്ലാതാക്കിയവയിൽ 30 ദിവസം ഉണ്ടാകും. സെറ്റിംഗ്സിൽ എല്ലാ ഡാറ്റയും മായ്ച്ചാൽ തിരിച്ചുകിട്ടില്ല.</item>
+        <item>ആപ്പിന് ഇന്റർനെറ്റ് അനുമതിയില്ല. നിങ്ങൾ പങ്കിടുമ്പോൾ മാത്രമാണ് ഫയലുകൾ ഫോണിൽനിന്ന് പുറത്തുപോകുന്നത്. ആപ്പ് നീക്കിയാൽ രേഖകളും പോകും, ആവശ്യമുള്ളവ ആദ്യം കയറ്റുമതി ചെയ്യുക.</item>
+    </string-array>
+    <string name="select">തിരഞ്ഞെടുക്കുക</string>
+    <string name="merge_n">%1$d എണ്ണം ചേർക്കുക</string>
+    <string name="delete_n">%1$d എണ്ണം ഇല്ലാതാക്കുക</string>
+    <string name="delete_n_q">%1$d രേഖകൾ അടുത്തിടെ ഇല്ലാതാക്കിയവയിലേക്ക് നീക്കണോ?</string>
+    <string name="cut_between">പേജ് %1$d, %2$d എന്നിവയ്ക്കിടയിൽ മുറിക്കുക</string>
+    <string name="keep_original">അസ്സൽ സൂക്ഷിക്കുക</string>
+    <string name="split_into">%1$d രേഖകളായി വിഭജിക്കുക</string>
+    <string name="suggest_name">പേര് നിർദേശിക്കുക</string>
+    <string name="no_heading">ഈ രേഖയിലെ എഴുത്തിൽ തലക്കെട്ട് കണ്ടില്ല.</string>
+    <string name="delete_tag_q">എല്ലാ രേഖകളിൽനിന്നും “%1$s” ടാഗ് നീക്കണോ?</string>
+    <string name="no_tags">ഒരു രേഖയിൽനിന്ന് ടാഗുകൾ ചേർക്കുക.</string>
+    <string name="naming">പുതിയ രേഖകളുടെ പേര്</string>
+    <string name="naming_help">{date}, {time}, {datetime}, {year}, {month}, {day}, {weekday}, അല്ലെങ്കിൽ നമ്പറിന് {n} ഉപയോഗിക്കുക.</string>
+    <string name="new_template">പുതിയ മാതൃക</string>
+    <string name="export_folder">ഫോൾഡർ കയറ്റുമതി</string>
+    <string name="one_pdf">ഒറ്റ PDF ആയി സേവ് ചെയ്യുക</string>
+    <string name="zip_pdfs">PDF-കളുടെ ZIP സേവ് ചെയ്യുക</string>
+    <string name="edit_text">എഴുത്ത് തിരുത്തുക</string>
+    <string name="preview">പ്രിവ്യൂ</string>
+</resources>

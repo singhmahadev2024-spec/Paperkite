@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">உங்கள் மேசை</string>
+    <string name="scan">ஸ்கேன்</string>
+    <string name="import_images">படங்களை இறக்குமதி செய்</string>
+    <string name="empty">இன்னும் ஆவணங்கள் இல்லை. முதலாவதை உருவாக்க ஒரு பக்கத்தை ஸ்கேன் செய்யவும்.</string>
+    <string name="pages">%1$d பக்கம்</string>
+    <string name="back">பின்செல்</string>
+    <string name="cancel">ரத்து</string>
+    <string name="delete">நீக்கு</string>
+    <string name="rename">பெயர் மாற்று</string>
+    <string name="save">சேமி</string>
+    <string name="name">பெயர்</string>
+    <string name="delete_doc">\"%1$s\" ஐ நிரந்தரமாக நீக்கவா?</string>
+    <string name="add_pages">பக்கங்கள் சேர்</string>
+    <string name="scan_pages">பக்கங்களை ஸ்கேன் செய்</string>
+    <string name="export_pdf">PDF ஏற்றுமதி</string>
+    <string name="page_n">பக்கம் %1$d</string>
+    <string name="check_crop">செதுக்கலைச் சரிபார்க்கவும்</string>
+    <string name="earlier">முன்னே நகர்த்து</string>
+    <string name="later">பின்னே நகர்த்து</string>
+    <string name="mode_document">ஆவணம்</string>
+    <string name="mode_id">அடையாள அட்டை</string>
+    <string name="mode_book">புத்தகம்</string>
+    <string name="card_standard">வழக்கமான அட்டை</string>
+    <string name="card_passport">கடவுச்சீட்டுப் பக்கம்</string>
+    <string name="card_id2">ID-2 அட்டை</string>
+    <string name="portrait_card">நெடுக்கு அட்டை</string>
+    <string name="capture">படமெடு</string>
+    <string name="auto">தானி</string>
+    <string name="grid">கட்டம்</string>
+    <string name="torch">டார்ச்</string>
+    <string name="import_short">இறக்குமதி</string>
+    <string name="retake">மீண்டும் எடு</string>
+    <string name="remove">அகற்று</string>
+    <string name="done_pages">முடிந்தது (%1$d)</string>
+    <string name="discard">இந்த ஸ்கேனின் பக்கங்களைக் கைவிடவா?</string>
+    <string name="discard_yes">கைவிடு</string>
+    <string name="front">முன்புறம்</string>
+    <string name="back_side">பின்புறம்</string>
+    <string name="facing">திறந்த இரு பக்கங்கள்</string>
+    <string name="both_done">இருபுறமும் எடுக்கப்பட்டன. முடிந்தது தட்டவும்.</string>
+    <string name="too_dark">மிக இருட்டு. வெளிச்சம் கூட்டவும் அல்லது டார்ச் பயன்படுத்தவும்.</string>
+    <string name="glare">அட்டையில் ஒளி பளிச்சிடுகிறது. சற்றுச் சாய்க்கவும்.</string>
+    <string name="darker">பக்கத்தை அடர் நிறப் பரப்பில் வைக்கவும்.</string>
+    <string name="steady">அசையாமல் பிடிக்கவும் அல்லது அருகே வரவும்.</string>
+    <string name="ready_tap">தயார். படமெடு தட்டவும்.</string>
+    <string name="hold">அசையாதீர்…</string>
+    <string name="ready">தயார்.</string>
+    <string name="camera_needed">ஸ்கேன் செய்ய Paperkite-க்கு கேமரா தேவை. படங்களை இறக்குமதியும் செய்யலாம்.</string>
+    <string name="allow_camera">கேமராவை அனுமதி</string>
+    <string name="no_camera">இங்கே கேமரா இல்லை. படங்களை இறக்குமதி செய்யலாம்.</string>
+    <string name="photo_failed">அப்படத்தைச் சேமிக்க முடியவில்லை. இடத்தைக் காலி செய்து மீண்டும் முயலவும்.</string>
+    <string name="import_failed">சில படங்களைப் படிக்க முடியவில்லை.</string>
+    <string name="working">செயல்படுகிறது…</string>
+    <string name="crop">வெட்டு</string>
+    <string name="detect">ஓரங்களைக் கண்டறி</string>
+    <string name="rotate_left">இடப்புறம் திருப்பு</string>
+    <string name="rotate_right">வலப்புறம் திருப்பு</string>
+    <string name="reset_crop">வெட்டலை மீட்டமை</string>
+    <string name="apply_crop">வெட்டலைச் செயல்படுத்து</string>
+    <string name="crop_help">மூலைகளைப் பக்கத்தின் ஓரங்களுக்கு இழுக்கவும்.</string>
+    <string name="no_edges">ஓரங்கள் தெரியவில்லை. மூலைகளை இழுக்கவும்.</string>
+    <string name="adjust">சரிசெய்</string>
+    <string name="intensity">தீவிரம்</string>
+    <string name="brightness">ஒளிர்வு</string>
+    <string name="contrast">வேறுபாடு</string>
+    <string name="saturation">நிறச்செறிவு</string>
+    <string name="sharpness">கூர்மை</string>
+    <string name="compare">ஒப்பிட அழுத்திப் பிடி</string>
+    <string name="reset_adjust">சரிசெய்தலை மீட்டமை</string>
+    <string name="apply_all">இந்தத் தோற்றத்தை எல்லாப் பக்கங்களுக்கும் இடு</string>
+    <string name="delete_page">பக்கத்தை நீக்கு</string>
+    <string name="delete_page_q">இந்தப் பக்கத்தை நீக்கவா?</string>
+    <string name="f_original">அசல்</string>
+    <string name="f_auto">தானி</string>
+    <string name="f_magic">மாய நிறம்</string>
+    <string name="f_natural">இயல்பு</string>
+    <string name="f_grayscale">சாம்பல்</string>
+    <string name="f_bw">கருப்பு-வெள்ளை</string>
+    <string name="f_whiteboard">வெண்பலகை</string>
+    <string name="f_faded">மங்கிய உரை</string>
+    <string name="f_vivid">பளீர்</string>
+    <string name="f_screen">திரை</string>
+    <string name="page_size">தாள் அளவு</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">படத்தின் அளவுக்கு</string>
+    <string name="orientation">திசை</string>
+    <string name="o_auto">தானாக</string>
+    <string name="o_portrait">நீளவாக்கு</string>
+    <string name="o_landscape">அகலவாக்கு</string>
+    <string name="two_per_sheet">ஒரு தாளில் இரு பக்கங்கள்</string>
+    <string name="book_layout">புத்தக அமைப்பு</string>
+    <string name="margin">ஓர இடைவெளி: %1$d pt</string>
+    <string name="numbers">பக்க எண்கள்</string>
+    <string name="real_size">முன்னும் பின்னும் ஒரே A4 தாளில் உண்மை அளவில்</string>
+    <string name="save_pdf">PDF சேமி</string>
+    <string name="share_pdf">PDF பகிர்</string>
+    <string name="save_zip">படங்களின் ZIP சேமி</string>
+    <string name="saved_downloads">பதிவிறக்கங்களில் சேமிக்கப்பட்டது</string>
+    <string name="export_failed">ஏற்றுமதி முடியவில்லை. குறைவான பக்கங்களுடன் முயலவும்.</string>
+    <string name="scan_name">ஸ்கேன்</string>
+    <string name="new_folder">புதிய கோப்புறை</string>
+    <string name="trash">சமீபத்தில் நீக்கியவை</string>
+    <string name="delete_folder">கோப்புறையை நீக்கு</string>
+    <string name="delete_folder_q">\"%1$s\" கோப்புறையை நீக்கவா? அதன் ஆவணங்கள் இருக்கும்.</string>
+    <string name="search">பெயர், குறிச்சொல், உரை தேடு</string>
+    <string name="sort_updated">புதியவை முதலில்</string>
+    <string name="sort_name">பெயர்</string>
+    <string name="sort_pages">அதிகப் பக்கங்கள்</string>
+    <string name="no_results">எதுவும் பொருந்தவில்லை.</string>
+    <string name="nothing_here">இங்கே எதுவும் இல்லை.</string>
+    <string name="empty_trash">சமீபத்தில் நீக்கியவையைக் காலிசெய்</string>
+    <string name="empty_trash_q">%1$d ஆவணங்களை நிரந்தரமாக நீக்கவா?</string>
+    <string name="days_left">மீதி நாட்கள்: %1$d</string>
+    <string name="restore">மீட்டெடு</string>
+    <string name="delete_forever">நிரந்தரமாக நீக்கு</string>
+    <string name="to_trash_q">“%1$s” ஐ சமீபத்தில் நீக்கியவைக்கு நகர்த்தவா?</string>
+    <string name="move">நகர்த்து</string>
+    <string name="no_folder">கோப்புறை இல்லை</string>
+    <string name="tags">குறிச்சொற்கள்</string>
+    <string name="new_tag">புதிய குறிச்சொல்</string>
+    <string name="add_tag">குறிச்சொல் சேர்</string>
+    <string name="done">முடிந்தது</string>
+    <string name="read_text">உரையைப் படி</string>
+    <string name="text">உரை</string>
+    <string name="copy">நகலெடு</string>
+    <string name="copied">நகலெடுக்கப்பட்டது</string>
+    <string name="share">பகிர்</string>
+    <string name="save_txt">உரைக் கோப்பைச் சேமி</string>
+    <string name="read_again">மீண்டும் படி</string>
+    <string name="languages">வாசிப்பு மொழிகள்</string>
+    <string name="languages_help">பக்கத்தில் உள்ள மொழிகளை மட்டும் தேர்ந்து மீண்டும் படிக்கவும்.</string>
+    <string name="find">உரையில் தேடு</string>
+    <string name="not_read">இன்னும் படிக்கவில்லை, அல்லது பிறகு மாறியது. மீண்டும் படி என்பதைத் தட்டவும்.</string>
+    <string name="no_text">இந்தப் பக்கத்தில் உரை இல்லை.</string>
+    <string name="read_failed">உரையைப் படிக்க முடியவில்லை.</string>
+    <string name="searchable">தேடக்கூடிய உரை</string>
+    <string name="sign">கையெழுத்து</string>
+    <string name="ink_navy">கருநீலம்</string>
+    <string name="ink_black">கருப்பு</string>
+    <string name="ink_blue">நீலம்</string>
+    <string name="ink_red">சிவப்பு</string>
+    <string name="draw_signature">கையொப்பம் வரை</string>
+    <string name="draw_here">இங்கே விரலால் வரையவும்</string>
+    <string name="clear">அழி</string>
+    <string name="add_text">உரை சேர்</string>
+    <string name="add_date">தேதி சேர்</string>
+    <string name="add_tick">டிக் சேர்</string>
+    <string name="add_box">கட்டம் சேர்</string>
+    <string name="saved_signatures">சேமித்த கையொப்பங்கள் (வைக்கத் தட்டவும்)</string>
+    <string name="signature_n">கையொப்பம் %1$d</string>
+    <string name="smaller">சிறிதாக்கு</string>
+    <string name="larger">பெரிதாக்கு</string>
+    <string name="remove_mark">பக்கத்திலிருந்து அகற்று</string>
+    <string name="page_to_sign">கையொப்பமிடும் பக்கம். நகர்த்த ஒன்றை இழுக்கவும்.</string>
+    <string name="mark">பக்கத்தில் உள்ளது</string>
+    <string name="delete_signature_q">சேமித்த இந்தக் கையொப்பத்தை நீக்கவா?</string>
+    <string name="qr">QR குறியீடுகள்</string>
+    <string name="scan_code">குறியீட்டை ஸ்கேன் செய்</string>
+    <string name="make_code">குறியீடு உருவாக்கு</string>
+    <string name="qr_link">இணைப்பு</string>
+    <string name="qr_upi">UPI பணம்</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">தொடர்பு</string>
+    <string name="qr_email">மின்னஞ்சல்</string>
+    <string name="qr_phone">தொலைபேசி</string>
+    <string name="qr_text">உரை</string>
+    <string name="insecure">இந்த இணைப்பு குறியாக்கம் செய்யப்படவில்லை (http).</string>
+    <string name="open">திற</string>
+    <string name="save_contact">தொடர்பைச் சேமி</string>
+    <string name="wifi_settings">கடவுச்சொல்லை நகலெடுத்து Wi-Fi அமைப்புகளைத் திற</string>
+    <string name="no_app">இதைத் திறக்கும் செயலி இல்லை.</string>
+    <string name="network">வலையமைப்புப் பெயர்</string>
+    <string name="password">கடவுச்சொல்</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">பெறுபவர் பெயர்</string>
+    <string name="amount">தொகை</string>
+    <string name="your_code">உங்கள் QR குறியீடு</string>
+    <string name="from_picture">படத்திலிருந்து படி</string>
+    <string name="no_code">அந்தப் படத்தில் குறியீடு இல்லை.</string>
+    <string name="history">வரலாறு</string>
+    <string name="clear_history">வரலாற்றை அழி</string>
+    <string name="scan_another">இன்னொன்றை ஸ்கேன் செய்</string>
+    <string name="tools">PDF கருவிகள்</string>
+    <string name="tool_read">PDF படி</string>
+    <string name="tool_merge">இணை</string>
+    <string name="tool_split">பிரி</string>
+    <string name="tool_compress">சுருக்கு</string>
+    <string name="tool_password">கடவுச்சொல்</string>
+    <string name="tool_watermark">நீர்க்குறி</string>
+    <string name="tool_images">PDF இலிருந்து படங்கள்</string>
+    <string name="tool_sign">PDF-இல் கையொப்பமிடு</string>
+    <string name="ready_files">கோப்புகள்: %1$d</string>
+    <string name="save_all">பதிவிறக்கங்களில் சேமி</string>
+    <string name="pdf_failed">இந்த PDF-ஐக் கொண்டு அதைச் செய்ய முடியவில்லை.</string>
+    <string name="wrong_password">தவறான கடவுச்சொல், அல்லது கோப்பு சேதமடைந்துள்ளது.</string>
+    <string name="choose_pdf">PDF தேர்ந்தெடு</string>
+    <string name="add_pdfs">PDF சேர்</string>
+    <string name="by_ranges">பக்க வரம்புகளின்படி</string>
+    <string name="every_n">சில பக்கங்களுக்கு ஒருமுறை</string>
+    <string name="pages_each">ஒரு கோப்பில் பக்கங்கள்</string>
+    <string name="ranges_hint">வரம்புகள், எ.கா. 1-3, 5</string>
+    <string name="watermark_text">வாட்டர்மார்க் உரை</string>
+    <string name="diagonal">குறுக்காக</string>
+    <string name="tiled">மீண்டும் மீண்டும்</string>
+    <string name="first_only">முதல் பக்கம் மட்டும்</string>
+    <string name="size_percent">அளவு: %1$d%%%</string>
+    <string name="opacity_percent">ஒளிபுகாமை: %1$d%%%</string>
+    <string name="sign_help">கையொப்பத்தைத் தேர்ந்து, பக்கத்தில் வைக்க வேண்டிய இடத்தைத் தட்டவும்.</string>
+    <string name="previous">முந்தையது</string>
+    <string name="next">அடுத்து</string>
+    <string name="compress_help">இப்போது %1$d KB. பக்கங்கள் படங்களாவதால் உரையைத் தேர்ந்தெடுக்க முடியாது.</string>
+    <string name="c_high">உயர் தரம்</string>
+    <string name="c_medium">நடுத்தரம்</string>
+    <string name="c_small">மிகச் சிறியது</string>
+    <string name="new_size">புதிய அளவு: %1$d KB</string>
+    <string name="new_password">புதிய கடவுச்சொல்</string>
+    <string name="restrict">திருத்தத்தைத் தடு</string>
+    <string name="add_password">கடவுச்சொல் இடு</string>
+    <string name="remove_password">கடவுச்சொல்லை அகற்று</string>
+    <string name="to_library">நூலகத்தில் பக்கங்கள் சேர்</string>
+    <string name="image_to_text">படத்திலிருந்து உரை</string>
+    <string name="widget_actions">விரைவுச் செயல்கள்</string>
+    <string name="widget_favourites">விருப்பக் கருவிகள்</string>
+    <string name="widget_recent">சமீபத்திய ஆவணங்கள்</string>
+    <string name="settings">அமைப்புகள்</string>
+    <string name="help">உதவி</string>
+    <string name="close">மூடு</string>
+    <string name="follow_system">கணினி அமைப்பைப் பின்பற்று</string>
+    <string name="theme">தோற்றம்</string>
+    <string name="light">வெளிர்</string>
+    <string name="dark">இருள்</string>
+    <string name="black">முழுக் கருப்பு</string>
+    <string name="app_language">செயலி மொழி</string>
+    <string name="scanning">ஸ்கேன் செய்தல்</string>
+    <string name="storage">சேமிப்பகம்</string>
+    <string name="storage_use">படங்கள்: %1$d MB · தற்காலிகக் கோப்புகள்: %2$d MB</string>
+    <string name="clear_cache">தற்காலிகக் கோப்புகளை அழி</string>
+    <string name="erase">எல்லாத் தரவையும் அழி</string>
+    <string name="erase_q">இந்த ஃபோனிலிருந்து எல்லா ஆவணம், கோப்புறை, கையொப்பம், குறியீடுகளையும் நீக்கவா? இதைத் திரும்பப்பெற முடியாது.</string>
+    <string name="about">பற்றி</string>
+    <string name="version">பதிப்பு %1$s</string>
+    <string name="about_text">Paperkite உங்கள் ஃபோனிலேயே ஆவணங்களை ஸ்கேன் செய்து, படித்து, ஒழுங்குபடுத்துகிறது. இணைய அனுமதி இல்லாததால் எங்கும் எதுவும் அனுப்பப்படாது.</string>
+    <string name="licences">Paperkite Apache-2.0 உரிமத்தில் உள்ளது. AndroidX, Jetpack Compose, Tesseract4Android, Tesseract, PdfBox-Android, ZXing (அனைத்தும் Apache-2.0), மேலும் தமக்கே உரிய தாராள உரிமங்களுடைய Leptonica, Bouncy Castle ஆகியவற்றைப் பயன்படுத்துகிறது.</string>
+    <string name="search_help">உதவியில் தேடு</string>
+    <string name="welcome_title">Kit ஐச் சந்தியுங்கள்</string>
+    <string name="welcome_text">பக்கங்களை ஸ்கேன் செய்து, உரையைப் படித்து, கையொப்பமிட்டு PDF உருவாக்கவும். எல்லாம் இந்த ஃபோனிலேயே இருக்கும்.</string>
+    <string name="welcome_language">உங்கள் மொழி</string>
+    <string name="welcome_language_text">பின்னர் அமைப்புகளில் மாற்றலாம்.</string>
+    <string name="welcome_camera">கேமரா</string>
+    <string name="skip">தவிர்</string>
+    <string name="shared_where">படங்கள்: %1$d. எங்கே வைக்கவேண்டும்?</string>
+    <string name="new_document">புதிய ஆவணம்</string>
+    <string-array name="tips">
+        <item>தாளைவிட அடர்ந்த பரப்பில் பக்கத்தை வைக்கவும்.</item>
+        <item>பக்கவாட்டிலிருந்து வரும் பகல் ஒளி ஃபிளாஷைவிடக் குறைவான நிழல் தரும்.</item>
+        <item>ஆவணத்தின் உரையைப் படிக்கவைத்தால், பிறகு எந்தச் சொல்லாலும் கண்டுபிடிக்கலாம்.</item>
+        <item>குறிச்சொற்கள் கோப்புறைகளைக் கடந்தவை: ஒரு ஆவணத்துக்குப் பல இருக்கலாம்.</item>
+        <item>அட்டையின் இருபுறமும் உண்மை அளவில் அச்சிட அடையாள அட்டைப் பயன்முறையைப் பயன்படுத்தவும்.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>பக்கத்தை ஸ்கேன் செய்தல்</item>
+        <item>அட்டைகளும் புத்தகங்களும்</item>
+        <item>பக்கத்தைச் சரிசெய்தல்</item>
+        <item>உரையும் தேடலும்</item>
+        <item>கையொப்பமிடல்</item>
+        <item>PDF கருவிகள்</item>
+        <item>QR குறியீடுகள்</item>
+        <item>நீக்கிய ஆவணங்கள்</item>
+        <item>உங்கள் கோப்புகளும் தனியுரிமையும்</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>ஸ்கேன் தட்டி, ஃபோனைப் பக்கத்தின் மேல் பிடித்துச் சட்டத்துக்காகக் காத்திருக்கவும். ஆட்டோ இயக்கத்தில் இருந்தால் அசையாமல் பிடிக்கும்போது படம் எடுக்கப்படும்; இல்லையேல் படமெடு தட்டவும். எல்லாப் பக்கங்களும் ஆனதும் முடிந்தது தட்டவும்.</item>
+        <item>அடையாள அட்டைப் பயன்முறை முன், பின் பக்கங்களை எடுத்து உண்மை அளவில் ஒரே தாளில் அச்சிடும். புத்தகப் பயன்முறை அருகருகே உள்ள இரு பக்கங்களின் படத்தை இரண்டாக்கும்.</item>
+        <item>செதுக்க, சுழற்ற, தோற்றம் மாற்றப் பக்கத்தைத் திறக்கவும். மூலப் படம் வைக்கப்படுவதால் எப்போதும் மனம் மாறலாம்.</item>
+        <item>ஆவணத்தில் உரையைப் படி என்பதைத் தட்டவும். பிறகு நூலகத் தேடல் உள்ளே உள்ள சொற்களைக் கண்டறியும், PDF-உம் தேடக்கூடியதாகும். பக்கத்தில் உள்ள மொழிகளை மட்டும் தேர்ந்தெடுக்கவும். நம்புவதற்கு முன் படித்ததைச் சரிபார்க்கவும்.</item>
+        <item>பக்கத்தைத் திறந்து கையொப்பமிடு தட்டவும். ஒருமுறை கையொப்பம் வரைந்து எந்தப் பக்கத்திலும் வைக்கலாம். வரைந்த கையொப்பம் ஒரு படமே, சான்றிதழ் அடிப்படையிலான டிஜிட்டல் கையொப்பம் அல்ல.</item>
+        <item>PDF-ஐப் படிக்க, இணைக்க, பிரிக்க, சுருக்க, பூட்ட, வாட்டர்மார்க் இட, படமாக்க, கையொப்பமிடலாம். மூலக் கோப்பு மாறாது. மறந்த கடவுச்சொல்லை மீட்க முடியாது.</item>
+        <item>கேமராவால் ஸ்கேன் செய்யவும் அல்லது படத்திலிருந்து குறியீட்டைப் படிக்கவும். திறக்கும் முன், குறிப்பாகப் பணம் செலுத்தும்போது, என்ன உள்ளது என்று பாருங்கள். சொந்தக் குறியீடும் உருவாக்கலாம்.</item>
+        <item>நீக்கிய ஆவணங்கள் சமீபத்தில் நீக்கியவையில் 30 நாள் இருக்கும். அமைப்புகளில் எல்லாத் தரவையும் அழித்தால் திரும்பப்பெற முடியாது.</item>
+        <item>செயலிக்கு இணைய அனுமதி இல்லை. நீங்கள் பகிரும்போது மட்டுமே கோப்புகள் ஃபோனைவிட்டு வெளியேறும். செயலியை நீக்கினால் ஆவணங்களும் போகும், தேவையானவற்றை முதலில் ஏற்றுமதி செய்யவும்.</item>
+    </string-array>
+    <string name="select">தேர்ந்தெடு</string>
+    <string name="merge_n">%1$d ஐ இணை</string>
+    <string name="delete_n">%1$d ஐ நீக்கு</string>
+    <string name="delete_n_q">%1$d ஆவணங்களை சமீபத்தில் நீக்கியவைக்கு நகர்த்தவா?</string>
+    <string name="cut_between">பக்கம் %1$d, %2$d இடையே வெட்டு</string>
+    <string name="keep_original">அசலை வைத்திரு</string>
+    <string name="split_into">%1$d ஆவணங்களாகப் பிரி</string>
+    <string name="suggest_name">பெயர் பரிந்துரை</string>
+    <string name="no_heading">இந்த ஆவணத்தின் உரையில் தலைப்பு இல்லை.</string>
+    <string name="delete_tag_q">எல்லா ஆவணங்களிலிருந்தும் “%1$s” குறிச்சொல்லை நீக்கவா?</string>
+    <string name="no_tags">ஓர் ஆவணத்திலிருந்து குறிச்சொற்கள் சேர்க்கவும்.</string>
+    <string name="naming">புதிய ஆவணப் பெயர்கள்</string>
+    <string name="naming_help">{date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} அல்லது எண்ணுக்கு {n} பயன்படுத்தவும்.</string>
+    <string name="new_template">புதிய வார்ப்புரு</string>
+    <string name="export_folder">கோப்புறை ஏற்றுமதி</string>
+    <string name="one_pdf">ஒரே PDF ஆகச் சேமி</string>
+    <string name="zip_pdfs">PDF-களின் ZIP சேமி</string>
+    <string name="edit_text">உரையைத் திருத்து</string>
+    <string name="preview">முன்னோட்டம்</string>
+</resources>
