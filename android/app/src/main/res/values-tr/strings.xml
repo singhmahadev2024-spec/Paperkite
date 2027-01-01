@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">Masanız</string>
+    <string name="scan">Tara</string>
+    <string name="import_images">Görsel aktar</string>
+    <string name="empty">Henüz belge yok. İlkini oluşturmak için bir sayfa tarayın.</string>
+    <string name="pages">%1$d sayfa</string>
+    <string name="back">Geri</string>
+    <string name="cancel">İptal</string>
+    <string name="delete">Sil</string>
+    <string name="rename">Yeniden adlandır</string>
+    <string name="save">Kaydet</string>
+    <string name="name">Ad</string>
+    <string name="delete_doc">\"%1$s\" kalıcı olarak silinsin mi?</string>
+    <string name="add_pages">Sayfa ekle</string>
+    <string name="scan_pages">Sayfa tara</string>
+    <string name="export_pdf">PDF dışa aktar</string>
+    <string name="page_n">Sayfa %1$d</string>
+    <string name="check_crop">Kırpmayı kontrol et</string>
+    <string name="earlier">Öne taşı</string>
+    <string name="later">Arkaya taşı</string>
+    <string name="mode_document">Belge</string>
+    <string name="mode_id">Kimlik kartı</string>
+    <string name="mode_book">Kitap</string>
+    <string name="card_standard">Standart kart</string>
+    <string name="card_passport">Pasaport sayfası</string>
+    <string name="card_id2">ID-2 kartı</string>
+    <string name="portrait_card">Dikey kart</string>
+    <string name="capture">Çek</string>
+    <string name="auto">Otomatik</string>
+    <string name="grid">Kılavuz</string>
+    <string name="torch">El feneri</string>
+    <string name="import_short">Aktar</string>
+    <string name="retake">Yeniden çek</string>
+    <string name="remove">Kaldır</string>
+    <string name="done_pages">Bitti (%1$d)</string>
+    <string name="discard">Bu taramadaki sayfalar atılsın mı?</string>
+    <string name="discard_yes">At</string>
+    <string name="front">Ön yüz</string>
+    <string name="back_side">Arka yüz</string>
+    <string name="facing">Karşılıklı iki sayfa</string>
+    <string name="both_done">İki yüz de çekildi. Bitti’ye dokunun.</string>
+    <string name="too_dark">Çok karanlık. Işık ekleyin veya feneri kullanın.</string>
+    <string name="glare">Kartta parlama var. Biraz eğin.</string>
+    <string name="darker">Sayfayı daha koyu bir yüzeye koyun.</string>
+    <string name="steady">Sabit tutun veya yaklaşın.</string>
+    <string name="ready_tap">Hazır. Çek’e dokunun.</string>
+    <string name="hold">Sabit tutun…</string>
+    <string name="ready">Hazır.</string>
+    <string name="camera_needed">Paperkite’ın taramak için kameraya ihtiyacı var. Fotoğraf da içe aktarabilirsiniz.</string>
+    <string name="allow_camera">Kameraya izin ver</string>
+    <string name="no_camera">Burada kamera yok. Fotoğraf aktarabilirsiniz.</string>
+    <string name="photo_failed">Fotoğraf kaydedilemedi. Yer açıp yeniden deneyin.</string>
+    <string name="import_failed">Bazı görüntüler okunamadı.</string>
+    <string name="working">İşleniyor…</string>
+    <string name="crop">Kırp</string>
+    <string name="detect">Kenarları bul</string>
+    <string name="rotate_left">Sola döndür</string>
+    <string name="rotate_right">Sağa döndür</string>
+    <string name="reset_crop">Kırpmayı sıfırla</string>
+    <string name="apply_crop">Kırpmayı uygula</string>
+    <string name="crop_help">Köşeleri sayfanın kenarlarına sürükleyin.</string>
+    <string name="no_edges">Kenar bulunamadı. Köşeleri sürükleyin.</string>
+    <string name="adjust">Ayarla</string>
+    <string name="intensity">Yoğunluk</string>
+    <string name="brightness">Parlaklık</string>
+    <string name="contrast">Karşıtlık</string>
+    <string name="saturation">Doygunluk</string>
+    <string name="sharpness">Keskinlik</string>
+    <string name="compare">Karşılaştırmak için basılı tutun</string>
+    <string name="reset_adjust">Ayarları sıfırla</string>
+    <string name="apply_all">Görünümü tüm sayfalara uygula</string>
+    <string name="delete_page">Sayfayı sil</string>
+    <string name="delete_page_q">Bu sayfa silinsin mi?</string>
+    <string name="f_original">Özgün</string>
+    <string name="f_auto">Otomatik</string>
+    <string name="f_magic">Sihirli renk</string>
+    <string name="f_natural">Doğal</string>
+    <string name="f_grayscale">Gri tonlama</string>
+    <string name="f_bw">S/B</string>
+    <string name="f_whiteboard">Beyaz tahta</string>
+    <string name="f_faded">Soluk metin</string>
+    <string name="f_vivid">Canlı</string>
+    <string name="f_screen">Ekran</string>
+    <string name="page_size">Sayfa boyutu</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">Görüntüye sığdır</string>
+    <string name="orientation">Yön</string>
+    <string name="o_auto">Otomatik</string>
+    <string name="o_portrait">Dikey</string>
+    <string name="o_landscape">Yatay</string>
+    <string name="two_per_sheet">Yaprak başına iki sayfa</string>
+    <string name="book_layout">Kitap düzeni</string>
+    <string name="margin">Kenar boşluğu: %1$d pt</string>
+    <string name="numbers">Sayfa numaraları</string>
+    <string name="real_size">Ön ve arka yüz gerçek boyutta tek A4’te</string>
+    <string name="save_pdf">PDF kaydet</string>
+    <string name="share_pdf">PDF paylaş</string>
+    <string name="save_zip">Görselleri ZIP kaydet</string>
+    <string name="saved_downloads">İndirilenler’e kaydedildi</string>
+    <string name="export_failed">Dışa aktarılamadı. Daha az sayfa deneyin.</string>
+    <string name="scan_name">Tara</string>
+    <string name="new_folder">Yeni klasör</string>
+    <string name="trash">Son silinenler</string>
+    <string name="delete_folder">Klasörü sil</string>
+    <string name="delete_folder_q">\"%1$s\" klasörü silinsin mi? Belgeleri korunur.</string>
+    <string name="search">Ad, etiket ve metin ara</string>
+    <string name="sort_updated">En yeni</string>
+    <string name="sort_name">Ad</string>
+    <string name="sort_pages">En çok sayfa</string>
+    <string name="no_results">Eşleşme yok.</string>
+    <string name="nothing_here">Burada bir şey yok.</string>
+    <string name="empty_trash">Son silinenler’i boşalt</string>
+    <string name="empty_trash_q">%1$d belge kalıcı olarak silinsin mi?</string>
+    <string name="days_left">Kalan gün: %1$d</string>
+    <string name="restore">Geri yükle</string>
+    <string name="delete_forever">Kalıcı olarak sil</string>
+    <string name="to_trash_q">“%1$s” Son silinenler’e taşınsın mı?</string>
+    <string name="move">Taşı</string>
+    <string name="no_folder">Klasörsüz</string>
+    <string name="tags">Etiketler</string>
+    <string name="new_tag">Yeni etiket</string>
+    <string name="add_tag">Etiket ekle</string>
+    <string name="done">Bitti</string>
+    <string name="read_text">Metni oku</string>
+    <string name="text">Metin</string>
+    <string name="copy">Kopyala</string>
+    <string name="copied">Kopyalandı</string>
+    <string name="share">Paylaş</string>
+    <string name="save_txt">Metin dosyası kaydet</string>
+    <string name="read_again">Yeniden oku</string>
+    <string name="languages">Okuma dilleri</string>
+    <string name="languages_help">Yalnızca sayfadaki dilleri seçip yeniden okuyun.</string>
+    <string name="find">Metinde bul</string>
+    <string name="not_read">Henüz okunmadı ya da sonradan değişti. Yeniden oku’ya dokunun.</string>
+    <string name="no_text">Bu sayfada metin bulunamadı.</string>
+    <string name="read_failed">Metin okunamadı.</string>
+    <string name="searchable">Aranabilir metin</string>
+    <string name="sign">İmzala</string>
+    <string name="ink_navy">Lacivert</string>
+    <string name="ink_black">Siyah</string>
+    <string name="ink_blue">Mavi</string>
+    <string name="ink_red">Kırmızı</string>
+    <string name="draw_signature">İmza çiz</string>
+    <string name="draw_here">Buraya parmağınızla çizin</string>
+    <string name="clear">Temizle</string>
+    <string name="add_text">Metin ekle</string>
+    <string name="add_date">Tarih ekle</string>
+    <string name="add_tick">Onay işareti ekle</string>
+    <string name="add_box">Kutu ekle</string>
+    <string name="saved_signatures">Kayıtlı imzalar (yerleştirmek için dokunun)</string>
+    <string name="signature_n">İmza %1$d</string>
+    <string name="smaller">Küçült</string>
+    <string name="larger">Büyüt</string>
+    <string name="remove_mark">Sayfadan kaldır</string>
+    <string name="page_to_sign">İmzalanan sayfa. Taşımak için bir öğeyi sürükleyin.</string>
+    <string name="mark">Sayfadaki öğe</string>
+    <string name="delete_signature_q">Bu kayıtlı imza silinsin mi?</string>
+    <string name="qr">QR kodlar</string>
+    <string name="scan_code">Kod tara</string>
+    <string name="make_code">Kod oluştur</string>
+    <string name="qr_link">Bağlantı</string>
+    <string name="qr_upi">UPI ödemesi</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">Kişi</string>
+    <string name="qr_email">E-posta</string>
+    <string name="qr_phone">Telefon</string>
+    <string name="qr_text">Metin</string>
+    <string name="insecure">Bu bağlantı şifreli değil (http).</string>
+    <string name="open">Aç</string>
+    <string name="save_contact">Kişiyi kaydet</string>
+    <string name="wifi_settings">Parolayı kopyala ve Wi-Fi ayarlarını aç</string>
+    <string name="no_app">Bunu açabilecek uygulama yok.</string>
+    <string name="network">Ağ adı</string>
+    <string name="password">Parola</string>
+    <string name="upi_id">UPI kimliği</string>
+    <string name="payee">Alıcı adı</string>
+    <string name="amount">Tutar</string>
+    <string name="your_code">QR kodunuz</string>
+    <string name="from_picture">Görüntüden oku</string>
+    <string name="no_code">Görüntüde kod bulunamadı.</string>
+    <string name="history">Geçmiş</string>
+    <string name="clear_history">Geçmişi temizle</string>
+    <string name="scan_another">Bir tane daha tara</string>
+    <string name="tools">PDF araçları</string>
+    <string name="tool_read">PDF oku</string>
+    <string name="tool_merge">Birleştir</string>
+    <string name="tool_split">Böl</string>
+    <string name="tool_compress">Sıkıştır</string>
+    <string name="tool_password">Parola</string>
+    <string name="tool_watermark">Filigran</string>
+    <string name="tool_images">PDF’ten görsel</string>
+    <string name="tool_sign">PDF imzala</string>
+    <string name="ready_files">Dosya: %1$d</string>
+    <string name="save_all">İndirilenler’e kaydet</string>
+    <string name="pdf_failed">Bu PDF ile bu yapılamadı.</string>
+    <string name="wrong_password">Yanlış parola veya dosya bozuk.</string>
+    <string name="choose_pdf">PDF seç</string>
+    <string name="add_pdfs">PDF ekle</string>
+    <string name="by_ranges">Sayfa aralıklarına göre</string>
+    <string name="every_n">Her birkaç sayfada</string>
+    <string name="pages_each">Dosya başına sayfa</string>
+    <string name="ranges_hint">Aralıklar, örn. 1-3, 5</string>
+    <string name="watermark_text">Filigran metni</string>
+    <string name="diagonal">Çapraz</string>
+    <string name="tiled">Yinelenen</string>
+    <string name="first_only">Yalnızca ilk sayfa</string>
+    <string name="size_percent">Boyut: %%%1$d</string>
+    <string name="opacity_percent">Opaklık: %%%1$d</string>
+    <string name="sign_help">Bir imza seçin, sonra sayfada yerine dokunun.</string>
+    <string name="previous">Önceki</string>
+    <string name="next">İleri</string>
+    <string name="compress_help">Şu an %1$d KB. Sayfalar resme dönüşür, metin artık seçilemez.</string>
+    <string name="c_high">Yüksek kalite</string>
+    <string name="c_medium">Orta</string>
+    <string name="c_small">En küçük</string>
+    <string name="new_size">Yeni boyut: %1$d KB</string>
+    <string name="new_password">Yeni parola</string>
+    <string name="restrict">Düzenlemeyi engelle</string>
+    <string name="add_password">Parola ekle</string>
+    <string name="remove_password">Parolayı kaldır</string>
+    <string name="to_library">Sayfaları kitaplığa ekle</string>
+    <string name="image_to_text">Görselden metin</string>
+    <string name="widget_actions">Hızlı işlemler</string>
+    <string name="widget_favourites">Sık araçlar</string>
+    <string name="widget_recent">Son belgeler</string>
+    <string name="settings">Ayarlar</string>
+    <string name="help">Yardım</string>
+    <string name="close">Kapat</string>
+    <string name="follow_system">Sisteme uy</string>
+    <string name="theme">Tema</string>
+    <string name="light">Açık</string>
+    <string name="dark">Koyu</string>
+    <string name="black">Tam siyah</string>
+    <string name="app_language">Uygulama dili</string>
+    <string name="scanning">Tarama</string>
+    <string name="storage">Depolama</string>
+    <string name="storage_use">Fotoğraflar: %1$d MB · Geçici dosyalar: %2$d MB</string>
+    <string name="clear_cache">Geçici dosyaları temizle</string>
+    <string name="erase">Tüm verileri sil</string>
+    <string name="erase_q">Bu telefondaki tüm belge, klasör, imza ve kodlar silinsin mi? Geri alınamaz.</string>
+    <string name="about">Hakkında</string>
+    <string name="version">Sürüm %1$s</string>
+    <string name="about_text">Paperkite belgeleri telefonunuzda tarar, okur ve düzenler. İnternet izni yoktur, hiçbir yere bir şey gönderilmez.</string>
+    <string name="licences">Paperkite Apache-2.0 lisanslıdır. AndroidX ve Jetpack Compose, Tesseract4Android ve Tesseract, PdfBox-Android ve ZXing (hepsi Apache-2.0) ile kendi serbest lisanslarıyla Leptonica ve Bouncy Castle kullanır.</string>
+    <string name="search_help">Yardımda ara</string>
+    <string name="welcome_title">Kit ile tanışın</string>
+    <string name="welcome_text">Sayfaları tarayın, metnini okuyun, imzalayın ve PDF oluşturun. Her şey bu telefonda kalır.</string>
+    <string name="welcome_language">Diliniz</string>
+    <string name="welcome_language_text">Bunu sonra Ayarlar’dan değiştirebilirsiniz.</string>
+    <string name="welcome_camera">Kamera</string>
+    <string name="skip">Atla</string>
+    <string name="shared_where">Görüntü: %1$d. Nereye gitsin?</string>
+    <string name="new_document">Yeni belge</string>
+    <string-array name="tips">
+        <item>Sayfayı kâğıttan daha koyu bir yüzeye koyun.</item>
+        <item>Yandan gelen gün ışığı flaştan daha az gölge yapar.</item>
+        <item>Bir belgenin metnini okutun, sonra içindeki herhangi bir kelimeyle bulun.</item>
+        <item>Etiketler klasörleri aşar: bir belgede birkaç tane olabilir.</item>
+        <item>Kartın iki yüzünü gerçek boyutta basmak için kimlik kartı modunu kullanın.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>Sayfa tarama</item>
+        <item>Kartlar ve kitaplar</item>
+        <item>Sayfayı düzeltme</item>
+        <item>Metin ve arama</item>
+        <item>İmzalama</item>
+        <item>PDF araçları</item>
+        <item>QR kodlar</item>
+        <item>Silinen belgeler</item>
+        <item>Dosyalarınız ve gizlilik</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>Tara’ya dokunun, telefonu sayfanın üzerinde tutun ve çerçeveyi bekleyin. Otomatik açıkken hareketsiz durunca fotoğraf çekilir; değilse Çek’e dokunun. Tüm sayfalar alınınca Bitti’ye dokunun.</item>
+        <item>Kimlik kartı modu ön ve arka yüzü çeker ve bunları tek yaprağa gerçek boyutta basabilir. Kitap modu karşılıklı iki sayfanın fotoğrafını ikiye böler.</item>
+        <item>Kırpmak, döndürmek veya görünümünü değiştirmek için bir sayfayı açın. Özgün fotoğraf saklanır, istediğiniz zaman vazgeçebilirsiniz.</item>
+        <item>Bir belgede Metni oku’ya dokunun. Sonrasında kitaplık araması içindeki kelimeleri bulur ve PDF aranabilir olur. Yalnızca sayfadaki dilleri seçin. Güvenmeden önce okunanı kontrol edin.</item>
+        <item>Bir sayfa açıp İmzala’ya dokunun. İmzayı bir kez çizin, istediğiniz sayfaya yerleştirin. Çizilen imza bir resimdir, sertifikalı dijital imza değildir.</item>
+        <item>PDF okuyun, birleştirin, bölün, sıkıştırın, kilitleyin, filigran ekleyin, resme çevirin veya imzalayın. Özgün dosyanız hiç değişmez. Unutulan parola kurtarılamaz.</item>
+        <item>Kamerayla tarayın veya bir görüntüden kod okuyun. Özellikle ödemelerde, açmadan önce kodda ne yazdığına bakın. Kendi kodlarınızı da oluşturabilirsiniz.</item>
+        <item>Silinen belgeler 30 gün Son silinenler’de kalır. Ayarlar’da tüm verileri silmek geri alınamaz.</item>
+        <item>Uygulamanın internet izni yoktur. Dosyalar telefondan yalnızca siz paylaşınca çıkar. Uygulamayı kaldırmak belgeleri siler, gerekenleri önce dışa aktarın.</item>
+    </string-array>
+    <string name="select">Seç</string>
+    <string name="merge_n">Birleştir (%1$d)</string>
+    <string name="delete_n">Sil (%1$d)</string>
+    <string name="delete_n_q">%1$d belge Son silinenler’e taşınsın mı?</string>
+    <string name="cut_between">%1$d. ve %2$d. sayfalar arasından kes</string>
+    <string name="keep_original">Özgün belgeyi tut</string>
+    <string name="split_into">%1$d belgeye böl</string>
+    <string name="suggest_name">Ad öner</string>
+    <string name="no_heading">Bu belgenin metninde başlık bulunamadı.</string>
+    <string name="delete_tag_q">“%1$s” etiketi tüm belgelerden silinsin mi?</string>
+    <string name="no_tags">Etiketleri bir belgeden ekleyin.</string>
+    <string name="naming">Yeni belge adları</string>
+    <string name="naming_help">{date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} veya numara için {n} kullanın.</string>
+    <string name="new_template">Yeni şablon</string>
+    <string name="export_folder">Klasörü dışa aktar</string>
+    <string name="one_pdf">Tek PDF olarak kaydet</string>
+    <string name="zip_pdfs">PDF’leri ZIP olarak kaydet</string>
+    <string name="edit_text">Metni düzenle</string>
+    <string name="preview">Önizleme</string>
+</resources>

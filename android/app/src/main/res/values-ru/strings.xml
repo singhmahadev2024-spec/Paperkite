@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">Ваш стол</string>
+    <string name="scan">Скан</string>
+    <string name="import_images">Импорт изображений</string>
+    <string name="empty">Пока нет документов. Отсканируйте страницу, чтобы создать первый.</string>
+    <string name="pages">Страниц: %1$d</string>
+    <string name="back">Назад</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="rename">Переименовать</string>
+    <string name="save">Сохранить</string>
+    <string name="name">Название</string>
+    <string name="delete_doc">Удалить «%1$s» навсегда?</string>
+    <string name="add_pages">Добавить страницы</string>
+    <string name="scan_pages">Сканировать страницы</string>
+    <string name="export_pdf">Экспорт в PDF</string>
+    <string name="page_n">Страница %1$d</string>
+    <string name="check_crop">Проверьте обрезку</string>
+    <string name="earlier">Переместить раньше</string>
+    <string name="later">Переместить позже</string>
+    <string name="mode_document">Документ</string>
+    <string name="mode_id">Удостоверение</string>
+    <string name="mode_book">Книга</string>
+    <string name="card_standard">Стандартная карта</string>
+    <string name="card_passport">Страница паспорта</string>
+    <string name="card_id2">Карта ID-2</string>
+    <string name="portrait_card">Вертикальная карта</string>
+    <string name="capture">Снять</string>
+    <string name="auto">Авто</string>
+    <string name="grid">Сетка</string>
+    <string name="torch">Фонарик</string>
+    <string name="import_short">Импорт</string>
+    <string name="retake">Переснять</string>
+    <string name="remove">Убрать</string>
+    <string name="done_pages">Готово (%1$d)</string>
+    <string name="discard">Отбросить страницы этого сканирования?</string>
+    <string name="discard_yes">Сбросить</string>
+    <string name="front">Лицевая сторона</string>
+    <string name="back_side">Оборот</string>
+    <string name="facing">Обе страницы разворота</string>
+    <string name="both_done">Обе стороны сняты. Нажмите «Готово».</string>
+    <string name="too_dark">Слишком темно. Добавьте света или включите фонарик.</string>
+    <string name="glare">Блик на карте. Чуть наклоните её.</string>
+    <string name="darker">Положите лист на более тёмную поверхность.</string>
+    <string name="steady">Держите ровно или поднесите ближе.</string>
+    <string name="ready_tap">Готово. Нажмите «Снять».</string>
+    <string name="hold">Не двигайтесь…</string>
+    <string name="ready">Готово.</string>
+    <string name="camera_needed">Для сканирования Paperkite нужна камера. Фото можно и импортировать.</string>
+    <string name="allow_camera">Разрешить камеру</string>
+    <string name="no_camera">Здесь нет камеры. Можно импортировать фото.</string>
+    <string name="photo_failed">Не удалось сохранить фото. Освободите место и повторите.</string>
+    <string name="import_failed">Некоторые изображения не удалось прочитать.</string>
+    <string name="working">Обработка…</string>
+    <string name="crop">Обрезка</string>
+    <string name="detect">Найти края</string>
+    <string name="rotate_left">Повернуть влево</string>
+    <string name="rotate_right">Повернуть вправо</string>
+    <string name="reset_crop">Сбросить обрезку</string>
+    <string name="apply_crop">Обрезать</string>
+    <string name="crop_help">Перетащите углы к краям страницы.</string>
+    <string name="no_edges">Края не найдены. Перетащите углы.</string>
+    <string name="adjust">Коррекция</string>
+    <string name="intensity">Интенсивность</string>
+    <string name="brightness">Яркость</string>
+    <string name="contrast">Контраст</string>
+    <string name="saturation">Насыщенность</string>
+    <string name="sharpness">Резкость</string>
+    <string name="compare">Удерживайте для сравнения</string>
+    <string name="reset_adjust">Сбросить коррекцию</string>
+    <string name="apply_all">Применить вид ко всем страницам</string>
+    <string name="delete_page">Удалить страницу</string>
+    <string name="delete_page_q">Удалить эту страницу?</string>
+    <string name="f_original">Оригинал</string>
+    <string name="f_auto">Авто</string>
+    <string name="f_magic">Волшебный цвет</string>
+    <string name="f_natural">Естественный</string>
+    <string name="f_grayscale">Оттенки серого</string>
+    <string name="f_bw">Ч/Б</string>
+    <string name="f_whiteboard">Маркерная доска</string>
+    <string name="f_faded">Бледный текст</string>
+    <string name="f_vivid">Яркий</string>
+    <string name="f_screen">Экран</string>
+    <string name="page_size">Размер листа</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">По изображению</string>
+    <string name="orientation">Ориентация</string>
+    <string name="o_auto">Авто</string>
+    <string name="o_portrait">Книжная</string>
+    <string name="o_landscape">Альбомная</string>
+    <string name="two_per_sheet">Две страницы на лист</string>
+    <string name="book_layout">Книжный макет</string>
+    <string name="margin">Поля: %1$d пт</string>
+    <string name="numbers">Номера страниц</string>
+    <string name="real_size">Обе стороны на одном листе A4 в натуральную величину</string>
+    <string name="save_pdf">Сохранить PDF</string>
+    <string name="share_pdf">Поделиться PDF</string>
+    <string name="save_zip">Сохранить ZIP с изображениями</string>
+    <string name="saved_downloads">Сохранено в «Загрузки»</string>
+    <string name="export_failed">Не удалось экспортировать. Попробуйте меньше страниц.</string>
+    <string name="scan_name">Скан</string>
+    <string name="new_folder">Новая папка</string>
+    <string name="trash">Недавно удалённые</string>
+    <string name="delete_folder">Удалить папку</string>
+    <string name="delete_folder_q">Удалить папку «%1$s»? Документы в ней сохранятся.</string>
+    <string name="search">Поиск по именам, тегам и тексту</string>
+    <string name="sort_updated">Сначала новые</string>
+    <string name="sort_name">Название</string>
+    <string name="sort_pages">Больше всего страниц</string>
+    <string name="no_results">Ничего не найдено.</string>
+    <string name="nothing_here">Здесь пусто.</string>
+    <string name="empty_trash">Очистить «Недавно удалённые»</string>
+    <string name="empty_trash_q">Удалить документы (%1$d) навсегда?</string>
+    <string name="days_left">Осталось дней: %1$d</string>
+    <string name="restore">Восстановить</string>
+    <string name="delete_forever">Удалить навсегда</string>
+    <string name="to_trash_q">Переместить «%1$s» в «Недавно удалённые»?</string>
+    <string name="move">Переместить</string>
+    <string name="no_folder">Без папки</string>
+    <string name="tags">Метки</string>
+    <string name="new_tag">Новая метка</string>
+    <string name="add_tag">Добавить метку</string>
+    <string name="done">Готово</string>
+    <string name="read_text">Распознать текст</string>
+    <string name="text">Текст</string>
+    <string name="copy">Копировать</string>
+    <string name="copied">Скопировано</string>
+    <string name="share">Поделиться</string>
+    <string name="save_txt">Сохранить текстовый файл</string>
+    <string name="read_again">Прочитать заново</string>
+    <string name="languages">Языки распознавания</string>
+    <string name="languages_help">Выберите только языки страницы и распознайте снова.</string>
+    <string name="find">Найти в тексте</string>
+    <string name="not_read">Ещё не распознано или изменено. Нажмите «Распознать снова».</string>
+    <string name="no_text">На этой странице нет текста.</string>
+    <string name="read_failed">Не удалось распознать текст.</string>
+    <string name="searchable">Текст с поиском</string>
+    <string name="sign">Подпись</string>
+    <string name="ink_navy">Тёмно-синий</string>
+    <string name="ink_black">Чёрный</string>
+    <string name="ink_blue">Синий</string>
+    <string name="ink_red">Красный</string>
+    <string name="draw_signature">Нарисовать подпись</string>
+    <string name="draw_here">Рисуйте здесь пальцем</string>
+    <string name="clear">Очистить</string>
+    <string name="add_text">Добавить текст</string>
+    <string name="add_date">Добавить дату</string>
+    <string name="add_tick">Добавить галочку</string>
+    <string name="add_box">Добавить рамку</string>
+    <string name="saved_signatures">Сохранённые подписи (нажмите, чтобы вставить)</string>
+    <string name="signature_n">Подпись %1$d</string>
+    <string name="smaller">Меньше</string>
+    <string name="larger">Больше</string>
+    <string name="remove_mark">Убрать со страницы</string>
+    <string name="page_to_sign">Подписываемая страница. Перетащите элемент, чтобы переместить.</string>
+    <string name="mark">Элемент на странице</string>
+    <string name="delete_signature_q">Удалить эту сохранённую подпись?</string>
+    <string name="qr">QR-коды</string>
+    <string name="scan_code">Сканировать код</string>
+    <string name="make_code">Создать код</string>
+    <string name="qr_link">Ссылка</string>
+    <string name="qr_upi">Платёж UPI</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">Контакт</string>
+    <string name="qr_email">Эл. почта</string>
+    <string name="qr_phone">Телефон</string>
+    <string name="qr_text">Текст</string>
+    <string name="insecure">Эта ссылка не зашифрована (http).</string>
+    <string name="open">Открыть</string>
+    <string name="save_contact">Сохранить контакт</string>
+    <string name="wifi_settings">Скопировать пароль и открыть настройки Wi-Fi</string>
+    <string name="no_app">Нет приложения, которое может это открыть.</string>
+    <string name="network">Имя сети</string>
+    <string name="password">Пароль</string>
+    <string name="upi_id">UPI ID</string>
+    <string name="payee">Имя получателя</string>
+    <string name="amount">Сумма</string>
+    <string name="your_code">Ваш QR-код</string>
+    <string name="from_picture">Считать с изображения</string>
+    <string name="no_code">На изображении код не найден.</string>
+    <string name="history">История</string>
+    <string name="clear_history">Очистить историю</string>
+    <string name="scan_another">Сканировать ещё</string>
+    <string name="tools">Инструменты PDF</string>
+    <string name="tool_read">Читать PDF</string>
+    <string name="tool_merge">Объединить</string>
+    <string name="tool_split">Разделить</string>
+    <string name="tool_compress">Сжать</string>
+    <string name="tool_password">Пароль</string>
+    <string name="tool_watermark">Водяной знак</string>
+    <string name="tool_images">PDF в изображения</string>
+    <string name="tool_sign">Подписать PDF</string>
+    <string name="ready_files">Файлов: %1$d</string>
+    <string name="save_all">Сохранить в «Загрузки»</string>
+    <string name="pdf_failed">Не удалось сделать это с этим PDF.</string>
+    <string name="wrong_password">Неверный пароль или файл повреждён.</string>
+    <string name="choose_pdf">Выбрать PDF</string>
+    <string name="add_pdfs">Добавить PDF</string>
+    <string name="by_ranges">По диапазонам страниц</string>
+    <string name="every_n">Через каждые несколько страниц</string>
+    <string name="pages_each">Страниц в файле</string>
+    <string name="ranges_hint">Диапазоны, например 1-3, 5</string>
+    <string name="watermark_text">Текст водяного знака</string>
+    <string name="diagonal">По диагонали</string>
+    <string name="tiled">С повтором</string>
+    <string name="first_only">Только первая страница</string>
+    <string name="size_percent">Размер: %1$d%%%</string>
+    <string name="opacity_percent">Непрозрачность: %1$d%%%</string>
+    <string name="sign_help">Выберите подпись и нажмите нужное место на странице.</string>
+    <string name="previous">Назад</string>
+    <string name="next">Далее</string>
+    <string name="compress_help">Сейчас %1$d КБ. Страницы станут картинками, и текст нельзя будет выделить.</string>
+    <string name="c_high">Высокое качество</string>
+    <string name="c_medium">Среднее</string>
+    <string name="c_small">Минимальное</string>
+    <string name="new_size">Новый размер: %1$d КБ</string>
+    <string name="new_password">Новый пароль</string>
+    <string name="restrict">Запретить изменения</string>
+    <string name="add_password">Поставить пароль</string>
+    <string name="remove_password">Снять пароль</string>
+    <string name="to_library">Добавить страницы в библиотеку</string>
+    <string name="image_to_text">Текст из изображения</string>
+    <string name="widget_actions">Быстрые действия</string>
+    <string name="widget_favourites">Избранные инструменты</string>
+    <string name="widget_recent">Недавние документы</string>
+    <string name="settings">Опции</string>
+    <string name="help">Справка</string>
+    <string name="close">Закрыть</string>
+    <string name="follow_system">Как в системе</string>
+    <string name="theme">Тема</string>
+    <string name="light">Светлая</string>
+    <string name="dark">Тёмная</string>
+    <string name="black">Чёрная</string>
+    <string name="app_language">Язык приложения</string>
+    <string name="scanning">Сканирование</string>
+    <string name="storage">Память</string>
+    <string name="storage_use">Фото: %1$d МБ · Временные файлы: %2$d МБ</string>
+    <string name="clear_cache">Очистить временные файлы</string>
+    <string name="erase">Стереть все данные</string>
+    <string name="erase_q">Удалить с телефона все документы, папки, подписи и коды? Это нельзя отменить.</string>
+    <string name="about">О приложении</string>
+    <string name="version">Версия %1$s</string>
+    <string name="about_text">Paperkite сканирует, читает и упорядочивает документы на телефоне. Доступа к интернету нет, поэтому ничего никуда не отправляется.</string>
+    <string name="licences">Paperkite распространяется по Apache-2.0. Использует AndroidX и Jetpack Compose, Tesseract4Android и Tesseract, PdfBox-Android и ZXing (всё Apache-2.0), а также Leptonica и Bouncy Castle по их свободным лицензиям.</string>
+    <string name="search_help">Поиск по справке</string>
+    <string name="welcome_title">Знакомьтесь: Кит</string>
+    <string name="welcome_text">Сканируйте страницы, распознавайте текст, подписывайте и создавайте PDF. Всё остаётся на этом телефоне.</string>
+    <string name="welcome_language">Ваш язык</string>
+    <string name="welcome_language_text">Его можно сменить позже в настройках.</string>
+    <string name="welcome_camera">Камера</string>
+    <string name="skip">Пропустить</string>
+    <string name="shared_where">Изображений: %1$d. Куда их добавить?</string>
+    <string name="new_document">Новый документ</string>
+    <string-array name="tips">
+        <item>Положите страницу на поверхность темнее бумаги.</item>
+        <item>Дневной свет сбоку даёт меньше теней, чем вспышка.</item>
+        <item>Распознайте текст документа, чтобы потом найти его по любому слову.</item>
+        <item>Теги работают поверх папок: у документа их может быть несколько.</item>
+        <item>Для карты используйте режим удостоверения, чтобы напечатать обе стороны в натуральную величину.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>Сканирование страницы</item>
+        <item>Карты и книги</item>
+        <item>Исправление страницы</item>
+        <item>Текст и поиск</item>
+        <item>Подпись</item>
+        <item>Инструменты PDF</item>
+        <item>QR-коды</item>
+        <item>Удалённые документы</item>
+        <item>Ваши файлы и конфиденциальность</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>Нажмите «Сканировать», держите телефон над страницей и дождитесь контура. В режиме «Авто» снимок делается, когда вы не двигаетесь; иначе нажмите «Снять». Когда все страницы сняты, нажмите «Готово».</item>
+        <item>Режим удостоверения снимает лицевую и обратную стороны и может напечатать их на одном листе в натуральную величину. Режим книги делит фото двух соседних страниц на две.</item>
+        <item>Откройте страницу, чтобы обрезать, повернуть или изменить её вид. Исходное фото сохраняется, так что всегда можно передумать.</item>
+        <item>Нажмите «Распознать текст» в документе. После этого поиск в библиотеке находит слова внутри, а PDF может быть с поиском. Выбирайте только языки, что есть на странице. Проверьте распознанное, прежде чем полагаться.</item>
+        <item>Откройте страницу и нажмите «Подписать». Нарисуйте подпись один раз и вставляйте на любую страницу. Нарисованная подпись — это картинка, а не цифровая подпись с сертификатом.</item>
+        <item>Читайте, объединяйте, разделяйте, сжимайте, защищайте паролем, ставьте водяной знак, превращайте в картинки или подписывайте PDF. Исходный файл не меняется. Забытый пароль восстановить нельзя.</item>
+        <item>Сканируйте камерой или считывайте код с изображения. Посмотрите, что в коде, прежде чем открывать, особенно при оплате. Можно создавать и свои коды.</item>
+        <item>Удалённые документы 30 дней лежат в «Недавно удалённых». Стирание всех данных в настройках отменить нельзя.</item>
+        <item>У приложения нет доступа к интернету. Файлы покидают телефон, только когда вы ими делитесь. Удаление приложения стирает документы, поэтому сначала экспортируйте нужные.</item>
+    </string-array>
+    <string name="select">Выбрать</string>
+    <string name="merge_n">Объединить (%1$d)</string>
+    <string name="delete_n">Удалить (%1$d)</string>
+    <string name="delete_n_q">Переместить документы (%1$d) в «Недавно удалённые»?</string>
+    <string name="cut_between">Разрезать между страницами %1$d и %2$d</string>
+    <string name="keep_original">Оставить оригинал</string>
+    <string name="split_into">Разделить на документы: %1$d</string>
+    <string name="suggest_name">Предложить название</string>
+    <string name="no_heading">В тексте этого документа заголовок не найден.</string>
+    <string name="delete_tag_q">Удалить тег «%1$s» из всех документов?</string>
+    <string name="no_tags">Добавляйте метки из документа.</string>
+    <string name="naming">Имена новых документов</string>
+    <string name="naming_help">Используйте {date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} или {n} для номера.</string>
+    <string name="new_template">Новый шаблон</string>
+    <string name="export_folder">Экспорт папки</string>
+    <string name="one_pdf">Сохранить одним PDF</string>
+    <string name="zip_pdfs">Сохранить ZIP с PDF</string>
+    <string name="edit_text">Изменить текст</string>
+    <string name="preview">Просмотр</string>
+</resources>

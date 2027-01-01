@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">Bàn của bạn</string>
+    <string name="scan">Quét</string>
+    <string name="import_images">Nhập ảnh</string>
+    <string name="empty">Chưa có tài liệu. Hãy quét một trang để tạo tài liệu đầu tiên.</string>
+    <string name="pages">%1$d trang</string>
+    <string name="back">Quay lại</string>
+    <string name="cancel">Hủy</string>
+    <string name="delete">Xóa</string>
+    <string name="rename">Đổi tên</string>
+    <string name="save">Lưu</string>
+    <string name="name">Tên</string>
+    <string name="delete_doc">Xóa hẳn \"%1$s\"?</string>
+    <string name="add_pages">Thêm trang</string>
+    <string name="scan_pages">Quét trang</string>
+    <string name="export_pdf">Xuất PDF</string>
+    <string name="page_n">Trang %1$d</string>
+    <string name="check_crop">Kiểm tra vùng cắt</string>
+    <string name="earlier">Chuyển lên trước</string>
+    <string name="later">Chuyển ra sau</string>
+    <string name="mode_document">Tài liệu</string>
+    <string name="mode_id">Giấy tờ tùy thân</string>
+    <string name="mode_book">Sách</string>
+    <string name="card_standard">Thẻ tiêu chuẩn</string>
+    <string name="card_passport">Trang hộ chiếu</string>
+    <string name="card_id2">Thẻ ID-2</string>
+    <string name="portrait_card">Thẻ dọc</string>
+    <string name="capture">Chụp</string>
+    <string name="auto">Tự động</string>
+    <string name="grid">Lưới</string>
+    <string name="torch">Đèn pin</string>
+    <string name="import_short">Nhập</string>
+    <string name="retake">Chụp lại</string>
+    <string name="remove">Gỡ</string>
+    <string name="done_pages">Xong (%1$d)</string>
+    <string name="discard">Bỏ các trang của lần quét này?</string>
+    <string name="discard_yes">Bỏ</string>
+    <string name="front">Mặt trước</string>
+    <string name="back_side">Mặt sau</string>
+    <string name="facing">Cả hai trang đang mở</string>
+    <string name="both_done">Đã chụp cả hai mặt. Chạm Xong.</string>
+    <string name="too_dark">Tối quá. Thêm ánh sáng hoặc bật đèn pin.</string>
+    <string name="glare">Thẻ bị lóa. Nghiêng nhẹ một chút.</string>
+    <string name="darker">Đặt trang lên mặt phẳng tối màu hơn.</string>
+    <string name="steady">Giữ yên hoặc lại gần.</string>
+    <string name="ready_tap">Sẵn sàng. Chạm Chụp.</string>
+    <string name="hold">Giữ yên…</string>
+    <string name="ready">Sẵn sàng.</string>
+    <string name="camera_needed">Paperkite cần máy ảnh để quét. Bạn cũng có thể nhập ảnh.</string>
+    <string name="allow_camera">Cho phép máy ảnh</string>
+    <string name="no_camera">Ở đây không có máy ảnh. Bạn có thể nhập ảnh.</string>
+    <string name="photo_failed">Không lưu được ảnh đó. Giải phóng dung lượng rồi thử lại.</string>
+    <string name="import_failed">Không đọc được một số ảnh.</string>
+    <string name="working">Đang xử lý…</string>
+    <string name="crop">Cắt</string>
+    <string name="detect">Tìm mép giấy</string>
+    <string name="rotate_left">Xoay trái</string>
+    <string name="rotate_right">Xoay phải</string>
+    <string name="reset_crop">Đặt lại khung cắt</string>
+    <string name="apply_crop">Áp dụng cắt</string>
+    <string name="crop_help">Kéo các góc đến mép trang.</string>
+    <string name="no_edges">Không thấy mép giấy. Kéo các góc.</string>
+    <string name="adjust">Điều chỉnh</string>
+    <string name="intensity">Cường độ</string>
+    <string name="brightness">Độ sáng</string>
+    <string name="contrast">Độ tương phản</string>
+    <string name="saturation">Độ bão hòa</string>
+    <string name="sharpness">Độ nét</string>
+    <string name="compare">Giữ để so sánh</string>
+    <string name="reset_adjust">Đặt lại điều chỉnh</string>
+    <string name="apply_all">Áp dụng kiểu này cho mọi trang</string>
+    <string name="delete_page">Xóa trang</string>
+    <string name="delete_page_q">Xóa trang này?</string>
+    <string name="f_original">Ảnh gốc</string>
+    <string name="f_auto">Tự động</string>
+    <string name="f_magic">Màu kỳ diệu</string>
+    <string name="f_natural">Tự nhiên</string>
+    <string name="f_grayscale">Thang xám</string>
+    <string name="f_bw">Đen trắng</string>
+    <string name="f_whiteboard">Bảng trắng</string>
+    <string name="f_faded">Chữ mờ</string>
+    <string name="f_vivid">Rực rỡ</string>
+    <string name="f_screen">Màn hình</string>
+    <string name="page_size">Khổ giấy</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">Vừa với ảnh</string>
+    <string name="orientation">Hướng giấy</string>
+    <string name="o_auto">Tự động</string>
+    <string name="o_portrait">Dọc</string>
+    <string name="o_landscape">Ngang</string>
+    <string name="two_per_sheet">Hai trang mỗi tờ</string>
+    <string name="book_layout">Bố cục sách</string>
+    <string name="margin">Lề: %1$d pt</string>
+    <string name="numbers">Số trang</string>
+    <string name="real_size">Mặt trước và sau trên một tờ A4, đúng kích thước thật</string>
+    <string name="save_pdf">Lưu PDF</string>
+    <string name="share_pdf">Chia sẻ PDF</string>
+    <string name="save_zip">Lưu ZIP ảnh</string>
+    <string name="saved_downloads">Đã lưu vào Tải xuống</string>
+    <string name="export_failed">Không xuất được. Hãy thử ít trang hơn.</string>
+    <string name="scan_name">Quét</string>
+    <string name="new_folder">Thư mục mới</string>
+    <string name="trash">Mới xóa gần đây</string>
+    <string name="delete_folder">Xóa thư mục</string>
+    <string name="delete_folder_q">Xóa thư mục \"%1$s\"? Tài liệu bên trong được giữ lại.</string>
+    <string name="search">Tìm tên, thẻ và văn bản</string>
+    <string name="sort_updated">Mới nhất</string>
+    <string name="sort_name">Tên</string>
+    <string name="sort_pages">Nhiều trang nhất</string>
+    <string name="no_results">Không có kết quả.</string>
+    <string name="nothing_here">Không có gì ở đây.</string>
+    <string name="empty_trash">Dọn sạch Mới xóa gần đây</string>
+    <string name="empty_trash_q">Xóa vĩnh viễn %1$d tài liệu?</string>
+    <string name="days_left">Số ngày còn lại: %1$d</string>
+    <string name="restore">Khôi phục</string>
+    <string name="delete_forever">Xóa hẳn</string>
+    <string name="to_trash_q">Chuyển “%1$s” vào Đã xóa gần đây?</string>
+    <string name="move">Chuyển</string>
+    <string name="no_folder">Không thư mục</string>
+    <string name="tags">Thẻ</string>
+    <string name="new_tag">Thẻ mới</string>
+    <string name="add_tag">Thêm thẻ</string>
+    <string name="done">Xong</string>
+    <string name="read_text">Đọc văn bản</string>
+    <string name="text">Văn bản</string>
+    <string name="copy">Sao chép</string>
+    <string name="copied">Đã sao chép</string>
+    <string name="share">Chia sẻ</string>
+    <string name="save_txt">Lưu tệp văn bản</string>
+    <string name="read_again">Đọc lại</string>
+    <string name="languages">Ngôn ngữ đọc</string>
+    <string name="languages_help">Chỉ chọn ngôn ngữ có trên trang rồi đọc lại.</string>
+    <string name="find">Tìm trong văn bản</string>
+    <string name="not_read">Chưa đọc, hoặc đã thay đổi. Chạm Đọc lại.</string>
+    <string name="no_text">Trang này không có chữ.</string>
+    <string name="read_failed">Không đọc được văn bản.</string>
+    <string name="searchable">Văn bản tìm kiếm được</string>
+    <string name="sign">Ký</string>
+    <string name="ink_navy">Xanh than</string>
+    <string name="ink_black">Đen</string>
+    <string name="ink_blue">Xanh dương</string>
+    <string name="ink_red">Đỏ</string>
+    <string name="draw_signature">Vẽ chữ ký</string>
+    <string name="draw_here">Dùng ngón tay vẽ ở đây</string>
+    <string name="clear">Xóa</string>
+    <string name="add_text">Thêm chữ</string>
+    <string name="add_date">Thêm ngày</string>
+    <string name="add_tick">Thêm dấu tích</string>
+    <string name="add_box">Thêm ô</string>
+    <string name="saved_signatures">Chữ ký đã lưu (chạm để đặt)</string>
+    <string name="signature_n">Chữ ký %1$d</string>
+    <string name="smaller">Nhỏ hơn</string>
+    <string name="larger">Lớn hơn</string>
+    <string name="remove_mark">Gỡ khỏi trang</string>
+    <string name="page_to_sign">Trang đang ký. Kéo một mục để di chuyển.</string>
+    <string name="mark">Mục trên trang</string>
+    <string name="delete_signature_q">Xóa chữ ký đã lưu này?</string>
+    <string name="qr">Mã QR</string>
+    <string name="scan_code">Quét mã</string>
+    <string name="make_code">Tạo mã</string>
+    <string name="qr_link">Liên kết</string>
+    <string name="qr_upi">Thanh toán UPI</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">Liên hệ</string>
+    <string name="qr_email">Email</string>
+    <string name="qr_phone">Điện thoại</string>
+    <string name="qr_text">Văn bản</string>
+    <string name="insecure">Liên kết này không được mã hóa (http).</string>
+    <string name="open">Mở</string>
+    <string name="save_contact">Lưu liên hệ</string>
+    <string name="wifi_settings">Sao chép mật khẩu và mở cài đặt Wi-Fi</string>
+    <string name="no_app">Không ứng dụng nào mở được.</string>
+    <string name="network">Tên mạng</string>
+    <string name="password">Mật khẩu</string>
+    <string name="upi_id">Mã UPI</string>
+    <string name="payee">Tên người nhận</string>
+    <string name="amount">Số tiền</string>
+    <string name="your_code">Mã QR của bạn</string>
+    <string name="from_picture">Đọc từ ảnh</string>
+    <string name="no_code">Không tìm thấy mã trong ảnh đó.</string>
+    <string name="history">Lịch sử</string>
+    <string name="clear_history">Xóa lịch sử</string>
+    <string name="scan_another">Quét mã khác</string>
+    <string name="tools">Công cụ PDF</string>
+    <string name="tool_read">Đọc PDF</string>
+    <string name="tool_merge">Ghép</string>
+    <string name="tool_split">Tách</string>
+    <string name="tool_compress">Nén</string>
+    <string name="tool_password">Mật khẩu</string>
+    <string name="tool_watermark">Hình mờ</string>
+    <string name="tool_images">PDF sang ảnh</string>
+    <string name="tool_sign">Ký PDF</string>
+    <string name="ready_files">Tệp: %1$d</string>
+    <string name="save_all">Lưu vào Tải xuống</string>
+    <string name="pdf_failed">Không làm được với PDF này.</string>
+    <string name="wrong_password">Sai mật khẩu hoặc tệp bị hỏng.</string>
+    <string name="choose_pdf">Chọn PDF</string>
+    <string name="add_pdfs">Thêm PDF</string>
+    <string name="by_ranges">Theo khoảng trang</string>
+    <string name="every_n">Cứ vài trang</string>
+    <string name="pages_each">Số trang mỗi tệp</string>
+    <string name="ranges_hint">Khoảng, ví dụ 1-3, 5</string>
+    <string name="watermark_text">Chữ chìm</string>
+    <string name="diagonal">Chéo</string>
+    <string name="tiled">Lặp lại</string>
+    <string name="first_only">Chỉ trang đầu</string>
+    <string name="size_percent">Cỡ: %1$d%%%</string>
+    <string name="opacity_percent">Độ đậm: %1$d%%%</string>
+    <string name="sign_help">Chọn chữ ký rồi chạm vào vị trí trên trang.</string>
+    <string name="previous">Trước</string>
+    <string name="next">Tiếp</string>
+    <string name="compress_help">Hiện %1$d KB. Trang sẽ thành ảnh nên không chọn được văn bản nữa.</string>
+    <string name="c_high">Chất lượng cao</string>
+    <string name="c_medium">Trung bình</string>
+    <string name="c_small">Nhỏ nhất</string>
+    <string name="new_size">Dung lượng mới: %1$d KB</string>
+    <string name="new_password">Mật khẩu mới</string>
+    <string name="restrict">Chặn chỉnh sửa</string>
+    <string name="add_password">Đặt mật khẩu</string>
+    <string name="remove_password">Gỡ mật khẩu</string>
+    <string name="to_library">Thêm trang vào thư viện</string>
+    <string name="image_to_text">Ảnh sang chữ</string>
+    <string name="widget_actions">Thao tác nhanh</string>
+    <string name="widget_favourites">Công cụ hay dùng</string>
+    <string name="widget_recent">Tài liệu gần đây</string>
+    <string name="settings">Cài đặt</string>
+    <string name="help">Trợ giúp</string>
+    <string name="close">Đóng</string>
+    <string name="follow_system">Theo hệ thống</string>
+    <string name="theme">Giao diện</string>
+    <string name="light">Sáng</string>
+    <string name="dark">Tối</string>
+    <string name="black">Đen tuyền</string>
+    <string name="app_language">Ngôn ngữ ứng dụng</string>
+    <string name="scanning">Quét tài liệu</string>
+    <string name="storage">Dung lượng</string>
+    <string name="storage_use">Ảnh: %1$d MB · Tệp tạm: %2$d MB</string>
+    <string name="clear_cache">Xóa tệp tạm</string>
+    <string name="erase">Xóa toàn bộ dữ liệu</string>
+    <string name="erase_q">Xóa mọi tài liệu, thư mục, chữ ký và mã khỏi điện thoại này? Không thể hoàn tác.</string>
+    <string name="about">Giới thiệu</string>
+    <string name="version">Phiên bản %1$s</string>
+    <string name="about_text">Paperkite quét, đọc và sắp xếp tài liệu ngay trên điện thoại. Ứng dụng không có quyền Internet nên không gửi gì đi đâu.</string>
+    <string name="licences">Paperkite dùng giấy phép Apache-2.0. Ứng dụng sử dụng AndroidX và Jetpack Compose, Tesseract4Android và Tesseract, PdfBox-Android và ZXing (đều Apache-2.0), cùng Leptonica và Bouncy Castle theo giấy phép tự do của họ.</string>
+    <string name="search_help">Tìm trong trợ giúp</string>
+    <string name="welcome_title">Làm quen với Kit</string>
+    <string name="welcome_text">Quét trang, đọc văn bản, ký và tạo PDF. Mọi thứ ở lại trên điện thoại này.</string>
+    <string name="welcome_language">Ngôn ngữ của bạn</string>
+    <string name="welcome_language_text">Có thể đổi sau trong Cài đặt.</string>
+    <string name="welcome_camera">Máy ảnh</string>
+    <string name="skip">Bỏ qua</string>
+    <string name="shared_where">Ảnh: %1$d. Đưa vào đâu?</string>
+    <string name="new_document">Tài liệu mới</string>
+    <string-array name="tips">
+        <item>Đặt trang lên bề mặt tối màu hơn giấy.</item>
+        <item>Ánh sáng ban ngày từ bên cạnh ít đổ bóng hơn đèn flash.</item>
+        <item>Đọc văn bản của tài liệu để sau này tìm lại bằng bất kỳ từ nào.</item>
+        <item>Thẻ dùng xuyên thư mục: một tài liệu có thể có nhiều thẻ.</item>
+        <item>Với thẻ, dùng chế độ thẻ căn cước để in hai mặt đúng kích thước thật.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>Quét một trang</item>
+        <item>Thẻ và sách</item>
+        <item>Sửa một trang</item>
+        <item>Văn bản và tìm kiếm</item>
+        <item>Ký tên</item>
+        <item>Công cụ PDF</item>
+        <item>Mã QR</item>
+        <item>Tài liệu đã xóa</item>
+        <item>Tệp và quyền riêng tư</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>Chạm Quét, giữ điện thoại phía trên trang và đợi đường viền. Khi bật Tự động, ảnh được chụp lúc bạn giữ yên; nếu không hãy chạm Chụp. Chạm Xong khi đã đủ trang.</item>
+        <item>Chế độ thẻ căn cước chụp mặt trước và sau, có thể in cả hai lên một tờ đúng kích thước thật. Chế độ sách tách ảnh hai trang đối diện thành hai.</item>
+        <item>Mở một trang để cắt, xoay hoặc đổi kiểu hiển thị. Ảnh gốc được giữ lại nên bạn có thể đổi ý bất cứ lúc nào.</item>
+        <item>Chạm Đọc văn bản trên tài liệu. Sau đó tìm kiếm thư viện sẽ thấy từ bên trong và PDF có thể tìm kiếm được. Chỉ chọn ngôn ngữ có trên trang. Hãy kiểm tra nội dung đã đọc trước khi tin dùng.</item>
+        <item>Mở một trang và chạm Ký. Vẽ chữ ký một lần rồi đặt lên trang bất kỳ. Chữ ký vẽ là hình ảnh, không phải chữ ký số có chứng thư.</item>
+        <item>Đọc, gộp, tách, nén, khóa, đóng chữ chìm, chuyển thành ảnh hoặc ký PDF. Tệp gốc không bao giờ bị sửa. Mật khẩu đã quên không khôi phục được.</item>
+        <item>Quét bằng máy ảnh hoặc đọc mã từ ảnh. Xem nội dung mã trước khi mở, nhất là khi thanh toán. Bạn cũng có thể tự tạo mã.</item>
+        <item>Tài liệu đã xóa nằm trong Đã xóa gần đây 30 ngày. Xóa toàn bộ dữ liệu trong Cài đặt là không thể hoàn tác.</item>
+        <item>Ứng dụng không có quyền Internet. Tệp chỉ rời điện thoại khi bạn chia sẻ. Gỡ ứng dụng sẽ mất tài liệu, hãy xuất những gì cần trước.</item>
+    </string-array>
+    <string name="select">Chọn</string>
+    <string name="merge_n">Gộp %1$d</string>
+    <string name="delete_n">Xóa %1$d</string>
+    <string name="delete_n_q">Chuyển %1$d tài liệu vào Đã xóa gần đây?</string>
+    <string name="cut_between">Cắt giữa trang %1$d và %2$d</string>
+    <string name="keep_original">Giữ bản gốc</string>
+    <string name="split_into">Tách thành %1$d tài liệu</string>
+    <string name="suggest_name">Gợi ý tên</string>
+    <string name="no_heading">Không tìm thấy tiêu đề trong văn bản của tài liệu này.</string>
+    <string name="delete_tag_q">Gỡ thẻ “%1$s” khỏi mọi tài liệu?</string>
+    <string name="no_tags">Thêm thẻ từ một tài liệu.</string>
+    <string name="naming">Tên tài liệu mới</string>
+    <string name="naming_help">Dùng {date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} hoặc {n} cho số thứ tự.</string>
+    <string name="new_template">Mẫu mới</string>
+    <string name="export_folder">Xuất thư mục</string>
+    <string name="one_pdf">Lưu thành một PDF</string>
+    <string name="zip_pdfs">Lưu ZIP gồm các PDF</string>
+    <string name="edit_text">Sửa chữ</string>
+    <string name="preview">Xem trước</string>
+</resources>
