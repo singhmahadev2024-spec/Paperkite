@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">Twoje biurko</string>
+    <string name="scan">Skanuj</string>
+    <string name="import_images">Importuj obrazy</string>
+    <string name="empty">Brak dokumentów. Zeskanuj stronę, aby utworzyć pierwszy.</string>
+    <string name="pages">Stron: %1$d</string>
+    <string name="back">Wstecz</string>
+    <string name="cancel">Anuluj</string>
+    <string name="delete">Usuń</string>
+    <string name="rename">Zmień nazwę</string>
+    <string name="save">Zapisz</string>
+    <string name="name">Nazwa</string>
+    <string name="delete_doc">Usunąć „%1$s” na zawsze?</string>
+    <string name="add_pages">Dodaj strony</string>
+    <string name="scan_pages">Skanuj strony</string>
+    <string name="export_pdf">Eksportuj PDF</string>
+    <string name="page_n">Strona %1$d</string>
+    <string name="check_crop">Sprawdź przycięcie</string>
+    <string name="earlier">Przesuń wcześniej</string>
+    <string name="later">Przesuń później</string>
+    <string name="mode_document">Dokument</string>
+    <string name="mode_id">Dowód tożsamości</string>
+    <string name="mode_book">Książka</string>
+    <string name="card_standard">Karta standardowa</string>
+    <string name="card_passport">Strona paszportu</string>
+    <string name="card_id2">Karta ID-2</string>
+    <string name="portrait_card">Karta pionowa</string>
+    <string name="capture">Zrób zdjęcie</string>
+    <string name="auto">Auto</string>
+    <string name="grid">Siatka</string>
+    <string name="torch">Latarka</string>
+    <string name="import_short">Importuj</string>
+    <string name="retake">Powtórz</string>
+    <string name="remove">Usuń z listy</string>
+    <string name="done_pages">Gotowe (%1$d)</string>
+    <string name="discard">Odrzucić strony tego skanowania?</string>
+    <string name="discard_yes">Odrzuć</string>
+    <string name="front">Przód</string>
+    <string name="back_side">Tył</string>
+    <string name="facing">Obie rozłożone strony</string>
+    <string name="both_done">Obie strony uchwycone. Dotknij „Gotowe”.</string>
+    <string name="too_dark">Za ciemno. Doświetl lub użyj latarki.</string>
+    <string name="glare">Odblask na karcie. Lekko ją przechyl.</string>
+    <string name="darker">Połóż stronę na ciemniejszej powierzchni.</string>
+    <string name="steady">Trzymaj nieruchomo lub zbliż.</string>
+    <string name="ready_tap">Gotowe. Dotknij „Zrób zdjęcie”.</string>
+    <string name="hold">Nie ruszaj…</string>
+    <string name="ready">Gotowe.</string>
+    <string name="camera_needed">Paperkite potrzebuje aparatu do skanowania. Możesz też importować zdjęcia.</string>
+    <string name="allow_camera">Zezwól na aparat</string>
+    <string name="no_camera">Tu nie ma aparatu. Możesz zaimportować zdjęcia.</string>
+    <string name="photo_failed">Nie można zapisać zdjęcia. Zwolnij miejsce i spróbuj ponownie.</string>
+    <string name="import_failed">Nie udało się odczytać niektórych obrazów.</string>
+    <string name="working">Przetwarzanie…</string>
+    <string name="crop">Przycinanie</string>
+    <string name="detect">Wykryj krawędzie</string>
+    <string name="rotate_left">Obróć w lewo</string>
+    <string name="rotate_right">Obróć w prawo</string>
+    <string name="reset_crop">Resetuj przycięcie</string>
+    <string name="apply_crop">Przytnij</string>
+    <string name="crop_help">Przeciągnij rogi do krawędzi strony.</string>
+    <string name="no_edges">Nie znaleziono krawędzi. Przeciągnij rogi.</string>
+    <string name="adjust">Dostosuj</string>
+    <string name="intensity">Natężenie</string>
+    <string name="brightness">Jasność</string>
+    <string name="contrast">Kontrast</string>
+    <string name="saturation">Nasycenie</string>
+    <string name="sharpness">Ostrość</string>
+    <string name="compare">Przytrzymaj, by porównać</string>
+    <string name="reset_adjust">Resetuj korekty</string>
+    <string name="apply_all">Zastosuj wygląd do wszystkich stron</string>
+    <string name="delete_page">Usuń stronę</string>
+    <string name="delete_page_q">Usunąć tę stronę?</string>
+    <string name="f_original">Oryginał</string>
+    <string name="f_auto">Auto</string>
+    <string name="f_magic">Magiczny kolor</string>
+    <string name="f_natural">Naturalny</string>
+    <string name="f_grayscale">Odcienie szarości</string>
+    <string name="f_bw">Cz-b</string>
+    <string name="f_whiteboard">Tablica</string>
+    <string name="f_faded">Wyblakły tekst</string>
+    <string name="f_vivid">Żywy</string>
+    <string name="f_screen">Ekran</string>
+    <string name="page_size">Rozmiar strony</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">Dopasuj do obrazu</string>
+    <string name="orientation">Orientacja</string>
+    <string name="o_auto">Automatyczna</string>
+    <string name="o_portrait">Pionowa</string>
+    <string name="o_landscape">Pozioma</string>
+    <string name="two_per_sheet">Dwie strony na arkusz</string>
+    <string name="book_layout">Układ książki</string>
+    <string name="margin">Margines: %1$d pt</string>
+    <string name="numbers">Numery stron</string>
+    <string name="real_size">Obie strony na jednej kartce A4 w rzeczywistym rozmiarze</string>
+    <string name="save_pdf">Zapisz PDF</string>
+    <string name="share_pdf">Udostępnij PDF</string>
+    <string name="save_zip">Zapisz ZIP z obrazami</string>
+    <string name="saved_downloads">Zapisano w Pobranych</string>
+    <string name="export_failed">Eksport nieudany. Spróbuj z mniejszą liczbą stron.</string>
+    <string name="scan_name">Skanuj</string>
+    <string name="new_folder">Nowy folder</string>
+    <string name="trash">Ostatnio usunięte</string>
+    <string name="delete_folder">Usuń folder</string>
+    <string name="delete_folder_q">Usunąć folder „%1$s”? Dokumenty zostaną zachowane.</string>
+    <string name="search">Szukaj nazw, tagów i tekstu</string>
+    <string name="sort_updated">Najnowsze</string>
+    <string name="sort_name">Nazwa</string>
+    <string name="sort_pages">Najwięcej stron</string>
+    <string name="no_results">Brak wyników.</string>
+    <string name="nothing_here">Nic tu nie ma.</string>
+    <string name="empty_trash">Opróżnij Ostatnio usunięte</string>
+    <string name="empty_trash_q">Usunąć trwale dokumenty (%1$d)?</string>
+    <string name="days_left">Pozostało dni: %1$d</string>
+    <string name="restore">Przywróć</string>
+    <string name="delete_forever">Usuń na zawsze</string>
+    <string name="to_trash_q">Przenieść „%1$s” do Ostatnio usuniętych?</string>
+    <string name="move">Przenieś</string>
+    <string name="no_folder">Bez folderu</string>
+    <string name="tags">Etykiety</string>
+    <string name="new_tag">Nowa etykieta</string>
+    <string name="add_tag">Dodaj etykietę</string>
+    <string name="done">Gotowe</string>
+    <string name="read_text">Odczytaj tekst</string>
+    <string name="text">Tekst</string>
+    <string name="copy">Kopiuj</string>
+    <string name="copied">Skopiowano</string>
+    <string name="share">Udostępnij</string>
+    <string name="save_txt">Zapisz plik tekstowy</string>
+    <string name="read_again">Czytaj ponownie</string>
+    <string name="languages">Języki odczytu</string>
+    <string name="languages_help">Wybierz tylko języki występujące na stronie i odczytaj ponownie.</string>
+    <string name="find">Znajdź w tekście</string>
+    <string name="not_read">Jeszcze nieodczytane lub zmienione. Stuknij Odczytaj ponownie.</string>
+    <string name="no_text">Na tej stronie nie ma tekstu.</string>
+    <string name="read_failed">Nie udało się odczytać tekstu.</string>
+    <string name="searchable">Tekst z wyszukiwaniem</string>
+    <string name="sign">Podpisz</string>
+    <string name="ink_navy">Granatowy</string>
+    <string name="ink_black">Czarny</string>
+    <string name="ink_blue">Niebieski</string>
+    <string name="ink_red">Czerwony</string>
+    <string name="draw_signature">Narysuj podpis</string>
+    <string name="draw_here">Rysuj tutaj palcem</string>
+    <string name="clear">Wyczyść</string>
+    <string name="add_text">Dodaj tekst</string>
+    <string name="add_date">Dodaj datę</string>
+    <string name="add_tick">Dodaj ptaszek</string>
+    <string name="add_box">Dodaj pole</string>
+    <string name="saved_signatures">Zapisane podpisy (stuknij, aby wstawić)</string>
+    <string name="signature_n">Podpis %1$d</string>
+    <string name="smaller">Mniejszy</string>
+    <string name="larger">Większy</string>
+    <string name="remove_mark">Usuń ze strony</string>
+    <string name="page_to_sign">Podpisywana strona. Przeciągnij element, aby go przesunąć.</string>
+    <string name="mark">Element na stronie</string>
+    <string name="delete_signature_q">Usunąć ten zapisany podpis?</string>
+    <string name="qr">Kody QR</string>
+    <string name="scan_code">Skanuj kod</string>
+    <string name="make_code">Utwórz kod</string>
+    <string name="qr_link">Link</string>
+    <string name="qr_upi">Płatność UPI</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">Kontakt</string>
+    <string name="qr_email">E-mail</string>
+    <string name="qr_phone">Telefon</string>
+    <string name="qr_text">Tekst</string>
+    <string name="insecure">Ten link nie jest szyfrowany (http).</string>
+    <string name="open">Otwórz</string>
+    <string name="save_contact">Zapisz kontakt</string>
+    <string name="wifi_settings">Skopiuj hasło i otwórz ustawienia Wi-Fi</string>
+    <string name="no_app">Żadna aplikacja nie może tego otworzyć.</string>
+    <string name="network">Nazwa sieci</string>
+    <string name="password">Hasło</string>
+    <string name="upi_id">Identyfikator UPI</string>
+    <string name="payee">Nazwa odbiorcy</string>
+    <string name="amount">Kwota</string>
+    <string name="your_code">Twój kod QR</string>
+    <string name="from_picture">Odczytaj z obrazu</string>
+    <string name="no_code">Nie znaleziono kodu na tym obrazie.</string>
+    <string name="history">Historia</string>
+    <string name="clear_history">Wyczyść historię</string>
+    <string name="scan_another">Skanuj następny</string>
+    <string name="tools">Narzędzia PDF</string>
+    <string name="tool_read">Czytaj PDF</string>
+    <string name="tool_merge">Scal</string>
+    <string name="tool_split">Podziel</string>
+    <string name="tool_compress">Kompresuj</string>
+    <string name="tool_password">Hasło</string>
+    <string name="tool_watermark">Znak wodny</string>
+    <string name="tool_images">PDF na obrazy</string>
+    <string name="tool_sign">Podpisz PDF</string>
+    <string name="ready_files">Pliki: %1$d</string>
+    <string name="save_all">Zapisz w Pobranych</string>
+    <string name="pdf_failed">Nie można tego zrobić z tym PDF.</string>
+    <string name="wrong_password">Błędne hasło lub uszkodzony plik.</string>
+    <string name="choose_pdf">Wybierz PDF</string>
+    <string name="add_pdfs">Dodaj pliki PDF</string>
+    <string name="by_ranges">Według zakresów stron</string>
+    <string name="every_n">Co kilka stron</string>
+    <string name="pages_each">Stron w pliku</string>
+    <string name="ranges_hint">Zakresy, np. 1-3, 5</string>
+    <string name="watermark_text">Tekst znaku wodnego</string>
+    <string name="diagonal">Po skosie</string>
+    <string name="tiled">Powtarzany</string>
+    <string name="first_only">Tylko pierwsza strona</string>
+    <string name="size_percent">Rozmiar: %1$d%%%</string>
+    <string name="opacity_percent">Krycie: %1$d%%%</string>
+    <string name="sign_help">Wybierz podpis, potem stuknij miejsce na stronie.</string>
+    <string name="previous">Poprzednia</string>
+    <string name="next">Dalej</string>
+    <string name="compress_help">Teraz %1$d KB. Strony staną się obrazami, więc tekstu nie da się już zaznaczyć.</string>
+    <string name="c_high">Wysoka jakość</string>
+    <string name="c_medium">Średnia</string>
+    <string name="c_small">Najmniejszy</string>
+    <string name="new_size">Nowy rozmiar: %1$d KB</string>
+    <string name="new_password">Nowe hasło</string>
+    <string name="restrict">Zablokuj edycję</string>
+    <string name="add_password">Dodaj hasło</string>
+    <string name="remove_password">Usuń hasło</string>
+    <string name="to_library">Dodaj strony do biblioteki</string>
+    <string name="image_to_text">Obraz na tekst</string>
+    <string name="widget_actions">Szybkie działania</string>
+    <string name="widget_favourites">Ulubione narzędzia</string>
+    <string name="widget_recent">Ostatnie dokumenty</string>
+    <string name="settings">Opcje</string>
+    <string name="help">Pomoc</string>
+    <string name="close">Zamknij</string>
+    <string name="follow_system">Jak w systemie</string>
+    <string name="theme">Motyw</string>
+    <string name="light">Jasny</string>
+    <string name="dark">Ciemny</string>
+    <string name="black">Czarny</string>
+    <string name="app_language">Język aplikacji</string>
+    <string name="scanning">Skanowanie</string>
+    <string name="storage">Pamięć</string>
+    <string name="storage_use">Zdjęcia: %1$d MB · Pliki tymczasowe: %2$d MB</string>
+    <string name="clear_cache">Wyczyść pliki tymczasowe</string>
+    <string name="erase">Usuń wszystkie dane</string>
+    <string name="erase_q">Usunąć z tego telefonu wszystkie dokumenty, foldery, podpisy i kody? Nie można tego cofnąć.</string>
+    <string name="about">O aplikacji</string>
+    <string name="version">Wersja %1$s</string>
+    <string name="about_text">Paperkite skanuje, odczytuje i porządkuje dokumenty w telefonie. Nie ma dostępu do Internetu, więc niczego nie wysyła.</string>
+    <string name="licences">Paperkite jest na licencji Apache-2.0. Używa AndroidX i Jetpack Compose, Tesseract4Android i Tesseract, PdfBox-Android i ZXing (wszystkie Apache-2.0) oraz Leptonica i Bouncy Castle na ich własnych liberalnych licencjach.</string>
+    <string name="search_help">Szukaj w pomocy</string>
+    <string name="welcome_title">Poznaj Kita</string>
+    <string name="welcome_text">Skanuj strony, odczytuj tekst, podpisuj i twórz pliki PDF. Wszystko zostaje w tym telefonie.</string>
+    <string name="welcome_language">Twój język</string>
+    <string name="welcome_language_text">Można go później zmienić w Ustawieniach.</string>
+    <string name="welcome_camera">Aparat</string>
+    <string name="skip">Pomiń</string>
+    <string name="shared_where">Obrazy: %1$d. Gdzie je umieścić?</string>
+    <string name="new_document">Nowy dokument</string>
+    <string-array name="tips">
+        <item>Połóż stronę na powierzchni ciemniejszej niż papier.</item>
+        <item>Światło dzienne z boku daje mniej cieni niż lampa błyskowa.</item>
+        <item>Odczytaj tekst dokumentu, aby później znaleźć go po dowolnym słowie.</item>
+        <item>Tagi działają ponad folderami: dokument może mieć ich kilka.</item>
+        <item>Dla karty użyj trybu dowodu, aby wydrukować obie strony w rzeczywistym rozmiarze.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>Skanowanie strony</item>
+        <item>Karty i książki</item>
+        <item>Poprawianie strony</item>
+        <item>Tekst i wyszukiwanie</item>
+        <item>Podpisywanie</item>
+        <item>Narzędzia PDF</item>
+        <item>Kody QR</item>
+        <item>Usunięte dokumenty</item>
+        <item>Twoje pliki i prywatność</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>Stuknij Skanuj, przytrzymaj telefon nad stroną i poczekaj na obrys. Przy włączonym Auto zdjęcie robi się, gdy trzymasz nieruchomo; inaczej stuknij Zrób zdjęcie. Stuknij Gotowe, gdy masz wszystkie strony.</item>
+        <item>Tryb dowodu robi zdjęcie przodu i tyłu i może wydrukować je na jednym arkuszu w rzeczywistym rozmiarze. Tryb książki dzieli zdjęcie dwóch sąsiednich stron na dwie.</item>
+        <item>Otwórz stronę, aby ją przyciąć, obrócić lub zmienić wygląd. Oryginalne zdjęcie zostaje, więc zawsze możesz zmienić zdanie.</item>
+        <item>Stuknij Odczytaj tekst w dokumencie. Potem wyszukiwanie w bibliotece znajdzie słowa w środku, a PDF może być przeszukiwalny. Wybierz tylko języki obecne na stronie. Sprawdź odczytany tekst, zanim na nim polegasz.</item>
+        <item>Otwórz stronę i stuknij Podpisz. Narysuj podpis raz i wstawiaj go na dowolnej stronie. Narysowany podpis to obraz, a nie podpis cyfrowy z certyfikatem.</item>
+        <item>Czytaj, łącz, dziel, kompresuj, blokuj, dodawaj znak wodny, zamieniaj na obrazy lub podpisuj PDF. Oryginalny plik nigdy nie jest zmieniany. Zapomnianego hasła nie da się odzyskać.</item>
+        <item>Skanuj aparatem lub odczytaj kod z obrazu. Sprawdź treść kodu przed otwarciem, zwłaszcza przy płatnościach. Możesz też tworzyć własne kody.</item>
+        <item>Usunięte dokumenty są 30 dni w Ostatnio usuniętych. Usunięcia wszystkich danych w Ustawieniach nie można cofnąć.</item>
+        <item>Aplikacja nie ma dostępu do Internetu. Pliki opuszczają telefon tylko, gdy je udostępniasz. Odinstalowanie usuwa dokumenty, więc najpierw wyeksportuj potrzebne.</item>
+    </string-array>
+    <string name="select">Zaznacz</string>
+    <string name="merge_n">Połącz %1$d</string>
+    <string name="delete_n">Usuń %1$d</string>
+    <string name="delete_n_q">Przenieść dokumenty (%1$d) do Ostatnio usuniętych?</string>
+    <string name="cut_between">Tnij między stronami %1$d i %2$d</string>
+    <string name="keep_original">Zachowaj oryginał</string>
+    <string name="split_into">Podziel na dokumenty: %1$d</string>
+    <string name="suggest_name">Zaproponuj nazwę</string>
+    <string name="no_heading">W tekście tego dokumentu nie znaleziono nagłówka.</string>
+    <string name="delete_tag_q">Usunąć tag „%1$s” ze wszystkich dokumentów?</string>
+    <string name="no_tags">Etykiety dodawaj z poziomu dokumentu.</string>
+    <string name="naming">Nazwy nowych dokumentów</string>
+    <string name="naming_help">Użyj {date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} lub {n} dla numeru.</string>
+    <string name="new_template">Nowy szablon</string>
+    <string name="export_folder">Eksportuj folder</string>
+    <string name="one_pdf">Zapisz jako jeden PDF</string>
+    <string name="zip_pdfs">Zapisz ZIP z plikami PDF</string>
+    <string name="edit_text">Edytuj tekst</string>
+    <string name="preview">Podgląd</string>
+</resources>

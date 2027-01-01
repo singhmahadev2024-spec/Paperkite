@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">Jouw bureau</string>
+    <string name="scan">Scannen</string>
+    <string name="import_images">Afbeeldingen importeren</string>
+    <string name="empty">Nog geen documenten. Scan een pagina om de eerste te maken.</string>
+    <string name="pages">%1$d pagina(’s)</string>
+    <string name="back">Terug</string>
+    <string name="cancel">Annuleren</string>
+    <string name="delete">Verwijderen</string>
+    <string name="rename">Naam wijzigen</string>
+    <string name="save">Opslaan</string>
+    <string name="name">Naam</string>
+    <string name="delete_doc">\"%1$s\" definitief verwijderen?</string>
+    <string name="add_pages">Pagina’s toevoegen</string>
+    <string name="scan_pages">Pagina’s scannen</string>
+    <string name="export_pdf">PDF exporteren</string>
+    <string name="page_n">Pagina %1$d</string>
+    <string name="check_crop">Uitsnede controleren</string>
+    <string name="earlier">Naar voren</string>
+    <string name="later">Naar achteren</string>
+    <string name="mode_document">Document</string>
+    <string name="mode_id">Identiteitskaart</string>
+    <string name="mode_book">Boek</string>
+    <string name="card_standard">Standaardkaart</string>
+    <string name="card_passport">Paspoortpagina</string>
+    <string name="card_id2">ID-2-kaart</string>
+    <string name="portrait_card">Staande kaart</string>
+    <string name="capture">Vastleggen</string>
+    <string name="auto">Auto</string>
+    <string name="grid">Raster</string>
+    <string name="torch">Zaklamp</string>
+    <string name="import_short">Importeren</string>
+    <string name="retake">Opnieuw</string>
+    <string name="remove">Verwijderen</string>
+    <string name="done_pages">Klaar (%1$d)</string>
+    <string name="discard">Pagina’s van deze scan weggooien?</string>
+    <string name="discard_yes">Weggooien</string>
+    <string name="front">Voorkant</string>
+    <string name="back_side">Achterkant</string>
+    <string name="facing">Beide opengeslagen pagina’s</string>
+    <string name="both_done">Beide kanten vastgelegd. Tik op Klaar.</string>
+    <string name="too_dark">Te donker. Meer licht of gebruik de zaklamp.</string>
+    <string name="glare">Schittering op de kaart. Kantel hem iets.</string>
+    <string name="darker">Leg de pagina op een donkerder ondergrond.</string>
+    <string name="steady">Houd stil of kom dichterbij.</string>
+    <string name="ready_tap">Klaar. Tik op Vastleggen.</string>
+    <string name="hold">Stilhouden…</string>
+    <string name="ready">Klaar.</string>
+    <string name="camera_needed">Paperkite heeft de camera nodig om te scannen. Je kunt ook foto’s importeren.</string>
+    <string name="allow_camera">Camera toestaan</string>
+    <string name="no_camera">Hier is geen camera beschikbaar. Je kunt foto’s importeren.</string>
+    <string name="photo_failed">Die foto kon niet worden opgeslagen. Maak ruimte vrij en probeer opnieuw.</string>
+    <string name="import_failed">Sommige afbeeldingen konden niet worden gelezen.</string>
+    <string name="working">Bezig…</string>
+    <string name="crop">Bijsnijden</string>
+    <string name="detect">Randen zoeken</string>
+    <string name="rotate_left">Linksom draaien</string>
+    <string name="rotate_right">Rechtsom draaien</string>
+    <string name="reset_crop">Uitsnede herstellen</string>
+    <string name="apply_crop">Uitsnede toepassen</string>
+    <string name="crop_help">Sleep de hoeken naar de randen van de pagina.</string>
+    <string name="no_edges">Geen randen gevonden. Sleep de hoeken.</string>
+    <string name="adjust">Aanpassen</string>
+    <string name="intensity">Intensiteit</string>
+    <string name="brightness">Helderheid</string>
+    <string name="contrast">Contrast</string>
+    <string name="saturation">Verzadiging</string>
+    <string name="sharpness">Scherpte</string>
+    <string name="compare">Vasthouden om te vergelijken</string>
+    <string name="reset_adjust">Aanpassingen herstellen</string>
+    <string name="apply_all">Uiterlijk op alle pagina’s toepassen</string>
+    <string name="delete_page">Pagina verwijderen</string>
+    <string name="delete_page_q">Deze pagina verwijderen?</string>
+    <string name="f_original">Origineel</string>
+    <string name="f_auto">Auto</string>
+    <string name="f_magic">Magische kleur</string>
+    <string name="f_natural">Natuurlijk</string>
+    <string name="f_grayscale">Grijstinten</string>
+    <string name="f_bw">Zwart-wit</string>
+    <string name="f_whiteboard">Whiteboard</string>
+    <string name="f_faded">Vervaagde tekst</string>
+    <string name="f_vivid">Levendig</string>
+    <string name="f_screen">Scherm</string>
+    <string name="page_size">Paginaformaat</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">Passend maken aan afbeelding</string>
+    <string name="orientation">Stand</string>
+    <string name="o_auto">Automatisch</string>
+    <string name="o_portrait">Staand</string>
+    <string name="o_landscape">Liggend</string>
+    <string name="two_per_sheet">Twee pagina’s per vel</string>
+    <string name="book_layout">Boekopmaak</string>
+    <string name="margin">Marge: %1$d pt</string>
+    <string name="numbers">Paginanummers</string>
+    <string name="real_size">Voor- en achterkant op ware grootte op één A4</string>
+    <string name="save_pdf">PDF opslaan</string>
+    <string name="share_pdf">PDF delen</string>
+    <string name="save_zip">ZIP met afbeeldingen opslaan</string>
+    <string name="saved_downloads">Opgeslagen in Downloads</string>
+    <string name="export_failed">Exporteren mislukt. Probeer minder pagina’s.</string>
+    <string name="scan_name">Scannen</string>
+    <string name="new_folder">Nieuwe map</string>
+    <string name="trash">Onlangs verwijderd</string>
+    <string name="delete_folder">Map verwijderen</string>
+    <string name="delete_folder_q">Map \"%1$s\" verwijderen? De documenten blijven bewaard.</string>
+    <string name="search">Zoek namen, labels en tekst</string>
+    <string name="sort_updated">Nieuwste</string>
+    <string name="sort_name">Naam</string>
+    <string name="sort_pages">Meeste pagina’s</string>
+    <string name="no_results">Niets gevonden.</string>
+    <string name="nothing_here">Niets hier.</string>
+    <string name="empty_trash">Onlangs verwijderd leegmaken</string>
+    <string name="empty_trash_q">%1$d document(en) definitief verwijderen?</string>
+    <string name="days_left">Dagen resterend: %1$d</string>
+    <string name="restore">Terugzetten</string>
+    <string name="delete_forever">Definitief verwijderen</string>
+    <string name="to_trash_q">“%1$s” naar Onlangs verwijderd verplaatsen?</string>
+    <string name="move">Verplaatsen</string>
+    <string name="no_folder">Geen map</string>
+    <string name="tags">Labels</string>
+    <string name="new_tag">Nieuw label</string>
+    <string name="add_tag">Label toevoegen</string>
+    <string name="done">Klaar</string>
+    <string name="read_text">Tekst lezen</string>
+    <string name="text">Tekst</string>
+    <string name="copy">Kopiëren</string>
+    <string name="copied">Gekopieerd</string>
+    <string name="share">Delen</string>
+    <string name="save_txt">Tekstbestand opslaan</string>
+    <string name="read_again">Opnieuw lezen</string>
+    <string name="languages">Leestalen</string>
+    <string name="languages_help">Kies alleen de talen op de pagina en lees opnieuw.</string>
+    <string name="find">Zoeken in tekst</string>
+    <string name="not_read">Nog niet gelezen, of sindsdien gewijzigd. Tik op Opnieuw lezen.</string>
+    <string name="no_text">Geen tekst gevonden op deze pagina.</string>
+    <string name="read_failed">Kon de tekst niet lezen.</string>
+    <string name="searchable">Doorzoekbare tekst</string>
+    <string name="sign">Ondertekenen</string>
+    <string name="ink_navy">Marineblauw</string>
+    <string name="ink_black">Zwart</string>
+    <string name="ink_blue">Blauw</string>
+    <string name="ink_red">Rood</string>
+    <string name="draw_signature">Handtekening tekenen</string>
+    <string name="draw_here">Teken hier met je vinger</string>
+    <string name="clear">Wissen</string>
+    <string name="add_text">Tekst toevoegen</string>
+    <string name="add_date">Datum toevoegen</string>
+    <string name="add_tick">Vinkje toevoegen</string>
+    <string name="add_box">Vakje toevoegen</string>
+    <string name="saved_signatures">Opgeslagen handtekeningen (tik om te plaatsen)</string>
+    <string name="signature_n">Handtekening %1$d</string>
+    <string name="smaller">Kleiner</string>
+    <string name="larger">Groter</string>
+    <string name="remove_mark">Van pagina verwijderen</string>
+    <string name="page_to_sign">Pagina wordt ondertekend. Sleep een item om het te verplaatsen.</string>
+    <string name="mark">Item op de pagina</string>
+    <string name="delete_signature_q">Deze opgeslagen handtekening verwijderen?</string>
+    <string name="qr">QR-codes</string>
+    <string name="scan_code">Code scannen</string>
+    <string name="make_code">Code maken</string>
+    <string name="qr_link">Link</string>
+    <string name="qr_upi">UPI-betaling</string>
+    <string name="qr_wifi">Wifi</string>
+    <string name="qr_contact">Contact</string>
+    <string name="qr_email">E-mail</string>
+    <string name="qr_phone">Telefoon</string>
+    <string name="qr_text">Tekst</string>
+    <string name="insecure">Deze link is niet versleuteld (http).</string>
+    <string name="open">Openen</string>
+    <string name="save_contact">Contact opslaan</string>
+    <string name="wifi_settings">Wachtwoord kopiëren en wifi-instellingen openen</string>
+    <string name="no_app">Geen app kan dit openen.</string>
+    <string name="network">Netwerknaam</string>
+    <string name="password">Wachtwoord</string>
+    <string name="upi_id">UPI-ID</string>
+    <string name="payee">Naam ontvanger</string>
+    <string name="amount">Bedrag</string>
+    <string name="your_code">Jouw QR-code</string>
+    <string name="from_picture">Uit een afbeelding lezen</string>
+    <string name="no_code">Geen code gevonden in die afbeelding.</string>
+    <string name="history">Geschiedenis</string>
+    <string name="clear_history">Geschiedenis wissen</string>
+    <string name="scan_another">Nog een scannen</string>
+    <string name="tools">PDF-tools</string>
+    <string name="tool_read">PDF lezen</string>
+    <string name="tool_merge">Samenvoegen</string>
+    <string name="tool_split">Splitsen</string>
+    <string name="tool_compress">Verkleinen</string>
+    <string name="tool_password">Wachtwoord</string>
+    <string name="tool_watermark">Watermerk</string>
+    <string name="tool_images">PDF naar afbeeldingen</string>
+    <string name="tool_sign">PDF ondertekenen</string>
+    <string name="ready_files">Bestanden: %1$d</string>
+    <string name="save_all">Opslaan in Downloads</string>
+    <string name="pdf_failed">Dat lukte niet met deze PDF.</string>
+    <string name="wrong_password">Verkeerd wachtwoord, of het bestand is beschadigd.</string>
+    <string name="choose_pdf">Kies een PDF</string>
+    <string name="add_pdfs">PDF’s toevoegen</string>
+    <string name="by_ranges">Op paginabereiken</string>
+    <string name="every_n">Om de zoveel pagina’s</string>
+    <string name="pages_each">Pagina’s per bestand</string>
+    <string name="ranges_hint">Bereiken, zoals 1-3, 5</string>
+    <string name="watermark_text">Tekst van watermerk</string>
+    <string name="diagonal">Diagonaal</string>
+    <string name="tiled">Herhaald</string>
+    <string name="first_only">Alleen eerste pagina</string>
+    <string name="size_percent">Grootte: %1$d%%%</string>
+    <string name="opacity_percent">Dekking: %1$d%%%</string>
+    <string name="sign_help">Kies een handtekening en tik dan op de plek op de pagina.</string>
+    <string name="previous">Vorige</string>
+    <string name="next">Volgende</string>
+    <string name="compress_help">Nu %1$d KB. Pagina’s worden afbeeldingen, dus de tekst is niet meer te selecteren.</string>
+    <string name="c_high">Hoge kwaliteit</string>
+    <string name="c_medium">Gemiddeld</string>
+    <string name="c_small">Kleinst</string>
+    <string name="new_size">Nieuwe grootte: %1$d KB</string>
+    <string name="new_password">Nieuw wachtwoord</string>
+    <string name="restrict">Bewerken blokkeren</string>
+    <string name="add_password">Wachtwoord toevoegen</string>
+    <string name="remove_password">Wachtwoord verwijderen</string>
+    <string name="to_library">Pagina’s aan bibliotheek toevoegen</string>
+    <string name="image_to_text">Afbeelding naar tekst</string>
+    <string name="widget_actions">Snelle acties</string>
+    <string name="widget_favourites">Favoriete tools</string>
+    <string name="widget_recent">Recente documenten</string>
+    <string name="settings">Opties</string>
+    <string name="help">Help</string>
+    <string name="close">Sluiten</string>
+    <string name="follow_system">Systeem volgen</string>
+    <string name="theme">Thema</string>
+    <string name="light">Licht</string>
+    <string name="dark">Donker</string>
+    <string name="black">Puur zwart</string>
+    <string name="app_language">Taal van de app</string>
+    <string name="scanning">Scannen</string>
+    <string name="storage">Opslag</string>
+    <string name="storage_use">Foto’s: %1$d MB · Tijdelijke bestanden: %2$d MB</string>
+    <string name="clear_cache">Tijdelijke bestanden wissen</string>
+    <string name="erase">Alle gegevens wissen</string>
+    <string name="erase_q">Alle documenten, mappen, handtekeningen en codes van deze telefoon verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="about">Over</string>
+    <string name="version">Versie %1$s</string>
+    <string name="about_text">Paperkite scant, leest en ordent documenten op je telefoon. Het heeft geen internettoestemming, dus er wordt niets verzonden.</string>
+    <string name="licences">Paperkite valt onder Apache-2.0. Het gebruikt AndroidX en Jetpack Compose, Tesseract4Android en Tesseract, PdfBox-Android en ZXing (allemaal Apache-2.0), en Leptonica en Bouncy Castle onder hun eigen vrije licenties.</string>
+    <string name="search_help">Zoeken in help</string>
+    <string name="welcome_title">Dit is Kit</string>
+    <string name="welcome_text">Scan pagina’s, lees de tekst, onderteken ze en maak PDF’s. Alles blijft op deze telefoon.</string>
+    <string name="welcome_language">Jouw taal</string>
+    <string name="welcome_language_text">Je kunt dit later bij Instellingen wijzigen.</string>
+    <string name="welcome_camera">De camera</string>
+    <string name="skip">Overslaan</string>
+    <string name="shared_where">Afbeeldingen: %1$d. Waar moeten ze heen?</string>
+    <string name="new_document">Nieuw document</string>
+    <string-array name="tips">
+        <item>Leg de pagina op een ondergrond die donkerder is dan het papier.</item>
+        <item>Daglicht van opzij geeft minder schaduw dan een flits.</item>
+        <item>Lees de tekst van een document om het later op elk woord te vinden.</item>
+        <item>Labels lopen dwars door mappen: een document kan er meerdere hebben.</item>
+        <item>Gebruik voor een kaart de ID-kaartmodus om beide kanten op ware grootte te printen.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>Een pagina scannen</item>
+        <item>Kaarten en boeken</item>
+        <item>Een pagina bijwerken</item>
+        <item>Tekst en zoeken</item>
+        <item>Ondertekenen</item>
+        <item>PDF-tools</item>
+        <item>QR-codes</item>
+        <item>Verwijderde documenten</item>
+        <item>Je bestanden en privacy</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>Tik op Scannen, houd de telefoon boven de pagina en wacht op de omtrek. Met Auto aan wordt de foto genomen als je stilhoudt; anders tik je op Vastleggen. Tik op Klaar als je alle pagina’s hebt.</item>
+        <item>De ID-kaartmodus neemt voor- en achterkant op en kan ze op ware grootte op één vel printen. De boekmodus splitst een foto van twee pagina’s naast elkaar in tweeën.</item>
+        <item>Open een pagina om hem bij te snijden, te draaien of het uiterlijk te wijzigen. De originele foto blijft bewaard, dus je kunt je altijd bedenken.</item>
+        <item>Tik op Tekst lezen bij een document. Daarna vindt de bibliotheekzoekfunctie woorden erin en kan de PDF doorzoekbaar zijn. Kies alleen de talen die op de pagina staan. Controleer wat gelezen is voor je erop vertrouwt.</item>
+        <item>Open een pagina en tik op Ondertekenen. Teken eenmaal een handtekening en plaats die op elke pagina. Een getekende handtekening is een afbeelding, geen digitale handtekening met certificaat.</item>
+        <item>Een PDF lezen, samenvoegen, splitsen, comprimeren, vergrendelen, van een watermerk voorzien, in afbeeldingen omzetten of ondertekenen. Je originele bestand wordt nooit gewijzigd. Een vergeten wachtwoord is niet te herstellen.</item>
+        <item>Scan met de camera of lees een code uit een afbeelding. Bekijk wat er in een code staat voor je hem opent, vooral bij betalingen. Je kunt ook zelf codes maken.</item>
+        <item>Verwijderde documenten blijven 30 dagen in Onlangs verwijderd. Alle gegevens wissen in Instellingen kan niet ongedaan worden gemaakt.</item>
+        <item>De app heeft geen internettoestemming. Bestanden verlaten de telefoon alleen als je ze deelt. Verwijder je de app, dan verdwijnen de documenten, dus exporteer eerst wat je nodig hebt.</item>
+    </string-array>
+    <string name="select">Selecteren</string>
+    <string name="merge_n">%1$d samenvoegen</string>
+    <string name="delete_n">%1$d verwijderen</string>
+    <string name="delete_n_q">%1$d documenten naar Onlangs verwijderd verplaatsen?</string>
+    <string name="cut_between">Knippen tussen pagina %1$d en %2$d</string>
+    <string name="keep_original">Origineel bewaren</string>
+    <string name="split_into">Splitsen in %1$d documenten</string>
+    <string name="suggest_name">Naam voorstellen</string>
+    <string name="no_heading">Geen kop gevonden in de tekst van dit document.</string>
+    <string name="delete_tag_q">Label “%1$s” van alle documenten verwijderen?</string>
+    <string name="no_tags">Voeg labels toe vanuit een document.</string>
+    <string name="naming">Namen van nieuwe documenten</string>
+    <string name="naming_help">Gebruik {date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} of {n} voor een nummer.</string>
+    <string name="new_template">Nieuw sjabloon</string>
+    <string name="export_folder">Map exporteren</string>
+    <string name="one_pdf">Opslaan als één PDF</string>
+    <string name="zip_pdfs">Een ZIP met PDF’s opslaan</string>
+    <string name="edit_text">Tekst bewerken</string>
+    <string name="preview">Voorbeeld</string>
+</resources>

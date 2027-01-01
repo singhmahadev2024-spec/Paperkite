@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">Meja Anda</string>
+    <string name="scan">Pindai</string>
+    <string name="import_images">Impor gambar</string>
+    <string name="empty">Belum ada dokumen. Pindai satu halaman untuk membuat yang pertama.</string>
+    <string name="pages">%1$d halaman</string>
+    <string name="back">Kembali</string>
+    <string name="cancel">Batal</string>
+    <string name="delete">Hapus</string>
+    <string name="rename">Ganti nama</string>
+    <string name="save">Simpan</string>
+    <string name="name">Nama</string>
+    <string name="delete_doc">Hapus \"%1$s\" permanen?</string>
+    <string name="add_pages">Tambah halaman</string>
+    <string name="scan_pages">Pindai halaman</string>
+    <string name="export_pdf">Ekspor PDF</string>
+    <string name="page_n">Halaman %1$d</string>
+    <string name="check_crop">Periksa pangkasan</string>
+    <string name="earlier">Pindah ke depan</string>
+    <string name="later">Pindah ke belakang</string>
+    <string name="mode_document">Dokumen</string>
+    <string name="mode_id">Kartu identitas</string>
+    <string name="mode_book">Buku</string>
+    <string name="card_standard">Kartu standar</string>
+    <string name="card_passport">Halaman paspor</string>
+    <string name="card_id2">Kartu ID-2</string>
+    <string name="portrait_card">Kartu tegak</string>
+    <string name="capture">Ambil</string>
+    <string name="auto">Otomatis</string>
+    <string name="grid">Kisi</string>
+    <string name="torch">Senter</string>
+    <string name="import_short">Impor</string>
+    <string name="retake">Ulangi</string>
+    <string name="remove">Buang</string>
+    <string name="done_pages">Selesai (%1$d)</string>
+    <string name="discard">Buang halaman pindaian ini?</string>
+    <string name="discard_yes">Buang</string>
+    <string name="front">Sisi depan</string>
+    <string name="back_side">Sisi belakang</string>
+    <string name="facing">Kedua halaman terbuka</string>
+    <string name="both_done">Kedua sisi sudah diambil. Ketuk Selesai.</string>
+    <string name="too_dark">Terlalu gelap. Tambah cahaya atau pakai senter.</string>
+    <string name="glare">Ada silau di kartu. Miringkan sedikit.</string>
+    <string name="darker">Letakkan halaman di permukaan yang lebih gelap.</string>
+    <string name="steady">Tahan diam atau mendekat.</string>
+    <string name="ready_tap">Siap. Ketuk Ambil.</string>
+    <string name="hold">Tahan diam…</string>
+    <string name="ready">Siap.</string>
+    <string name="camera_needed">Paperkite memerlukan kamera untuk memindai. Anda juga dapat mengimpor foto.</string>
+    <string name="allow_camera">Izinkan kamera</string>
+    <string name="no_camera">Tidak ada kamera di sini. Anda bisa mengimpor foto.</string>
+    <string name="photo_failed">Foto itu tidak bisa disimpan. Kosongkan ruang lalu coba lagi.</string>
+    <string name="import_failed">Beberapa gambar tidak dapat dibaca.</string>
+    <string name="working">Memproses…</string>
+    <string name="crop">Potong</string>
+    <string name="detect">Deteksi tepi</string>
+    <string name="rotate_left">Putar ke kiri</string>
+    <string name="rotate_right">Putar ke kanan</string>
+    <string name="reset_crop">Atur ulang potongan</string>
+    <string name="apply_crop">Terapkan potongan</string>
+    <string name="crop_help">Seret sudut ke tepi halaman.</string>
+    <string name="no_edges">Tepi tidak ditemukan. Seret sudutnya.</string>
+    <string name="adjust">Sesuaikan</string>
+    <string name="intensity">Intensitas</string>
+    <string name="brightness">Kecerahan</string>
+    <string name="contrast">Kontras</string>
+    <string name="saturation">Saturasi</string>
+    <string name="sharpness">Ketajaman</string>
+    <string name="compare">Tahan untuk membandingkan</string>
+    <string name="reset_adjust">Atur ulang penyesuaian</string>
+    <string name="apply_all">Terapkan tampilan ke semua halaman</string>
+    <string name="delete_page">Hapus halaman</string>
+    <string name="delete_page_q">Hapus halaman ini?</string>
+    <string name="f_original">Asli</string>
+    <string name="f_auto">Otomatis</string>
+    <string name="f_magic">Warna ajaib</string>
+    <string name="f_natural">Alami</string>
+    <string name="f_grayscale">Skala abu-abu</string>
+    <string name="f_bw">Hitam putih</string>
+    <string name="f_whiteboard">Papan tulis</string>
+    <string name="f_faded">Teks pudar</string>
+    <string name="f_vivid">Cerah</string>
+    <string name="f_screen">Layar</string>
+    <string name="page_size">Ukuran halaman</string>
+    <string name="letter">Letter</string>
+    <string name="legal">Legal</string>
+    <string name="fit">Sesuaikan dengan gambar</string>
+    <string name="orientation">Orientasi</string>
+    <string name="o_auto">Otomatis</string>
+    <string name="o_portrait">Tegak</string>
+    <string name="o_landscape">Mendatar</string>
+    <string name="two_per_sheet">Dua halaman per lembar</string>
+    <string name="book_layout">Tata letak buku</string>
+    <string name="margin">Margin: %1$d pt</string>
+    <string name="numbers">Nomor halaman</string>
+    <string name="real_size">Depan dan belakang di satu lembar A4 ukuran asli</string>
+    <string name="save_pdf">Simpan PDF</string>
+    <string name="share_pdf">Bagikan PDF</string>
+    <string name="save_zip">Simpan ZIP gambar</string>
+    <string name="saved_downloads">Disimpan di Unduhan</string>
+    <string name="export_failed">Gagal mengekspor. Coba halaman lebih sedikit.</string>
+    <string name="scan_name">Pindai</string>
+    <string name="new_folder">Folder baru</string>
+    <string name="trash">Baru dihapus</string>
+    <string name="delete_folder">Hapus folder</string>
+    <string name="delete_folder_q">Hapus folder \"%1$s\"? Dokumennya tetap disimpan.</string>
+    <string name="search">Cari nama, tag, dan teks</string>
+    <string name="sort_updated">Terbaru dibuat</string>
+    <string name="sort_name">Nama</string>
+    <string name="sort_pages">Halaman terbanyak</string>
+    <string name="no_results">Tidak ada yang cocok.</string>
+    <string name="nothing_here">Tidak ada apa-apa.</string>
+    <string name="empty_trash">Kosongkan Baru dihapus</string>
+    <string name="empty_trash_q">Hapus %1$d dokumen secara permanen?</string>
+    <string name="days_left">Sisa hari: %1$d</string>
+    <string name="restore">Pulihkan</string>
+    <string name="delete_forever">Hapus permanen</string>
+    <string name="to_trash_q">Pindahkan “%1$s” ke Baru dihapus?</string>
+    <string name="move">Pindahkan</string>
+    <string name="no_folder">Tanpa folder</string>
+    <string name="tags">Tag</string>
+    <string name="new_tag">Tag baru</string>
+    <string name="add_tag">Tambah tag</string>
+    <string name="done">Selesai</string>
+    <string name="read_text">Baca teks</string>
+    <string name="text">Teks</string>
+    <string name="copy">Salin</string>
+    <string name="copied">Disalin</string>
+    <string name="share">Bagikan</string>
+    <string name="save_txt">Simpan file teks</string>
+    <string name="read_again">Baca lagi</string>
+    <string name="languages">Bahasa pembacaan</string>
+    <string name="languages_help">Pilih hanya bahasa di halaman, lalu baca lagi.</string>
+    <string name="find">Cari dalam teks</string>
+    <string name="not_read">Belum dibaca, atau sudah berubah. Ketuk Baca lagi.</string>
+    <string name="no_text">Tidak ada teks di halaman ini.</string>
+    <string name="read_failed">Tidak dapat membaca teks.</string>
+    <string name="searchable">Teks dapat dicari</string>
+    <string name="sign">Tanda tangan</string>
+    <string name="ink_navy">Biru dongker</string>
+    <string name="ink_black">Hitam</string>
+    <string name="ink_blue">Biru</string>
+    <string name="ink_red">Merah</string>
+    <string name="draw_signature">Gambar tanda tangan</string>
+    <string name="draw_here">Gambar di sini dengan jari</string>
+    <string name="clear">Bersihkan</string>
+    <string name="add_text">Tambah teks</string>
+    <string name="add_date">Tambah tanggal</string>
+    <string name="add_tick">Tambah centang</string>
+    <string name="add_box">Tambah kotak</string>
+    <string name="saved_signatures">Tanda tangan tersimpan (ketuk untuk menempatkan)</string>
+    <string name="signature_n">Tanda tangan %1$d</string>
+    <string name="smaller">Perkecil</string>
+    <string name="larger">Perbesar</string>
+    <string name="remove_mark">Hapus dari halaman</string>
+    <string name="page_to_sign">Halaman yang ditandatangani. Seret item untuk memindahkannya.</string>
+    <string name="mark">Item di halaman</string>
+    <string name="delete_signature_q">Hapus tanda tangan tersimpan ini?</string>
+    <string name="qr">Kode QR</string>
+    <string name="scan_code">Pindai kode</string>
+    <string name="make_code">Buat kode</string>
+    <string name="qr_link">Tautan</string>
+    <string name="qr_upi">Pembayaran UPI</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">Kontak</string>
+    <string name="qr_email">Email</string>
+    <string name="qr_phone">Telepon</string>
+    <string name="qr_text">Teks</string>
+    <string name="insecure">Tautan ini tidak terenkripsi (http).</string>
+    <string name="open">Buka</string>
+    <string name="save_contact">Simpan kontak</string>
+    <string name="wifi_settings">Salin sandi dan buka setelan Wi-Fi</string>
+    <string name="no_app">Tidak ada aplikasi yang bisa membuka ini.</string>
+    <string name="network">Nama jaringan</string>
+    <string name="password">Kata sandi</string>
+    <string name="upi_id">ID UPI</string>
+    <string name="payee">Nama penerima</string>
+    <string name="amount">Jumlah</string>
+    <string name="your_code">Kode QR Anda</string>
+    <string name="from_picture">Baca dari gambar</string>
+    <string name="no_code">Tidak ada kode di gambar itu.</string>
+    <string name="history">Riwayat</string>
+    <string name="clear_history">Hapus riwayat</string>
+    <string name="scan_another">Pindai lagi</string>
+    <string name="tools">Alat PDF</string>
+    <string name="tool_read">Baca PDF</string>
+    <string name="tool_merge">Gabung</string>
+    <string name="tool_split">Pisahkan</string>
+    <string name="tool_compress">Kompres</string>
+    <string name="tool_password">Kata sandi</string>
+    <string name="tool_watermark">Tanda air</string>
+    <string name="tool_images">PDF ke gambar</string>
+    <string name="tool_sign">Tanda tangani PDF</string>
+    <string name="ready_files">File: %1$d</string>
+    <string name="save_all">Simpan ke Unduhan</string>
+    <string name="pdf_failed">Tidak bisa melakukan itu pada PDF ini.</string>
+    <string name="wrong_password">Sandi salah, atau file rusak.</string>
+    <string name="choose_pdf">Pilih PDF</string>
+    <string name="add_pdfs">Tambah PDF</string>
+    <string name="by_ranges">Menurut rentang halaman</string>
+    <string name="every_n">Setiap beberapa halaman</string>
+    <string name="pages_each">Halaman per file</string>
+    <string name="ranges_hint">Rentang, misalnya 1-3, 5</string>
+    <string name="watermark_text">Teks watermark</string>
+    <string name="diagonal">Diagonal</string>
+    <string name="tiled">Berulang</string>
+    <string name="first_only">Halaman pertama saja</string>
+    <string name="size_percent">Ukuran: %1$d%%%</string>
+    <string name="opacity_percent">Keburaman: %1$d%%%</string>
+    <string name="sign_help">Pilih tanda tangan, lalu ketuk halaman di tempat yang diinginkan.</string>
+    <string name="previous">Sebelumnya</string>
+    <string name="next">Lanjut</string>
+    <string name="compress_help">Sekarang %1$d KB. Halaman menjadi gambar, sehingga teksnya tidak bisa dipilih lagi.</string>
+    <string name="c_high">Kualitas tinggi</string>
+    <string name="c_medium">Sedang</string>
+    <string name="c_small">Terkecil</string>
+    <string name="new_size">Ukuran baru: %1$d KB</string>
+    <string name="new_password">Kata sandi baru</string>
+    <string name="restrict">Blokir pengeditan</string>
+    <string name="add_password">Tambah kata sandi</string>
+    <string name="remove_password">Hapus kata sandi</string>
+    <string name="to_library">Tambah halaman ke pustaka</string>
+    <string name="image_to_text">Gambar ke teks</string>
+    <string name="widget_actions">Tindakan cepat</string>
+    <string name="widget_favourites">Alat favorit</string>
+    <string name="widget_recent">Dokumen terbaru</string>
+    <string name="settings">Setelan</string>
+    <string name="help">Bantuan</string>
+    <string name="close">Tutup</string>
+    <string name="follow_system">Ikuti sistem</string>
+    <string name="theme">Tema</string>
+    <string name="light">Terang</string>
+    <string name="dark">Gelap</string>
+    <string name="black">Hitam pekat</string>
+    <string name="app_language">Bahasa aplikasi</string>
+    <string name="scanning">Memindai</string>
+    <string name="storage">Penyimpanan</string>
+    <string name="storage_use">Foto: %1$d MB · File sementara: %2$d MB</string>
+    <string name="clear_cache">Hapus file sementara</string>
+    <string name="erase">Hapus semua data</string>
+    <string name="erase_q">Hapus semua dokumen, folder, tanda tangan, dan kode dari ponsel ini? Tidak bisa dibatalkan.</string>
+    <string name="about">Tentang</string>
+    <string name="version">Versi %1$s</string>
+    <string name="about_text">Paperkite memindai, membaca, dan merapikan dokumen di ponsel Anda. Tanpa izin Internet, jadi tidak ada yang dikirim ke mana pun.</string>
+    <string name="licences">Paperkite berlisensi Apache-2.0. Memakai AndroidX dan Jetpack Compose, Tesseract4Android dan Tesseract, PdfBox-Android dan ZXing (semuanya Apache-2.0), serta Leptonica dan Bouncy Castle dengan lisensi permisif masing-masing.</string>
+    <string name="search_help">Cari bantuan</string>
+    <string name="welcome_title">Kenalkan, Kit</string>
+    <string name="welcome_text">Pindai halaman, baca teksnya, tanda tangani, dan buat PDF. Semuanya tetap di ponsel ini.</string>
+    <string name="welcome_language">Bahasa Anda</string>
+    <string name="welcome_language_text">Bisa diganti nanti di Setelan.</string>
+    <string name="welcome_camera">Kamera</string>
+    <string name="skip">Lewati</string>
+    <string name="shared_where">Gambar: %1$d. Disimpan ke mana?</string>
+    <string name="new_document">Dokumen baru</string>
+    <string-array name="tips">
+        <item>Letakkan halaman di permukaan yang lebih gelap daripada kertas.</item>
+        <item>Cahaya siang dari samping menghasilkan bayangan lebih sedikit daripada lampu kilat.</item>
+        <item>Baca teks dokumen agar nanti bisa ditemukan lewat kata apa pun di dalamnya.</item>
+        <item>Tag melintasi folder: satu dokumen bisa punya beberapa.</item>
+        <item>Untuk kartu, gunakan mode kartu identitas agar kedua sisi tercetak seukuran asli.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>Memindai halaman</item>
+        <item>Kartu dan buku</item>
+        <item>Memperbaiki halaman</item>
+        <item>Teks dan pencarian</item>
+        <item>Tanda tangan</item>
+        <item>Alat PDF</item>
+        <item>Kode QR</item>
+        <item>Dokumen terhapus</item>
+        <item>File dan privasi Anda</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>Ketuk Pindai, pegang ponsel di atas halaman, dan tunggu garis tepinya. Dengan Otomatis aktif, foto diambil saat ponsel diam; jika tidak, ketuk Ambil. Ketuk Selesai setelah semua halaman terambil.</item>
+        <item>Mode kartu identitas mengambil sisi depan dan belakang dan bisa mencetaknya di satu lembar seukuran asli. Mode buku membagi satu foto dua halaman berhadapan menjadi dua.</item>
+        <item>Buka halaman untuk memangkas, memutar, atau mengubah tampilannya. Foto asli disimpan, jadi Anda bisa berubah pikiran kapan saja.</item>
+        <item>Ketuk Baca teks pada dokumen. Setelah itu pencarian pustaka menemukan kata di dalamnya, dan PDF bisa dicari. Pilih hanya bahasa yang ada di halaman. Periksa hasil bacaan sebelum mengandalkannya.</item>
+        <item>Buka halaman lalu ketuk Tanda tangan. Gambar tanda tangan sekali dan tempatkan di halaman mana pun. Tanda tangan yang digambar adalah gambar, bukan tanda tangan digital bersertifikat.</item>
+        <item>Baca, gabung, pisah, kompres, kunci, beri watermark, ubah jadi gambar, atau tanda tangani PDF. File asli tidak pernah diubah. Sandi yang terlupa tidak bisa dipulihkan.</item>
+        <item>Pindai dengan kamera atau baca kode dari gambar. Lihat isi kode sebelum membukanya, terutama untuk pembayaran. Anda juga bisa membuat kode sendiri.</item>
+        <item>Dokumen terhapus tersimpan 30 hari di Baru dihapus. Menghapus semua data di Setelan tidak bisa dibatalkan.</item>
+        <item>Aplikasi tidak punya izin Internet. File hanya keluar dari ponsel saat Anda membagikannya. Menghapus aplikasi menghapus dokumennya, jadi ekspor dulu yang Anda perlukan.</item>
+    </string-array>
+    <string name="select">Pilih</string>
+    <string name="merge_n">Gabung %1$d</string>
+    <string name="delete_n">Hapus %1$d</string>
+    <string name="delete_n_q">Pindahkan %1$d dokumen ke Baru dihapus?</string>
+    <string name="cut_between">Potong antara halaman %1$d dan %2$d</string>
+    <string name="keep_original">Simpan aslinya</string>
+    <string name="split_into">Pisahkan menjadi %1$d dokumen</string>
+    <string name="suggest_name">Sarankan nama</string>
+    <string name="no_heading">Tidak ada judul di teks dokumen ini.</string>
+    <string name="delete_tag_q">Hapus tag “%1$s” dari semua dokumen?</string>
+    <string name="no_tags">Tambahkan tag dari sebuah dokumen.</string>
+    <string name="naming">Nama dokumen baru</string>
+    <string name="naming_help">Gunakan {date}, {time}, {datetime}, {year}, {month}, {day}, {weekday}, atau {n} untuk nomor.</string>
+    <string name="new_template">Templat baru</string>
+    <string name="export_folder">Ekspor folder</string>
+    <string name="one_pdf">Simpan sebagai satu PDF</string>
+    <string name="zip_pdfs">Simpan ZIP berisi PDF</string>
+    <string name="edit_text">Ubah teks</string>
+    <string name="preview">Pratinjau</string>
+</resources>
