@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Paperkite native</string>
+    <string name="your_desk">Votre bureau</string>
+    <string name="scan">Numériser</string>
+    <string name="import_images">Importer des images</string>
+    <string name="empty">Aucun document. Numérisez une page pour créer le premier.</string>
+    <string name="pages">%1$d page(s)</string>
+    <string name="back">Retour</string>
+    <string name="cancel">Annuler</string>
+    <string name="delete">Supprimer</string>
+    <string name="rename">Renommer</string>
+    <string name="save">Enregistrer</string>
+    <string name="name">Nom</string>
+    <string name="delete_doc">Supprimer « %1$s » définitivement ?</string>
+    <string name="add_pages">Ajouter des pages</string>
+    <string name="scan_pages">Numériser des pages</string>
+    <string name="export_pdf">Exporter en PDF</string>
+    <string name="page_n">Page %1$d</string>
+    <string name="check_crop">Vérifier le recadrage</string>
+    <string name="earlier">Déplacer avant</string>
+    <string name="later">Déplacer après</string>
+    <string name="mode_document">Document</string>
+    <string name="mode_id">Carte d’identité</string>
+    <string name="mode_book">Livre</string>
+    <string name="card_standard">Carte standard</string>
+    <string name="card_passport">Page de passeport</string>
+    <string name="card_id2">Carte ID-2</string>
+    <string name="portrait_card">Carte verticale</string>
+    <string name="capture">Prendre</string>
+    <string name="auto">Auto</string>
+    <string name="grid">Grille</string>
+    <string name="torch">Lampe</string>
+    <string name="import_short">Importer</string>
+    <string name="retake">Reprendre</string>
+    <string name="remove">Retirer</string>
+    <string name="done_pages">Terminé (%1$d)</string>
+    <string name="discard">Abandonner les pages de cette numérisation ?</string>
+    <string name="discard_yes">Abandonner</string>
+    <string name="front">Recto</string>
+    <string name="back_side">Verso</string>
+    <string name="facing">Les deux pages ouvertes</string>
+    <string name="both_done">Les deux faces sont prises. Touchez Terminé.</string>
+    <string name="too_dark">Trop sombre. Ajoutez de la lumière ou utilisez la lampe.</string>
+    <string name="glare">Reflet sur la carte. Inclinez-la légèrement.</string>
+    <string name="darker">Posez la page sur une surface plus foncée.</string>
+    <string name="steady">Ne bougez pas ou rapprochez-vous.</string>
+    <string name="ready_tap">Prêt. Touchez Prendre.</string>
+    <string name="hold">Ne bougez plus…</string>
+    <string name="ready">Prêt.</string>
+    <string name="camera_needed">Paperkite a besoin de l’appareil photo pour numériser. Vous pouvez aussi importer des photos.</string>
+    <string name="allow_camera">Autoriser l’appareil photo</string>
+    <string name="no_camera">Aucun appareil photo disponible ici. Vous pouvez importer des photos.</string>
+    <string name="photo_failed">Impossible d’enregistrer cette photo. Libérez de l’espace et réessayez.</string>
+    <string name="import_failed">Certaines images n’ont pas pu être lues.</string>
+    <string name="working">Traitement…</string>
+    <string name="crop">Recadrer</string>
+    <string name="detect">Détecter les bords</string>
+    <string name="rotate_left">Pivoter à gauche</string>
+    <string name="rotate_right">Pivoter à droite</string>
+    <string name="reset_crop">Réinitialiser le cadrage</string>
+    <string name="apply_crop">Appliquer le cadrage</string>
+    <string name="crop_help">Faites glisser les coins jusqu’aux bords de la page.</string>
+    <string name="no_edges">Aucun bord détecté. Faites glisser les coins.</string>
+    <string name="adjust">Ajuster</string>
+    <string name="intensity">Intensité</string>
+    <string name="brightness">Luminosité</string>
+    <string name="contrast">Contraste</string>
+    <string name="saturation">Saturation</string>
+    <string name="sharpness">Netteté</string>
+    <string name="compare">Maintenir pour comparer</string>
+    <string name="reset_adjust">Réinitialiser les réglages</string>
+    <string name="apply_all">Appliquer l’aspect à toutes les pages</string>
+    <string name="delete_page">Supprimer la page</string>
+    <string name="delete_page_q">Supprimer cette page ?</string>
+    <string name="f_original">Original</string>
+    <string name="f_auto">Auto</string>
+    <string name="f_magic">Couleurs magiques</string>
+    <string name="f_natural">Naturel</string>
+    <string name="f_grayscale">Niveaux de gris</string>
+    <string name="f_bw">N&amp;B</string>
+    <string name="f_whiteboard">Tableau blanc</string>
+    <string name="f_faded">Texte pâli</string>
+    <string name="f_vivid">Éclatant</string>
+    <string name="f_screen">Écran</string>
+    <string name="page_size">Format de page</string>
+    <string name="letter">Lettre US</string>
+    <string name="legal">Légal US</string>
+    <string name="fit">Ajuster à l’image</string>
+    <string name="orientation">Orientation</string>
+    <string name="o_auto">Automatique</string>
+    <string name="o_portrait">Portrait</string>
+    <string name="o_landscape">Paysage</string>
+    <string name="two_per_sheet">Deux pages par feuille</string>
+    <string name="book_layout">Mise en page livre</string>
+    <string name="margin">Marge : %1$d pt</string>
+    <string name="numbers">Numéros de page</string>
+    <string name="real_size">Recto et verso sur une feuille A4 en taille réelle</string>
+    <string name="save_pdf">Enregistrer le PDF</string>
+    <string name="share_pdf">Partager le PDF</string>
+    <string name="save_zip">Enregistrer les images en ZIP</string>
+    <string name="saved_downloads">Enregistré dans Téléchargements</string>
+    <string name="export_failed">Échec de l’export. Essayez avec moins de pages.</string>
+    <string name="scan_name">Numériser</string>
+    <string name="new_folder">Nouveau dossier</string>
+    <string name="trash">Supprimés récemment</string>
+    <string name="delete_folder">Supprimer le dossier</string>
+    <string name="delete_folder_q">Supprimer le dossier « %1$s » ? Ses documents sont conservés.</string>
+    <string name="search">Chercher noms, étiquettes et texte</string>
+    <string name="sort_updated">Plus récents</string>
+    <string name="sort_name">Nom</string>
+    <string name="sort_pages">Le plus de pages</string>
+    <string name="no_results">Aucun résultat.</string>
+    <string name="nothing_here">Il n’y a rien ici.</string>
+    <string name="empty_trash">Vider Supprimés récemment</string>
+    <string name="empty_trash_q">Supprimer définitivement %1$d document(s) ?</string>
+    <string name="days_left">Jours restants : %1$d</string>
+    <string name="restore">Restaurer</string>
+    <string name="delete_forever">Supprimer définitivement</string>
+    <string name="to_trash_q">Déplacer « %1$s » dans Supprimés récemment ?</string>
+    <string name="move">Déplacer</string>
+    <string name="no_folder">Aucun dossier</string>
+    <string name="tags">Étiquettes</string>
+    <string name="new_tag">Nouvelle étiquette</string>
+    <string name="add_tag">Ajouter l’étiquette</string>
+    <string name="done">Terminé</string>
+    <string name="read_text">Lire le texte</string>
+    <string name="text">Texte</string>
+    <string name="copy">Copier</string>
+    <string name="copied">Copié</string>
+    <string name="share">Partager</string>
+    <string name="save_txt">Enregistrer en fichier texte</string>
+    <string name="read_again">Relire</string>
+    <string name="languages">Langues de lecture</string>
+    <string name="languages_help">Choisissez uniquement les langues de la page, puis relisez.</string>
+    <string name="find">Chercher dans le texte</string>
+    <string name="not_read">Pas encore lu, ou modifié depuis. Touchez Relire.</string>
+    <string name="no_text">Aucun texte trouvé sur cette page.</string>
+    <string name="read_failed">Impossible de lire le texte.</string>
+    <string name="searchable">Texte consultable</string>
+    <string name="sign">Signer</string>
+    <string name="ink_navy">Bleu marine</string>
+    <string name="ink_black">Noir</string>
+    <string name="ink_blue">Bleu</string>
+    <string name="ink_red">Rouge</string>
+    <string name="draw_signature">Dessiner une signature</string>
+    <string name="draw_here">Dessinez ici avec le doigt</string>
+    <string name="clear">Effacer</string>
+    <string name="add_text">Ajouter du texte</string>
+    <string name="add_date">Ajouter la date</string>
+    <string name="add_tick">Ajouter une coche</string>
+    <string name="add_box">Ajouter une case</string>
+    <string name="saved_signatures">Signatures enregistrées (toucher pour placer)</string>
+    <string name="signature_n">Signature %1$d</string>
+    <string name="smaller">Plus petit</string>
+    <string name="larger">Plus grand</string>
+    <string name="remove_mark">Retirer de la page</string>
+    <string name="page_to_sign">Page à signer. Faites glisser un élément pour le déplacer.</string>
+    <string name="mark">Élément sur la page</string>
+    <string name="delete_signature_q">Supprimer cette signature enregistrée ?</string>
+    <string name="qr">Codes QR</string>
+    <string name="scan_code">Scanner un code</string>
+    <string name="make_code">Créer un code</string>
+    <string name="qr_link">Lien</string>
+    <string name="qr_upi">Paiement UPI</string>
+    <string name="qr_wifi">Wi-Fi</string>
+    <string name="qr_contact">Contact</string>
+    <string name="qr_email">E-mail</string>
+    <string name="qr_phone">Téléphone</string>
+    <string name="qr_text">Texte</string>
+    <string name="insecure">Ce lien n’est pas chiffré (http).</string>
+    <string name="open">Ouvrir</string>
+    <string name="save_contact">Enregistrer le contact</string>
+    <string name="wifi_settings">Copier le mot de passe et ouvrir les réglages Wi-Fi</string>
+    <string name="no_app">Aucune application ne peut ouvrir ceci.</string>
+    <string name="network">Nom du réseau</string>
+    <string name="password">Mot de passe</string>
+    <string name="upi_id">Identifiant UPI</string>
+    <string name="payee">Nom du bénéficiaire</string>
+    <string name="amount">Montant</string>
+    <string name="your_code">Votre code QR</string>
+    <string name="from_picture">Lire depuis une image</string>
+    <string name="no_code">Aucun code trouvé dans cette image.</string>
+    <string name="history">Historique</string>
+    <string name="clear_history">Effacer l’historique</string>
+    <string name="scan_another">Scanner un autre</string>
+    <string name="tools">Outils PDF</string>
+    <string name="tool_read">Lire un PDF</string>
+    <string name="tool_merge">Fusionner</string>
+    <string name="tool_split">Diviser</string>
+    <string name="tool_compress">Compresser</string>
+    <string name="tool_password">Mot de passe</string>
+    <string name="tool_watermark">Filigrane</string>
+    <string name="tool_images">PDF en images</string>
+    <string name="tool_sign">Signer un PDF</string>
+    <string name="ready_files">Fichiers : %1$d</string>
+    <string name="save_all">Enregistrer dans Téléchargements</string>
+    <string name="pdf_failed">Impossible de faire cela avec ce PDF.</string>
+    <string name="wrong_password">Mot de passe incorrect ou fichier endommagé.</string>
+    <string name="choose_pdf">Choisir un PDF</string>
+    <string name="add_pdfs">Ajouter des PDF</string>
+    <string name="by_ranges">Par plages de pages</string>
+    <string name="every_n">Toutes les quelques pages</string>
+    <string name="pages_each">Pages par fichier</string>
+    <string name="ranges_hint">Plages, par exemple 1-3, 5</string>
+    <string name="watermark_text">Texte du filigrane</string>
+    <string name="diagonal">En diagonale</string>
+    <string name="tiled">Répété</string>
+    <string name="first_only">Première page seulement</string>
+    <string name="size_percent">Taille : %1$d %%%</string>
+    <string name="opacity_percent">Opacité : %1$d %%%</string>
+    <string name="sign_help">Choisissez une signature, puis touchez la page à l’endroit voulu.</string>
+    <string name="previous">Précédent</string>
+    <string name="next">Suivant</string>
+    <string name="compress_help">Actuellement %1$d Ko. Les pages deviennent des images, leur texte n’est plus sélectionnable.</string>
+    <string name="c_high">Haute qualité</string>
+    <string name="c_medium">Moyenne</string>
+    <string name="c_small">Très petit</string>
+    <string name="new_size">Nouvelle taille : %1$d Ko</string>
+    <string name="new_password">Nouveau mot de passe</string>
+    <string name="restrict">Bloquer la modification</string>
+    <string name="add_password">Ajouter un mot de passe</string>
+    <string name="remove_password">Retirer le mot de passe</string>
+    <string name="to_library">Ajouter des pages à la bibliothèque</string>
+    <string name="image_to_text">Image en texte</string>
+    <string name="widget_actions">Actions rapides</string>
+    <string name="widget_favourites">Outils favoris</string>
+    <string name="widget_recent">Documents récents</string>
+    <string name="settings">Réglages</string>
+    <string name="help">Aide</string>
+    <string name="close">Fermer</string>
+    <string name="follow_system">Suivre le système</string>
+    <string name="theme">Thème</string>
+    <string name="light">Clair</string>
+    <string name="dark">Sombre</string>
+    <string name="black">Noir pur</string>
+    <string name="app_language">Langue de l’application</string>
+    <string name="scanning">Numérisation</string>
+    <string name="storage">Stockage</string>
+    <string name="storage_use">Photos : %1$d Mo · Fichiers temporaires : %2$d Mo</string>
+    <string name="clear_cache">Effacer les fichiers temporaires</string>
+    <string name="erase">Effacer toutes les données</string>
+    <string name="erase_q">Supprimer tous les documents, dossiers, signatures et codes de ce téléphone ? Action irréversible.</string>
+    <string name="about">À propos</string>
+    <string name="version">Version %1$s</string>
+    <string name="about_text">Paperkite numérise, lit et range vos documents sur votre téléphone. Sans autorisation Internet, rien n’est envoyé nulle part.</string>
+    <string name="licences">Paperkite est sous licence Apache-2.0. Il utilise AndroidX et Jetpack Compose, Tesseract4Android et Tesseract, PdfBox-Android et ZXing (tous Apache-2.0), ainsi que Leptonica et Bouncy Castle sous leurs propres licences permissives.</string>
+    <string name="search_help">Chercher dans l’aide</string>
+    <string name="welcome_title">Voici Kit</string>
+    <string name="welcome_text">Numérisez des pages, lisez leur texte, signez-les et créez des PDF. Tout reste sur ce téléphone.</string>
+    <string name="welcome_language">Votre langue</string>
+    <string name="welcome_language_text">Vous pourrez la changer dans les Réglages.</string>
+    <string name="welcome_camera">L’appareil photo</string>
+    <string name="skip">Passer</string>
+    <string name="shared_where">Images : %1$d. Où les mettre ?</string>
+    <string name="new_document">Nouveau document</string>
+    <string-array name="tips">
+        <item>Posez la page sur une surface plus foncée que le papier.</item>
+        <item>La lumière du jour venant du côté fait moins d’ombres que le flash.</item>
+        <item>Lisez le texte d’un document pour le retrouver ensuite par n’importe quel mot.</item>
+        <item>Les étiquettes traversent les dossiers : un document peut en avoir plusieurs.</item>
+        <item>Pour une carte, utilisez le mode carte d’identité pour imprimer les deux faces en taille réelle.</item>
+    </string-array>
+    <string-array name="help_titles">
+        <item>Numériser une page</item>
+        <item>Cartes et livres</item>
+        <item>Corriger une page</item>
+        <item>Texte et recherche</item>
+        <item>Signature</item>
+        <item>Outils PDF</item>
+        <item>Codes QR</item>
+        <item>Documents supprimés</item>
+        <item>Vos fichiers et votre vie privée</item>
+    </string-array>
+    <string-array name="help_bodies">
+        <item>Touchez Numériser, tenez le téléphone au-dessus de la page et attendez le contour. Avec Auto, la photo est prise quand vous ne bougez plus ; sinon touchez Capturer. Touchez Terminé quand vous avez toutes les pages.</item>
+        <item>Le mode carte d’identité prend le recto et le verso et peut les imprimer sur une feuille en taille réelle. Le mode livre divise une photo de deux pages en vis-à-vis en deux.</item>
+        <item>Ouvrez une page pour la recadrer, la tourner ou changer son aspect. La photo d’origine est conservée, vous pouvez changer d’avis à tout moment.</item>
+        <item>Touchez Lire le texte sur un document. La recherche de la bibliothèque trouve alors les mots à l’intérieur et le PDF peut être consultable. Choisissez uniquement les langues présentes sur la page. Vérifiez le texte lu avant de vous y fier.</item>
+        <item>Ouvrez une page et touchez Signer. Dessinez une signature une fois et placez-la sur n’importe quelle page. Une signature dessinée est une image, pas une signature numérique avec certificat.</item>
+        <item>Lisez, fusionnez, divisez, compressez, verrouillez, filigranez, convertissez en images ou signez un PDF. Votre fichier d’origine n’est jamais modifié. Un mot de passe oublié ne peut pas être récupéré.</item>
+        <item>Scannez avec l’appareil photo ou lisez un code depuis une image. Regardez ce que dit un code avant de l’ouvrir, surtout pour un paiement. Vous pouvez aussi créer vos codes.</item>
+        <item>Les documents supprimés restent 30 jours dans Supprimés récemment. L’effacement de toutes les données dans les Réglages est irréversible.</item>
+        <item>L’application n’a pas l’autorisation Internet. Les fichiers ne quittent le téléphone que si vous les partagez. Désinstaller l’application supprime ses documents : exportez d’abord ceux dont vous avez besoin.</item>
+    </string-array>
+    <string name="select">Sélectionner</string>
+    <string name="merge_n">Fusionner %1$d</string>
+    <string name="delete_n">Supprimer %1$d</string>
+    <string name="delete_n_q">Déplacer %1$d documents dans Supprimés récemment ?</string>
+    <string name="cut_between">Couper entre les pages %1$d et %2$d</string>
+    <string name="keep_original">Conserver l’original</string>
+    <string name="split_into">Diviser en %1$d documents</string>
+    <string name="suggest_name">Suggérer un nom</string>
+    <string name="no_heading">Aucun titre trouvé dans le texte de ce document.</string>
+    <string name="delete_tag_q">Retirer l’étiquette « %1$s » de tous les documents ?</string>
+    <string name="no_tags">Ajoutez des étiquettes depuis un document.</string>
+    <string name="naming">Noms des nouveaux documents</string>
+    <string name="naming_help">Utilisez {date}, {time}, {datetime}, {year}, {month}, {day}, {weekday} ou {n} pour un numéro.</string>
+    <string name="new_template">Nouveau modèle</string>
+    <string name="export_folder">Exporter le dossier</string>
+    <string name="one_pdf">Enregistrer en un seul PDF</string>
+    <string name="zip_pdfs">Enregistrer un ZIP de PDF</string>
+    <string name="edit_text">Modifier le texte</string>
+    <string name="preview">Aperçu</string>
+</resources>

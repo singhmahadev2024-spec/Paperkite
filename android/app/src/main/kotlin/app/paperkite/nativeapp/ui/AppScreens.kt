@@ -49,7 +49,7 @@ import app.paperkite.nativeapp.core.fold
 import app.paperkite.nativeapp.core.toggleLanguage
 import java.io.File
 
-private val APP_LANGUAGES = listOf("en" to "English", "hi" to "हिन्दी")
+private val APP_LANGUAGES = listOf("en" to "English", "hi" to "हिन्दी", "es" to "Español", "fr" to "Français", "de" to "Deutsch", "pt-BR" to "Português (Brasil)")
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
