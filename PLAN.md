@@ -114,3 +114,37 @@ not been checked by eye in each language.
 
 Still open: book-mode PDF tools keeping page text; a pass with TalkBack. Widgets, shortcuts, sharing and the camera
 have not been tried on a real phone (checklist in docs/PHONE-TEST.md).
+
+## Gaps found by the 2027-01-02 check against Scanly
+Static reading only. (w) web, (n) native. Untouched areas: help/legal wording, OCR and image quality, database, and finer
+interactions on the document, editor, filter, crop, camera and wide screens.
+
+- [ ] (n) read page text automatically in the background
+- [ ] (w n) a deleted page goes to Recently deleted and can be restored
+- [ ] (n) export with an open password
+- [ ] (n) PDF tools on library documents
+- [ ] (w n) bring a PDF into the library as a scan: choose pages, name it, optionally enhance
+- [ ] (n) retake or replace a saved page
+- [ ] (n) share one page, or all pages as images
+- [ ] (n) a new scan elsewhere asks before joining an unfinished one
+- [ ] (n) PDF to images: page choice, format, resolution; no silent 100-page limit
+- [ ] (n) PDF reader: position, jump, continuous view, share, send to tools
+- [ ] (n) import signatures and initials, and a signatures screen
+- [ ] (w n) cut a signature from a scanned page; ink sensitivity, pen width, stroke undo
+- [ ] (w n) sign an image file; (n) several marks per saved copy in the Sign tool
+- [ ] (n) watermark colours, preset words, date, preview
+- [ ] (n) covered-lens and framing warnings, ID outline, auto card orientation, keep screen awake
+- [ ] (n) recents on Home, grid view, item menu
+- [ ] (w n) date headings in the library
+- [ ] (n) search filters, sort, recent searches
+- [ ] (w n) date filter: this year and custom range
+- [ ] (n) undo after delete; restore all and multi-select
+- [ ] (n) add existing documents to a folder; delete a folder with its documents
+- [ ] (n) privacy, terms and feedback screens
+- [ ] (n) choose the export folder; remove empty items
+- [ ] (n) search and filter QR history; caption and colour for created codes
+- [ ] (w n) delete one QR history entry; search plain text on the web
+- [ ] (w n) page thumbnails in the recent-documents widget
+- [ ] (w n) a widgets screen that can add a widget
+- [ ] (n) helper settings
+- [ ] (n, shell) keep the library on phone-to-phone transfer
