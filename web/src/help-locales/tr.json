@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Başlarken",
+  "Tarama",
+  "Sayfalar",
+  "Düzenleme",
+  "Arama ve metin",
+  "QR kodları",
+  "Gizlilik ve depolama"
+ ],
+ "topics": {
+  "first-scan": [
+   "İlk taramanızı yapın",
+   "“Tara”ya dokunun ve kameraya izin verin.",
+   "Sayfayı daha koyu bir yüzeye koyun. Çerçeve görününce sabit durun, Paperkite çeksin.",
+   "İsterseniz başka sayfalar ekleyip “Bitti”ye dokunun."
+  ],
+  "import": [
+   "Fotoğraf aktarma",
+   "Ana ekranda “Görsel aktar”a dokunun. Bir seferde 50 taneye kadar seçebilirsiniz.",
+   "JPEG ve PNG her yerde çalışır. Diğer biçimler tarayıcınıza bağlıdır."
+  ],
+  "auto": [
+   "Otomatik çekim",
+   "“Otomatik” açıkken sayfayı yaklaşık bir buçuk saniye sabit tutmak fotoğrafı çeker.",
+   "Sonraki sayfa için sayfayı kaldırın veya çevirin. Yalnızca düğmeyle çekmek için “Otomatik”i kapatın."
+  ],
+  "id": [
+   "Kimlik kartları",
+   "“Kimlik kartı”nı ve kart boyutunu seçin, sonra ön ve arka yüzü çekin.",
+   "Dışa aktarırken iki yüz gerçek boyutta tek bir A4 sayfaya sığabilir."
+  ],
+  "book": [
+   "Kitaplar",
+   "“Kitap”ı seçin ve karşılıklı iki sayfayı kadraja alın. Tek çekim, ortadan kesilen iki sayfa olur.",
+   "Cilt ortada değilse bir tarafı “Kırp” ile düzeltin."
+  ],
+  "quality": [
+   "Daha net taramalar",
+   "Eşit ışık kullanın ve kendi gölgenizden kaçının.",
+   "Cihazı sayfaya paralel tutun. Parlak kartları yansımayı uzaklaştırmak için hafifçe eğin."
+  ],
+  "camera": [
+   "Kamera açılmıyor",
+   "Tarayıcı ayarlarından bu siteye kamera izni verin.",
+   "Kamera yalnızca güvenli (https) bir adreste veya localhost’ta çalışır."
+  ],
+  "crop": [
+   "Kırpma ve döndürme",
+   "Bir sayfa açıp “Kırp”a dokunun. Dört köşeyi sürükleyin veya “Kenarları bul”a dokunun.",
+   "Özgün fotoğraf saklanır, istediğiniz zaman yeniden kırpabilirsiniz."
+  ],
+  "filters": [
+   "Filtreler ve ayarlar",
+   "Sayfanın altından bir görünüm seçin. Yoğunluk, parlaklık, kontrast, doygunluk ve keskinlik için “Ayarla”yı açın.",
+   "“Karşılaştırmak için basılı tutun” sayfayı ayarsız gösterir."
+  ],
+  "arrange": [
+   "Sayfaları sıralama, bölme ve ekleme",
+   "Belgedeki sayfaları sürükleyin veya okları kullanın.",
+   "“Böl” bir belgeden birkaç belge yapar. “Sayfa ekle” veya “Sayfa tara” belgeyi uzatır."
+  ],
+  "folders": [
+   "Klasörler ve etiketler",
+   "Ana ekrandan klasör oluşturun ve belgeyi “Klasör” menüsüyle taşıyın.",
+   "Belgeden etiket ekleyin, sonra ana ekranı etiketlere göre süzün."
+  ],
+  "names": [
+   "Adlar ve şablonlar",
+   "“Ayarlar”da {date} veya {n} gibi yer tutucularla varsayılan adı belirleyin.",
+   "“Yeniden adlandır” sayfadaki başlıktan bir ad önerebilir."
+  ],
+  "trash": [
+   "Silinen belgeleri kurtarma",
+   "“Ayarlar”ı, ardından “Son silinenler”i açın. Belgeler orada 30 gün kalır."
+  ],
+  "search": [
+   "Arama",
+   "Arama adlara, etiketlere ve sayfalarınızdaki sözcüklere bakar.",
+   "Tam ifade için “tırnak”, bir sözcüğü dışlamak için -sözcük kullanın."
+  ],
+  "text": [
+   "Sayfadan metin kopyalama",
+   "Bir sayfa açıp “Metin”e dokunun. Kopyalayabilir, paylaşabilir veya düzeltebilirsiniz.",
+   "Sayfa dillerinizi “Ayarlar”dan seçin. İngilizce, dokuz Hint dili, İspanyolca, Fransızca ve Almanca vardır."
+  ],
+  "export": [
+   "PDF dışa aktarma",
+   "Bir belge açıp “PDF dışa aktar”a dokunun. Boyut, yön, kenar boşluğu ve sayfa numarası seçin.",
+   "Aranabilir metin, PDF okuyucuların sözcükleri bulup kopyalamasını sağlar. Tanıma yanlış olabilir, önemli rakamları denetleyin."
+  ],
+  "tools": [
+   "PDF araçları",
+   "Araçlar PDF okur, birleştirir, böler, sıkıştırır, filigran ekler, görsele dönüştürür ve imzalar.",
+   "Sonuçlar yeni kopyalardır. Özgün dosyanız değişmez."
+  ],
+  "password": [
+   "Parola koruması",
+   "“Araçlar”, “Parola” bölümünden veya dışa aktarırken parola ekleyin. Paperkite AES-256 kullanır.",
+   "Unutulan parola kurtarılamaz."
+  ],
+  "compress": [
+   "Sıkıştırma",
+   "Sıkıştırma, boyutu küçültmek için sayfaları resim olarak kaydeder. O kopyadaki metin seçilemez."
+  ],
+  "sign": [
+   "Belge imzalama",
+   "“İmzalarım”da imza çizin veya içe aktarın, sonra PDF ya da taranmış sayfada “İmzala”yı kullanın.",
+   "Bu, imzanızın görüntüsünü ekler. Sertifikalı dijital imza değildir."
+  ],
+  "qr-scan": [
+   "Kod okuma",
+   "“Araçlar”daki “QR ve barkod” kameradan veya fotoğraftan kod okur.",
+   "Bağlantıyı açmadan veya ödemeden önce adresi ya da alıcıyı kontrol edin."
+  ],
+  "qr-make": [
+   "Kod oluşturma",
+   "Bağlantı, metin, Wi-Fi, UPI ve kişiler için kod oluşturun, görseli kaydedin veya paylaşın."
+  ],
+  "offline": [
+   "Dosyalarınız nerede",
+   "Her şey bu cihazdaki bu tarayıcıda kalır. Hiçbir şey yüklenmez.",
+   "Site verilerini temizlemek belgelerinizi siler; saklamak istediklerinizi dışa aktarın."
+  ],
+  "space": [
+   "Depolama dolu",
+   "Belgeleri silin, sonra “Son silinenler”den de kaldırın. Kullanılan alan “Ayarlar”da görünür."
+  ]
+ },
+ "privacy": [
+  "Paperkite fotoğraflarınızı, belgelerinizi, metin ve kodlarınızı cihazınızda işler. Hesap, reklam veya analiz yoktur; dosyalarınız hiçbir yere gönderilmez.",
+  "Veriler, siz silene veya site verilerini temizleyene kadar bu tarayıcıda tutulur. Kamera yalnızca bir tarama ekranı açıkken kullanılır.",
+  "Dosya paylaşmak veya bağlantı açmak, onu seçtiğiniz uygulama ya da siteye, onların koşullarıyla iletir. Bu sayfayı barındıran sunucu olağan web isteklerini kaydedebilir."
+ ],
+ "terms": [
+  "Paperkite, Apache 2.0 lisanslı özgür bir yazılımdır ve garanti verilmeden olduğu gibi sunulur.",
+  "Önemli belgelerin kendi kopyalarını saklayın. Güvenmeden önce tanınan metni, bulunan kenarları ve dışa aktarılan dosyaları kontrol edin.",
+  "Taradığınız şeyi tarama ve paylaşma hakkınız olduğundan siz sorumlusunuz."
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Bắt đầu",
+  "Quét",
+  "Trang",
+  "Sắp xếp",
+  "Tìm kiếm và văn bản",
+  "Mã QR",
+  "Quyền riêng tư và lưu trữ"
+ ],
+ "topics": {
+  "first-scan": [
+   "Quét lần đầu",
+   "Chạm “Quét” và cho phép máy ảnh.",
+   "Đặt trang lên mặt phẳng sẫm màu hơn. Giữ yên khi đường viền hiện ra và Paperkite sẽ chụp.",
+   "Thêm trang nếu muốn, rồi chạm “Xong”."
+  ],
+  "import": [
+   "Nhập ảnh",
+   "Chạm “Nhập ảnh” ở Trang chính. Mỗi lần chọn tối đa 50 ảnh.",
+   "JPEG và PNG dùng được ở mọi nơi. Định dạng khác tùy trình duyệt."
+  ],
+  "auto": [
+   "Chụp tự động",
+   "Khi bật “Tự động”, giữ trang yên khoảng một giây rưỡi là máy chụp.",
+   "Để chụp trang kế, nhấc hoặc lật trang. Tắt “Tự động” để chỉ chụp bằng nút."
+  ],
+  "id": [
+   "Giấy tờ tùy thân",
+   "Chọn “Giấy tờ tùy thân”, chọn cỡ thẻ, rồi chụp mặt trước và mặt sau.",
+   "Khi xuất, hai mặt có thể nằm trên một tờ A4 đúng kích thước thật."
+  ],
+  "book": [
+   "Sách",
+   "Chọn “Sách” và đưa cả hai trang đối diện vào khung. Một lần chụp thành hai trang, cắt ở giữa.",
+   "Nếu gáy sách lệch tâm, hãy sửa một bên bằng “Cắt”."
+  ],
+  "quality": [
+   "Quét nét hơn",
+   "Dùng ánh sáng đều và tránh bóng của chính bạn.",
+   "Giữ thiết bị song song với trang. Nghiêng nhẹ thẻ bóng để tránh lóa."
+  ],
+  "camera": [
+   "Máy ảnh không mở",
+   "Cho phép trang này dùng máy ảnh trong cài đặt trình duyệt.",
+   "Máy ảnh chỉ hoạt động ở địa chỉ an toàn (https) hoặc localhost."
+  ],
+  "crop": [
+   "Cắt và xoay",
+   "Mở một trang và chạm “Cắt”. Kéo bốn góc, hoặc chạm “Tìm mép giấy”.",
+   "Ảnh gốc được giữ lại nên bạn có thể cắt lại bất cứ lúc nào."
+  ],
+  "filters": [
+   "Bộ lọc và điều chỉnh",
+   "Chọn kiểu hiển thị bên dưới trang. Mở “Điều chỉnh” để chỉnh cường độ, độ sáng, tương phản, bão hòa và độ nét.",
+   "“Giữ để so sánh” hiện trang chưa điều chỉnh."
+  ],
+  "arrange": [
+   "Sắp xếp, tách và thêm trang",
+   "Kéo các trang trong tài liệu, hoặc dùng mũi tên.",
+   "“Tách” chia một tài liệu thành nhiều. “Thêm trang” hoặc “Quét trang” nối dài tài liệu."
+  ],
+  "folders": [
+   "Thư mục và thẻ",
+   "Tạo thư mục ở Trang chính và chuyển tài liệu bằng trình đơn “Thư mục”.",
+   "Thêm thẻ từ tài liệu, rồi lọc Trang chính theo thẻ."
+  ],
+  "names": [
+   "Tên và mẫu tên",
+   "Đặt tên mặc định trong “Cài đặt” với ký hiệu như {date} hoặc {n}.",
+   "“Đổi tên” có thể gợi ý tên từ tiêu đề trên trang."
+  ],
+  "trash": [
+   "Khôi phục tài liệu đã xóa",
+   "Mở “Cài đặt”, rồi “Mới xóa gần đây”. Tài liệu được giữ ở đó 30 ngày."
+  ],
+  "search": [
+   "Tìm kiếm",
+   "Tìm kiếm xét tên, thẻ và các từ trên trang.",
+   "Dùng “ngoặc kép” cho cụm từ chính xác và -từ để loại một từ."
+  ],
+  "text": [
+   "Sao chép văn bản từ trang",
+   "Mở một trang và chạm “Văn bản”. Bạn có thể sao chép, chia sẻ hoặc sửa.",
+   "Chọn ngôn ngữ của trang trong “Cài đặt”. Có tiếng Anh, chín ngôn ngữ Ấn Độ, Tây Ban Nha, Pháp và Đức."
+  ],
+  "export": [
+   "Xuất PDF",
+   "Mở tài liệu và chạm “Xuất PDF”. Chọn khổ giấy, hướng, lề và số trang.",
+   "Văn bản tìm kiếm được giúp trình đọc PDF tìm và sao chép từ. Nhận dạng có thể sai, hãy kiểm tra các con số quan trọng."
+  ],
+  "tools": [
+   "Công cụ PDF",
+   "Công cụ giúp đọc, ghép, tách, nén, đóng dấu mờ, chuyển thành ảnh và ký PDF.",
+   "Kết quả là bản sao mới. Tệp gốc không đổi."
+  ],
+  "password": [
+   "Bảo vệ bằng mật khẩu",
+   "Thêm mật khẩu trong “Công cụ”, “Mật khẩu”, hoặc khi xuất. Paperkite dùng AES-256.",
+   "Mật khẩu đã quên không thể khôi phục."
+  ],
+  "compress": [
+   "Nén",
+   "Nén lưu các trang thành ảnh để giảm dung lượng. Không chọn được văn bản trong bản đó."
+  ],
+  "sign": [
+   "Ký tài liệu",
+   "Vẽ hoặc nhập chữ ký ở “Chữ ký của tôi”, rồi dùng “Ký” trên PDF hoặc trang đã quét.",
+   "Thao tác này chèn hình chữ ký của bạn. Đây không phải chữ ký số có chứng thư."
+  ],
+  "qr-scan": [
+   "Quét mã",
+   "Trong “Công cụ”, “Mã QR và mã vạch” đọc mã từ máy ảnh hoặc ảnh.",
+   "Kiểm tra địa chỉ hoặc người nhận trước khi mở liên kết hay trả tiền."
+  ],
+  "qr-make": [
+   "Tạo mã",
+   "Tạo mã cho liên kết, văn bản, Wi-Fi, UPI và danh bạ, rồi lưu hoặc chia sẻ ảnh."
+  ],
+  "offline": [
+   "Tệp của bạn ở đâu",
+   "Mọi thứ nằm trong trình duyệt này, trên thiết bị này. Không tải gì lên.",
+   "Xóa dữ liệu trang web sẽ xóa tài liệu, hãy xuất những gì cần giữ."
+  ],
+  "space": [
+   "Bộ nhớ đầy",
+   "Xóa tài liệu, rồi xóa cả trong “Mới xóa gần đây”. “Cài đặt” cho biết dung lượng đã dùng."
+  ]
+ },
+ "privacy": [
+  "Paperkite xử lý ảnh, tài liệu, văn bản và mã ngay trên thiết bị của bạn. Không có tài khoản, quảng cáo hay phân tích, và không gửi tệp đi đâu.",
+  "Dữ liệu được giữ trong trình duyệt này đến khi bạn xóa hoặc xóa dữ liệu trang web. Máy ảnh chỉ dùng khi màn hình quét đang mở.",
+  "Chia sẻ tệp hoặc mở liên kết sẽ chuyển nó cho ứng dụng hay trang bạn chọn, theo điều khoản của họ. Máy chủ lưu trang này có thể ghi lại yêu cầu web thông thường."
+ ],
+ "terms": [
+  "Paperkite là phần mềm tự do theo Giấy phép Apache 2.0, được cung cấp nguyên trạng, không bảo hành.",
+  "Hãy tự giữ bản sao tài liệu quan trọng. Kiểm tra văn bản nhận dạng, mép giấy phát hiện được và tệp đã xuất trước khi tin dùng.",
+  "Bạn chịu trách nhiệm về việc có quyền quét và chia sẻ những gì mình quét."
+ ]
+}

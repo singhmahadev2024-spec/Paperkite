@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Pierwsze kroki",
+  "Skanowanie",
+  "Strony",
+  "Porządkowanie",
+  "Wyszukiwanie i tekst",
+  "Kody QR",
+  "Prywatność i pamięć"
+ ],
+ "topics": {
+  "first-scan": [
+   "Pierwszy skan",
+   "Stuknij „Skanuj” i zezwól na aparat.",
+   "Połóż stronę na ciemniejszej powierzchni. Gdy pojawi się obrys, nie ruszaj się, a Paperkite zrobi zdjęcie.",
+   "Dodaj w razie potrzeby kolejne strony i stuknij „Gotowe”."
+  ],
+  "import": [
+   "Importowanie zdjęć",
+   "Na ekranie głównym stuknij „Importuj obrazy”. Możesz wybrać do 50 naraz.",
+   "JPEG i PNG działają wszędzie. Inne formaty zależą od przeglądarki."
+  ],
+  "auto": [
+   "Automatyczne zdjęcie",
+   "Przy włączonym „Auto” przytrzymanie strony nieruchomo przez około półtorej sekundy robi zdjęcie.",
+   "Aby zrobić następną, unieś lub przewróć stronę. Wyłącz „Auto”, by robić zdjęcia tylko przyciskiem."
+  ],
+  "id": [
+   "Dokumenty tożsamości",
+   "Wybierz „Dowód tożsamości”, rozmiar karty, a potem sfotografuj przód i tył.",
+   "Przy eksporcie obie strony mieszczą się na jednej kartce A4 w rzeczywistym rozmiarze."
+  ],
+  "book": [
+   "Książki",
+   "Wybierz „Książka” i zmieść w kadrze obie sąsiednie strony. Jedno zdjęcie daje dwie strony, przecięte pośrodku.",
+   "Jeśli grzbiet nie jest na środku, popraw dowolną stronę funkcją „Przycinanie”."
+  ],
+  "quality": [
+   "Ostrzejsze skany",
+   "Używaj równego światła i unikaj własnego cienia.",
+   "Trzymaj urządzenie równolegle do strony. Błyszczące karty lekko przechyl, by odsunąć odblask."
+  ],
+  "camera": [
+   "Aparat się nie otwiera",
+   "Zezwól tej stronie na dostęp do aparatu w ustawieniach przeglądarki.",
+   "Aparat działa tylko pod bezpiecznym adresem (https) lub na localhost."
+  ],
+  "crop": [
+   "Przycinanie i obracanie",
+   "Otwórz stronę i stuknij „Przycinanie”. Przeciągnij cztery rogi lub stuknij „Wykryj krawędzie”.",
+   "Oryginalne zdjęcie zostaje, więc możesz przyciąć ponownie w dowolnej chwili."
+  ],
+  "filters": [
+   "Filtry i korekty",
+   "Wybierz wygląd pod stroną. Otwórz „Dostosuj”, by zmienić intensywność, jasność, kontrast, nasycenie i ostrość.",
+   "„Przytrzymaj, by porównać” pokazuje stronę bez korekt."
+  ],
+  "arrange": [
+   "Kolejność, dzielenie i dodawanie stron",
+   "Przeciągaj strony w dokumencie lub użyj strzałek.",
+   "„Podziel” tworzy z jednego dokumentu kilka. „Dodaj strony” lub „Skanuj strony” go rozszerzają."
+  ],
+  "folders": [
+   "Foldery i tagi",
+   "Twórz foldery na ekranie głównym i przenoś dokument przez jego menu „Folder”.",
+   "Dodaj tagi w dokumencie, a potem filtruj według nich ekran główny."
+  ],
+  "names": [
+   "Nazwy i szablony",
+   "Ustaw domyślną nazwę w „Opcje” ze znacznikami takimi jak {date} lub {n}.",
+   "„Zmień nazwę” może zaproponować nazwę z nagłówka na stronie."
+  ],
+  "trash": [
+   "Odzyskiwanie usuniętych dokumentów",
+   "Otwórz „Opcje”, a potem „Ostatnio usunięte”. Dokumenty są tam przez 30 dni."
+  ],
+  "search": [
+   "Wyszukiwanie",
+   "Wyszukiwanie obejmuje nazwy, tagi i słowa na stronach.",
+   "Użyj „cudzysłowu” dla dokładnej frazy i -słowo, by pominąć słowo."
+  ],
+  "text": [
+   "Kopiowanie tekstu ze strony",
+   "Otwórz stronę i stuknij „Tekst”. Możesz go skopiować, udostępnić lub poprawić.",
+   "Wybierz języki stron w „Opcje”. Dostępne są angielski, dziewięć języków indyjskich, hiszpański, francuski i niemiecki."
+  ],
+  "export": [
+   "Eksport PDF",
+   "Otwórz dokument i stuknij „Eksportuj PDF”. Wybierz format, orientację, marginesy i numery stron.",
+   "Przeszukiwalny tekst pozwala czytnikom PDF znajdować i kopiować słowa. Rozpoznawanie bywa błędne, więc sprawdzaj ważne liczby."
+  ],
+  "tools": [
+   "Narzędzia PDF",
+   "Narzędzia czytają, łączą, dzielą, kompresują, dodają znak wodny, zamieniają na obrazy i podpisują pliki PDF.",
+   "Wyniki to nowe kopie. Oryginał się nie zmienia."
+  ],
+  "password": [
+   "Ochrona hasłem",
+   "Dodaj hasło w „Narzędzia”, „Hasło”, lub przy eksporcie. Paperkite używa AES-256.",
+   "Zapomnianego hasła nie da się odzyskać."
+  ],
+  "compress": [
+   "Kompresja",
+   "Kompresja zapisuje strony jako obrazy, by zmniejszyć rozmiar. Tekstu w tej kopii nie można zaznaczyć."
+  ],
+  "sign": [
+   "Podpisywanie dokumentów",
+   "Narysuj lub zaimportuj podpis w „Moje podpisy”, a potem użyj „Podpisz” na PDF-ie lub zeskanowanej stronie.",
+   "Wstawia to obraz podpisu. Nie jest to podpis cyfrowy z certyfikatem."
+  ],
+  "qr-scan": [
+   "Skanowanie kodów",
+   "W „Narzędzia” funkcja „Kody QR i kreskowe” czyta kody aparatem lub ze zdjęcia.",
+   "Sprawdź adres lub odbiorcę, zanim otworzysz link albo zapłacisz."
+  ],
+  "qr-make": [
+   "Tworzenie kodów",
+   "Twórz kody dla linków, tekstu, Wi-Fi, UPI i kontaktów, a potem zapisz lub udostępnij obraz."
+  ],
+  "offline": [
+   "Gdzie są Twoje pliki",
+   "Wszystko zostaje w tej przeglądarce na tym urządzeniu. Nic nie jest wysyłane.",
+   "Wyczyszczenie danych witryny usuwa dokumenty, więc wyeksportuj te, które chcesz zachować."
+  ],
+  "space": [
+   "Brak miejsca",
+   "Usuń dokumenty, a potem usuń je też z „Ostatnio usunięte”. „Opcje” pokazują zajęte miejsce."
+  ]
+ },
+ "privacy": [
+  "Paperkite przetwarza zdjęcia, dokumenty, tekst i kody na Twoim urządzeniu. Nie ma kont, reklam ani analityki i nigdzie nie wysyła plików.",
+  "Dane zostają w tej przeglądarce, dopóki ich nie usuniesz lub nie wyczyścisz danych witryny. Aparat działa tylko, gdy otwarty jest ekran skanowania.",
+  "Udostępnienie pliku lub otwarcie linku przekazuje go wybranej aplikacji lub witrynie na jej warunkach. Serwer hostujący tę stronę może rejestrować zwykłe żądania."
+ ],
+ "terms": [
+  "Paperkite to wolne oprogramowanie na licencji Apache 2.0, dostarczane w stanie „jak jest”, bez gwarancji.",
+  "Zachowuj własne kopie ważnych dokumentów. Sprawdzaj rozpoznany tekst, wykryte krawędzie i wyeksportowane pliki, zanim na nich polegasz.",
+  "Odpowiadasz za to, czy masz prawo skanować i udostępniać to, co skanujesz."
+ ]
+}
