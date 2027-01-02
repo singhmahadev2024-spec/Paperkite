@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Primeros pasos",
+  "Escaneo",
+  "Páginas",
+  "Organización",
+  "Búsqueda y texto",
+  "Códigos QR",
+  "Privacidad y almacenamiento"
+ ],
+ "topics": {
+  "first-scan": [
+   "Haz tu primer escaneo",
+   "Toca «Escanear» y permite la cámara.",
+   "Pon la página sobre una superficie más oscura. Mantente quieto cuando aparezca el contorno y Paperkite la capturará.",
+   "Añade más páginas si quieres y toca «Listo»."
+  ],
+  "import": [
+   "Importar fotos",
+   "Toca «Importar imágenes» en Inicio. Puedes elegir hasta 50 a la vez.",
+   "JPEG y PNG funcionan en todas partes. Otros formatos dependen de tu navegador."
+  ],
+  "auto": [
+   "Captura automática",
+   "Con «Auto» activado, mantener la página quieta alrededor de un segundo y medio toma la foto.",
+   "Para capturar la siguiente, levanta o pasa la página. Desactiva «Auto» para capturar solo con el botón."
+  ],
+  "id": [
+   "Documentos de identidad",
+   "Elige «Documento de identidad», selecciona el tamaño de la tarjeta y captura el anverso y el reverso.",
+   "Al exportar, ambas caras pueden ir en una hoja A4 a tamaño real."
+  ],
+  "book": [
+   "Libros",
+   "Elige «Libro» y encaja las dos páginas enfrentadas en el encuadre. Una captura se convierte en dos páginas, cortadas por el centro.",
+   "Si el lomo no está centrado, corrige cualquiera de los lados con «Recortar»."
+  ],
+  "quality": [
+   "Escaneos más nítidos",
+   "Usa luz uniforme y evita tu propia sombra.",
+   "Mantén el dispositivo paralelo a la página. Inclina un poco las tarjetas brillantes para apartar el reflejo."
+  ],
+  "camera": [
+   "La cámara no se abre",
+   "Permite el acceso a la cámara para este sitio en los ajustes del navegador.",
+   "La cámara solo funciona en una dirección segura (https) o en localhost."
+  ],
+  "crop": [
+   "Recortar y girar",
+   "Abre una página y toca «Recortar». Arrastra las cuatro esquinas o toca «Detectar bordes».",
+   "La foto original se conserva, así que puedes volver a recortar cuando quieras."
+  ],
+  "filters": [
+   "Filtros y ajustes",
+   "Elige un estilo debajo de la página. Abre «Ajustar» para cambiar intensidad, brillo, contraste, saturación y nitidez.",
+   "«Mantén pulsado para comparar» muestra la página sin ajustes."
+  ],
+  "arrange": [
+   "Reordenar, dividir y añadir páginas",
+   "Arrastra las páginas de un documento o usa las flechas.",
+   "«Dividir» crea varios documentos a partir de uno. «Añadir páginas» o «Escanear páginas» lo amplían."
+  ],
+  "folders": [
+   "Carpetas y etiquetas",
+   "Crea carpetas desde Inicio y mueve un documento con su menú «Carpeta».",
+   "Añade etiquetas desde un documento y filtra Inicio por ellas."
+  ],
+  "names": [
+   "Nombres y plantillas",
+   "Define el nombre predeterminado en «Ajustes» con marcadores como {date} o {n}.",
+   "«Cambiar nombre» puede sugerir un nombre a partir del encabezado de la página."
+  ],
+  "trash": [
+   "Recuperar documentos eliminados",
+   "Abre «Ajustes» y luego «Eliminados recientemente». Los documentos permanecen allí 30 días."
+  ],
+  "search": [
+   "Búsqueda",
+   "La búsqueda mira nombres, etiquetas y las palabras de tus páginas.",
+   "Usa «comillas» para una frase exacta y -palabra para excluir una palabra."
+  ],
+  "text": [
+   "Copiar texto de una página",
+   "Abre una página y toca «Texto». Puedes copiarlo, compartirlo o corregirlo.",
+   "Elige los idiomas de tus páginas en «Ajustes». Están disponibles inglés, nueve idiomas de la India, español, francés y alemán."
+  ],
+  "export": [
+   "Exportar un PDF",
+   "Abre un documento y toca «Exportar PDF». Elige tamaño, orientación, márgenes y números de página.",
+   "El texto con búsqueda permite a los lectores de PDF encontrar y copiar palabras. El reconocimiento puede fallar, así que revisa las cifras importantes."
+  ],
+  "tools": [
+   "Herramientas PDF",
+   "Las herramientas leen, unen, dividen, comprimen, ponen marcas de agua, convierten en imágenes y firman PDF.",
+   "Los resultados son copias nuevas. Tu original no cambia."
+  ],
+  "password": [
+   "Protección con contraseña",
+   "Añade una contraseña en «Herramientas», «Contraseña», o al exportar. Paperkite usa AES-256.",
+   "Una contraseña olvidada no se puede recuperar."
+  ],
+  "compress": [
+   "Compresión",
+   "Comprimir guarda las páginas como imágenes para reducir el tamaño. El texto de esa copia no se puede seleccionar."
+  ],
+  "sign": [
+   "Firmar documentos",
+   "Dibuja o importa una firma en «Mis firmas» y usa «Firmar» en un PDF o en una página escaneada.",
+   "Esto coloca una imagen de tu firma. No es una firma digital basada en certificado."
+  ],
+  "qr-scan": [
+   "Escanear códigos",
+   "En «Herramientas», «QR y códigos de barras» lee códigos con la cámara o desde una foto.",
+   "Comprueba la dirección o el destinatario antes de abrir un enlace o pagar."
+  ],
+  "qr-make": [
+   "Crear códigos",
+   "Crea códigos para enlaces, texto, wifi, UPI y contactos, y guarda o comparte la imagen."
+  ],
+  "offline": [
+   "Dónde están tus archivos",
+   "Todo permanece en este navegador, en este dispositivo. No se sube nada.",
+   "Borrar los datos del sitio elimina tus documentos, así que exporta los que necesites conservar."
+  ],
+  "space": [
+   "El almacenamiento está lleno",
+   "Elimina documentos y quítalos también de «Eliminados recientemente». «Ajustes» muestra cuánto espacio se usa."
+  ]
+ },
+ "privacy": [
+  "Paperkite procesa tus fotos, documentos, texto y códigos en tu dispositivo. No tiene cuentas, anuncios ni analítica, y no envía tus archivos a ninguna parte.",
+  "Los datos se guardan en este navegador hasta que los elimines o borres los datos del sitio. La cámara solo se usa mientras hay una pantalla de escaneo abierta.",
+  "Al compartir un archivo o abrir un enlace, este pasa a la aplicación o sitio que elijas, bajo sus condiciones. El servidor que aloja esta página puede registrar solicitudes web ordinarias."
+ ],
+ "terms": [
+  "Paperkite es software libre bajo la licencia Apache 2.0 y se ofrece tal cual, sin garantía.",
+  "Conserva tus propias copias de los documentos importantes. Revisa el texto reconocido, los bordes detectados y los archivos exportados antes de confiar en ellos.",
+  "Eres responsable de tener derecho a escanear y compartir lo que escaneas."
+ ]
+}

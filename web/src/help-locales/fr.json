@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Premiers pas",
+  "Numérisation",
+  "Pages",
+  "Organisation",
+  "Recherche et texte",
+  "Codes QR",
+  "Confidentialité et stockage"
+ ],
+ "topics": {
+  "first-scan": [
+   "Faire votre première numérisation",
+   "Touchez « Numériser » et autorisez l’appareil photo.",
+   "Posez la page sur une surface plus foncée. Ne bougez plus quand le contour apparaît et Paperkite la capture.",
+   "Ajoutez d’autres pages si vous voulez, puis touchez « Terminé »."
+  ],
+  "import": [
+   "Importer des photos",
+   "Touchez « Importer des images » sur l’accueil. Vous pouvez en choisir jusqu’à 50 à la fois.",
+   "JPEG et PNG fonctionnent partout. Les autres formats dépendent de votre navigateur."
+  ],
+  "auto": [
+   "Capture automatique",
+   "Avec « Auto » activé, garder la page immobile environ une seconde et demie prend la photo.",
+   "Pour la page suivante, soulevez ou tournez la page. Désactivez « Auto » pour capturer uniquement avec le bouton."
+  ],
+  "id": [
+   "Cartes d’identité",
+   "Choisissez « Carte d’identité », la taille de la carte, puis capturez le recto et le verso.",
+   "À l’export, les deux faces peuvent tenir sur une feuille A4 en taille réelle."
+  ],
+  "book": [
+   "Livres",
+   "Choisissez « Livre » et placez les deux pages en vis-à-vis dans le cadre. Une capture devient deux pages, coupées au milieu.",
+   "Si la pliure est décentrée, corrigez un côté avec « Recadrer »."
+  ],
+  "quality": [
+   "Des numérisations plus nettes",
+   "Utilisez une lumière uniforme et évitez votre propre ombre.",
+   "Tenez l’appareil parallèle à la page. Inclinez légèrement les cartes brillantes pour écarter le reflet."
+  ],
+  "camera": [
+   "L’appareil photo ne s’ouvre pas",
+   "Autorisez l’accès à l’appareil photo pour ce site dans les réglages du navigateur.",
+   "L’appareil photo ne fonctionne que sur une adresse sécurisée (https) ou sur localhost."
+  ],
+  "crop": [
+   "Recadrer et pivoter",
+   "Ouvrez une page et touchez « Recadrer ». Faites glisser les quatre coins ou touchez « Détecter les bords ».",
+   "La photo d’origine est conservée : vous pouvez recadrer à nouveau à tout moment."
+  ],
+  "filters": [
+   "Filtres et réglages",
+   "Choisissez un rendu sous la page. Ouvrez « Ajuster » pour l’intensité, la luminosité, le contraste, la saturation et la netteté.",
+   "« Maintenir pour comparer » affiche la page sans réglages."
+  ],
+  "arrange": [
+   "Réorganiser, diviser et ajouter des pages",
+   "Faites glisser les pages d’un document ou utilisez les flèches.",
+   "« Diviser » crée plusieurs documents à partir d’un seul. « Ajouter des pages » ou « Numériser des pages » le complète."
+  ],
+  "folders": [
+   "Dossiers et étiquettes",
+   "Créez des dossiers depuis l’accueil et déplacez un document avec son menu « Dossier ».",
+   "Ajoutez des étiquettes depuis un document, puis filtrez l’accueil avec elles."
+  ],
+  "names": [
+   "Noms et modèles",
+   "Définissez le nom par défaut dans « Réglages » avec des repères comme {date} ou {n}.",
+   "« Renommer » peut proposer un nom d’après le titre de la page."
+  ],
+  "trash": [
+   "Récupérer des documents supprimés",
+   "Ouvrez « Réglages », puis « Supprimés récemment ». Les documents y restent 30 jours."
+  ],
+  "search": [
+   "Recherche",
+   "La recherche porte sur les noms, les étiquettes et les mots de vos pages.",
+   "Utilisez des « guillemets » pour une expression exacte et -mot pour exclure un mot."
+  ],
+  "text": [
+   "Copier le texte d’une page",
+   "Ouvrez une page et touchez « Texte ». Vous pouvez le copier, le partager ou le corriger.",
+   "Choisissez les langues de vos pages dans « Réglages ». L’anglais, neuf langues indiennes, l’espagnol, le français et l’allemand sont disponibles."
+  ],
+  "export": [
+   "Exporter un PDF",
+   "Ouvrez un document et touchez « Exporter en PDF ». Choisissez le format, l’orientation, les marges et la numérotation.",
+   "Le texte consultable permet aux lecteurs PDF de trouver et copier des mots. La reconnaissance peut se tromper : vérifiez les chiffres importants."
+  ],
+  "tools": [
+   "Outils PDF",
+   "Les outils permettent de lire, fusionner, diviser, compresser, filigraner, convertir en images et signer des PDF.",
+   "Les résultats sont de nouvelles copies. Votre original n’est pas modifié."
+  ],
+  "password": [
+   "Protection par mot de passe",
+   "Ajoutez un mot de passe dans « Outils », « Mot de passe », ou à l’export. Paperkite utilise AES-256.",
+   "Un mot de passe oublié ne peut pas être retrouvé."
+  ],
+  "compress": [
+   "Compression",
+   "La compression enregistre les pages sous forme d’images pour réduire la taille. Le texte de cette copie n’est pas sélectionnable."
+  ],
+  "sign": [
+   "Signer des documents",
+   "Dessinez ou importez une signature dans « Mes signatures », puis utilisez « Signer » sur un PDF ou une page numérisée.",
+   "Cela place une image de votre signature. Ce n’est pas une signature numérique à certificat."
+  ],
+  "qr-scan": [
+   "Scanner des codes",
+   "Dans « Outils », « QR et codes-barres » lit les codes avec l’appareil photo ou à partir d’une photo.",
+   "Vérifiez l’adresse ou le bénéficiaire avant d’ouvrir un lien ou de payer."
+  ],
+  "qr-make": [
+   "Créer des codes",
+   "Créez des codes pour des liens, du texte, le Wi-Fi, l’UPI et des contacts, puis enregistrez ou partagez l’image."
+  ],
+  "offline": [
+   "Où sont vos fichiers",
+   "Tout reste dans ce navigateur, sur cet appareil. Rien n’est envoyé.",
+   "Effacer les données du site supprime vos documents : exportez ceux que vous voulez garder."
+  ],
+  "space": [
+   "Le stockage est plein",
+   "Supprimez des documents, puis retirez-les de « Supprimés récemment ». « Réglages » indique l’espace utilisé."
+  ]
+ },
+ "privacy": [
+  "Paperkite traite vos photos, documents, textes et codes sur votre appareil. Il n’a ni comptes, ni publicités, ni statistiques, et n’envoie vos fichiers nulle part.",
+  "Les données restent dans ce navigateur jusqu’à ce que vous les supprimiez ou effaciez les données du site. L’appareil photo n’est utilisé que lorsqu’un écran de numérisation est ouvert.",
+  "Partager un fichier ou ouvrir un lien le transmet à l’application ou au site que vous choisissez, selon ses conditions. Le serveur qui héberge cette page peut journaliser les requêtes web ordinaires."
+ ],
+ "terms": [
+  "Paperkite est un logiciel libre sous licence Apache 2.0, fourni tel quel, sans garantie.",
+  "Conservez vos propres copies des documents importants. Vérifiez le texte reconnu, les bords détectés et les fichiers exportés avant de vous y fier.",
+  "Il vous appartient d’avoir le droit de numériser et de partager ce que vous numérisez."
+ ]
+}

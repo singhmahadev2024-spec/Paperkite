@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Per iniziare",
+  "Scansione",
+  "Pagine",
+  "Organizzazione",
+  "Ricerca e testo",
+  "Codici QR",
+  "Privacy e archiviazione"
+ ],
+ "topics": {
+  "first-scan": [
+   "Fai la prima scansione",
+   "Tocca “Scansiona” e consenti la fotocamera.",
+   "Metti la pagina su una superficie più scura. Resta fermo quando compare il contorno e Paperkite la acquisisce.",
+   "Aggiungi altre pagine se vuoi, poi tocca “Fatto”."
+  ],
+  "import": [
+   "Importare foto",
+   "Tocca “Importa immagini” nella Home. Puoi sceglierne fino a 50 alla volta.",
+   "JPEG e PNG funzionano ovunque. Gli altri formati dipendono dal browser."
+  ],
+  "auto": [
+   "Scatto automatico",
+   "Con “Auto” attivo, tenendo ferma la pagina per circa un secondo e mezzo si scatta la foto.",
+   "Per la pagina successiva, solleva o volta la pagina. Disattiva “Auto” per scattare solo con il pulsante."
+  ],
+  "id": [
+   "Documenti d’identità",
+   "Scegli “Documento d’identità”, il formato della tessera, poi acquisisci fronte e retro.",
+   "All’esportazione le due facciate possono stare su un foglio A4 a grandezza reale."
+  ],
+  "book": [
+   "Libri",
+   "Scegli “Libro” e inquadra entrambe le pagine affiancate. Uno scatto diventa due pagine, tagliate al centro.",
+   "Se la piega non è centrata, correggi un lato con “Ritaglia”."
+  ],
+  "quality": [
+   "Scansioni più nitide",
+   "Usa una luce uniforme ed evita la tua ombra.",
+   "Tieni il dispositivo parallelo alla pagina. Inclina un poco le tessere lucide per spostare il riflesso."
+  ],
+  "camera": [
+   "La fotocamera non si apre",
+   "Consenti l’accesso alla fotocamera per questo sito nelle impostazioni del browser.",
+   "La fotocamera funziona solo su un indirizzo sicuro (https) o su localhost."
+  ],
+  "crop": [
+   "Ritagliare e ruotare",
+   "Apri una pagina e tocca “Ritaglia”. Trascina i quattro angoli o tocca “Rileva bordi”.",
+   "La foto originale viene conservata, quindi puoi ritagliare di nuovo quando vuoi."
+  ],
+  "filters": [
+   "Filtri e regolazioni",
+   "Scegli un aspetto sotto la pagina. Apri “Regola” per intensità, luminosità, contrasto, saturazione e nitidezza.",
+   "“Tieni premuto per confrontare” mostra la pagina senza regolazioni."
+  ],
+  "arrange": [
+   "Riordinare, dividere e aggiungere pagine",
+   "Trascina le pagine di un documento o usa le frecce.",
+   "“Dividi” crea più documenti da uno. “Aggiungi pagine” o “Scansiona pagine” lo ampliano."
+  ],
+  "folders": [
+   "Cartelle ed etichette",
+   "Crea cartelle dalla Home e sposta un documento con il suo menu “Cartella”.",
+   "Aggiungi etichette da un documento, poi filtra la Home con quelle."
+  ],
+  "names": [
+   "Nomi e modelli",
+   "Imposta il nome predefinito in “Opzioni” con segnaposto come {date} o {n}.",
+   "“Rinomina” può suggerire un nome dal titolo sulla pagina."
+  ],
+  "trash": [
+   "Recuperare documenti eliminati",
+   "Apri “Opzioni”, poi “Eliminati di recente”. I documenti restano lì 30 giorni."
+  ],
+  "search": [
+   "Ricerca",
+   "La ricerca esamina nomi, etichette e le parole nelle pagine.",
+   "Usa le “virgolette” per una frase esatta e -parola per escludere una parola."
+  ],
+  "text": [
+   "Copiare il testo di una pagina",
+   "Apri una pagina e tocca “Testo”. Puoi copiarlo, condividerlo o correggerlo.",
+   "Scegli le lingue delle pagine in “Opzioni”. Sono disponibili inglese, nove lingue indiane, spagnolo, francese e tedesco."
+  ],
+  "export": [
+   "Esportare un PDF",
+   "Apri un documento e tocca “Esporta PDF”. Scegli formato, orientamento, margini e numeri di pagina.",
+   "Il testo ricercabile permette ai lettori PDF di trovare e copiare parole. Il riconoscimento può sbagliare: controlla le cifre importanti."
+  ],
+  "tools": [
+   "Strumenti PDF",
+   "Gli strumenti leggono, uniscono, dividono, comprimono, aggiungono filigrane, convertono in immagini e firmano i PDF.",
+   "I risultati sono nuove copie. L’originale non cambia."
+  ],
+  "password": [
+   "Protezione con password",
+   "Aggiungi una password in “Strumenti”, “Password”, o durante l’esportazione. Paperkite usa AES-256.",
+   "Una password dimenticata non si può recuperare."
+  ],
+  "compress": [
+   "Compressione",
+   "La compressione salva le pagine come immagini per ridurre le dimensioni. Il testo di quella copia non è selezionabile."
+  ],
+  "sign": [
+   "Firmare documenti",
+   "Disegna o importa una firma in “Le mie firme”, poi usa “Firma” su un PDF o una pagina scansionata.",
+   "Viene inserita un’immagine della tua firma. Non è una firma digitale con certificato."
+  ],
+  "qr-scan": [
+   "Leggere codici",
+   "In “Strumenti”, “QR e codici a barre” legge i codici dalla fotocamera o da una foto.",
+   "Controlla l’indirizzo o il beneficiario prima di aprire un link o pagare."
+  ],
+  "qr-make": [
+   "Creare codici",
+   "Crea codici per link, testo, Wi-Fi, UPI e contatti, poi salva o condividi l’immagine."
+  ],
+  "offline": [
+   "Dove sono i tuoi file",
+   "Tutto resta in questo browser, su questo dispositivo. Non viene caricato nulla.",
+   "Cancellando i dati del sito si eliminano i documenti: esporta quelli da conservare."
+  ],
+  "space": [
+   "Lo spazio è pieno",
+   "Elimina documenti e poi rimuovili da “Eliminati di recente”. “Opzioni” mostra lo spazio usato."
+  ]
+ },
+ "privacy": [
+  "Paperkite elabora foto, documenti, testi e codici sul tuo dispositivo. Non ha account, pubblicità né analisi e non invia i tuoi file da nessuna parte.",
+  "I dati restano in questo browser finché non li elimini o cancelli i dati del sito. La fotocamera è usata solo mentre è aperta una schermata di scansione.",
+  "Condividendo un file o aprendo un link lo passi all’app o al sito che scegli, secondo le loro condizioni. Il server che ospita questa pagina può registrare le normali richieste web."
+ ],
+ "terms": [
+  "Paperkite è software libero con licenza Apache 2.0, fornito così com’è, senza garanzia.",
+  "Conserva copie tue dei documenti importanti. Controlla il testo riconosciuto, i bordi rilevati e i file esportati prima di farci affidamento.",
+  "Sei responsabile di avere il diritto di scansionare e condividere ciò che scansioni."
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Memulai",
+  "Memindai",
+  "Halaman",
+  "Mengatur",
+  "Pencarian dan teks",
+  "Kode QR",
+  "Privasi dan penyimpanan"
+ ],
+ "topics": {
+  "first-scan": [
+   "Buat pindaian pertama",
+   "Ketuk “Pindai” dan izinkan kamera.",
+   "Letakkan halaman di permukaan yang lebih gelap. Tahan diam saat garis tepi muncul dan Paperkite akan memotretnya.",
+   "Tambah halaman lain jika perlu, lalu ketuk “Selesai”."
+  ],
+  "import": [
+   "Impor foto",
+   "Ketuk “Impor gambar” di Beranda. Anda bisa memilih hingga 50 sekaligus.",
+   "JPEG dan PNG bisa di mana saja. Format lain tergantung peramban Anda."
+  ],
+  "auto": [
+   "Potret otomatis",
+   "Saat “Otomatis” aktif, menahan halaman diam sekitar satu setengah detik akan memotretnya.",
+   "Untuk halaman berikutnya, angkat atau balik halaman. Matikan “Otomatis” untuk memotret hanya dengan tombol."
+  ],
+  "id": [
+   "Kartu identitas",
+   "Pilih “Kartu identitas”, pilih ukuran kartu, lalu potret sisi depan dan belakang.",
+   "Saat diekspor, kedua sisi bisa masuk satu lembar A4 dengan ukuran asli."
+  ],
+  "book": [
+   "Buku",
+   "Pilih “Buku” dan paskan kedua halaman berhadapan dalam bingkai. Satu potretan menjadi dua halaman, dipotong di tengah.",
+   "Perbaiki salah satu sisi dengan “Potong” jika lipatannya tidak di tengah."
+  ],
+  "quality": [
+   "Pindaian lebih tajam",
+   "Gunakan cahaya merata dan hindari bayangan sendiri.",
+   "Pegang perangkat sejajar dengan halaman. Miringkan sedikit kartu mengilap untuk menghindari pantulan."
+  ],
+  "camera": [
+   "Kamera tidak terbuka",
+   "Izinkan akses kamera untuk situs ini di setelan peramban.",
+   "Kamera hanya bekerja di alamat aman (https) atau localhost."
+  ],
+  "crop": [
+   "Potong dan putar",
+   "Buka halaman dan ketuk “Potong”. Seret keempat sudut, atau ketuk “Deteksi tepi”.",
+   "Foto asli disimpan, jadi Anda bisa memotong ulang kapan saja."
+  ],
+  "filters": [
+   "Filter dan penyesuaian",
+   "Pilih tampilan di bawah halaman. Buka “Sesuaikan” untuk intensitas, kecerahan, kontras, saturasi, dan ketajaman.",
+   "“Tahan untuk membandingkan” menampilkan halaman tanpa penyesuaian."
+  ],
+  "arrange": [
+   "Urutkan, pisahkan, dan tambah halaman",
+   "Seret halaman dalam dokumen, atau gunakan panah.",
+   "“Pisahkan” membuat beberapa dokumen dari satu. “Tambah halaman” atau “Pindai halaman” memperpanjangnya."
+  ],
+  "folders": [
+   "Folder dan tag",
+   "Buat folder dari Beranda dan pindahkan dokumen lewat menu “Folder”.",
+   "Tambahkan tag dari dokumen, lalu saring Beranda berdasarkan tag."
+  ],
+  "names": [
+   "Nama dan templat",
+   "Atur nama bawaan di “Setelan” dengan penanda seperti {date} atau {n}.",
+   "“Ganti nama” bisa menyarankan nama dari judul di halaman."
+  ],
+  "trash": [
+   "Pulihkan dokumen terhapus",
+   "Buka “Setelan”, lalu “Baru dihapus”. Dokumen tersimpan di sana selama 30 hari."
+  ],
+  "search": [
+   "Pencarian",
+   "Pencarian melihat nama, tag, dan kata-kata di halaman Anda.",
+   "Gunakan “tanda kutip” untuk frasa persis dan -kata untuk mengecualikan kata."
+  ],
+  "text": [
+   "Salin teks dari halaman",
+   "Buka halaman dan ketuk “Teks”. Anda bisa menyalin, membagikan, atau memperbaikinya.",
+   "Pilih bahasa halaman di “Setelan”. Tersedia Inggris, sembilan bahasa India, Spanyol, Prancis, dan Jerman."
+  ],
+  "export": [
+   "Ekspor PDF",
+   "Buka dokumen dan ketuk “Ekspor PDF”. Pilih ukuran, orientasi, margin, dan nomor halaman.",
+   "Teks yang bisa dicari membuat pembaca PDF dapat menemukan dan menyalin kata. Pengenalan bisa salah, jadi periksa angka penting."
+  ],
+  "tools": [
+   "Alat PDF",
+   "Alat dapat membaca, menggabungkan, memisahkan, mengompres, memberi tanda air, mengubah ke gambar, dan menandatangani PDF.",
+   "Hasilnya salinan baru. Berkas asli Anda tidak berubah."
+  ],
+  "password": [
+   "Perlindungan kata sandi",
+   "Tambahkan kata sandi di “Alat”, “Kata sandi”, atau saat mengekspor. Paperkite memakai AES-256.",
+   "Kata sandi yang terlupa tidak bisa dipulihkan."
+  ],
+  "compress": [
+   "Kompresi",
+   "Kompres menyimpan halaman sebagai gambar untuk memperkecil ukuran. Teks di salinan itu tidak bisa dipilih."
+  ],
+  "sign": [
+   "Tanda tangani dokumen",
+   "Gambar atau impor tanda tangan di “Tanda tangan saya”, lalu gunakan “Tanda tangan” pada PDF atau halaman pindaian.",
+   "Ini menempelkan gambar tanda tangan Anda. Ini bukan tanda tangan digital bersertifikat."
+  ],
+  "qr-scan": [
+   "Pindai kode",
+   "Di “Alat”, “QR & kode batang” membaca kode dari kamera atau foto.",
+   "Periksa alamat atau penerima sebelum membuka tautan atau membayar."
+  ],
+  "qr-make": [
+   "Buat kode",
+   "Buat kode untuk tautan, teks, Wi-Fi, UPI, dan kontak, lalu simpan atau bagikan gambarnya."
+  ],
+  "offline": [
+   "Di mana berkas Anda",
+   "Semua tetap di peramban ini, di perangkat ini. Tidak ada yang diunggah.",
+   "Menghapus data situs menghapus dokumen Anda, jadi ekspor yang perlu disimpan."
+  ],
+  "space": [
+   "Penyimpanan penuh",
+   "Hapus dokumen, lalu hapus juga dari “Baru dihapus”. “Setelan” menunjukkan ruang yang terpakai."
+  ]
+ },
+ "privacy": [
+  "Paperkite memproses foto, dokumen, teks, dan kode di perangkat Anda. Tidak ada akun, iklan, atau analitik, dan berkas Anda tidak dikirim ke mana pun.",
+  "Data disimpan di peramban ini sampai Anda menghapusnya atau menghapus data situs. Kamera hanya dipakai saat layar pemindaian terbuka.",
+  "Membagikan berkas atau membuka tautan menyerahkannya ke aplikasi atau situs pilihan Anda, sesuai ketentuan mereka. Server yang menghosting halaman ini mungkin mencatat permintaan web biasa."
+ ],
+ "terms": [
+  "Paperkite adalah perangkat lunak bebas di bawah Lisensi Apache 2.0 dan disediakan apa adanya, tanpa jaminan.",
+  "Simpan salinan sendiri untuk dokumen penting. Periksa teks yang dikenali, tepi yang terdeteksi, dan berkas ekspor sebelum mengandalkannya.",
+  "Anda bertanggung jawab memastikan berhak memindai dan membagikan apa yang Anda pindai."
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Erste Schritte",
+  "Scannen",
+  "Seiten",
+  "Ordnen",
+  "Suche und Text",
+  "QR-Codes",
+  "Datenschutz und Speicher"
+ ],
+ "topics": {
+  "first-scan": [
+   "Den ersten Scan machen",
+   "Tippe auf „Scannen“ und erlaube die Kamera.",
+   "Lege die Seite auf eine dunklere Fläche. Halte still, wenn der Umriss erscheint, dann nimmt Paperkite sie auf.",
+   "Füge bei Bedarf weitere Seiten hinzu und tippe auf „Fertig“."
+  ],
+  "import": [
+   "Fotos importieren",
+   "Tippe auf der Startseite auf „Bilder importieren“. Du kannst bis zu 50 auf einmal wählen.",
+   "JPEG und PNG funktionieren überall. Andere Formate hängen von deinem Browser ab."
+  ],
+  "auto": [
+   "Automatische Aufnahme",
+   "Ist „Auto“ an, wird das Foto aufgenommen, wenn die Seite etwa anderthalb Sekunden ruhig gehalten wird.",
+   "Für die nächste Seite hebe an oder blättere um. Schalte „Auto“ aus, um nur mit der Taste aufzunehmen."
+  ],
+  "id": [
+   "Ausweise",
+   "Wähle „Ausweis“, dann die Kartengröße, und nimm Vorder- und Rückseite auf.",
+   "Beim Export passen beide Seiten in Originalgröße auf ein A4-Blatt."
+  ],
+  "book": [
+   "Bücher",
+   "Wähle „Buch“ und bringe beide gegenüberliegenden Seiten ins Bild. Aus einer Aufnahme werden zwei Seiten, in der Mitte geteilt.",
+   "Liegt der Falz nicht mittig, korrigiere eine Seite mit „Zuschneiden“."
+  ],
+  "quality": [
+   "Schärfere Scans",
+   "Sorge für gleichmäßiges Licht und vermeide deinen eigenen Schatten.",
+   "Halte das Gerät parallel zur Seite. Neige glänzende Karten leicht, um Spiegelungen zu vermeiden."
+  ],
+  "camera": [
+   "Kamera öffnet sich nicht",
+   "Erlaube dieser Website in den Browsereinstellungen den Kamerazugriff.",
+   "Die Kamera funktioniert nur über eine sichere Adresse (https) oder auf localhost."
+  ],
+  "crop": [
+   "Zuschneiden und drehen",
+   "Öffne eine Seite und tippe auf „Zuschneiden“. Ziehe die vier Ecken oder tippe auf „Ränder erkennen“.",
+   "Das Originalfoto bleibt erhalten, du kannst jederzeit neu zuschneiden."
+  ],
+  "filters": [
+   "Filter und Anpassungen",
+   "Wähle unter der Seite einen Look. Öffne „Anpassen“ für Intensität, Helligkeit, Kontrast, Sättigung und Schärfe.",
+   "„Zum Vergleichen halten“ zeigt die Seite ohne Anpassungen."
+  ],
+  "arrange": [
+   "Seiten ordnen, teilen und hinzufügen",
+   "Ziehe Seiten im Dokument oder nutze die Pfeile.",
+   "„Teilen“ macht aus einem Dokument mehrere. „Seiten hinzufügen“ oder „Seiten scannen“ erweitern es."
+  ],
+  "folders": [
+   "Ordner und Schlagwörter",
+   "Lege Ordner auf der Startseite an und verschiebe ein Dokument über sein Menü „Ordner“.",
+   "Vergib Schlagwörter im Dokument und filtere die Startseite danach."
+  ],
+  "names": [
+   "Namen und Vorlagen",
+   "Lege unter „Optionen“ den Standardnamen mit Platzhaltern wie {date} oder {n} fest.",
+   "„Umbenennen“ kann einen Namen aus der Überschrift der Seite vorschlagen."
+  ],
+  "trash": [
+   "Gelöschte Dokumente wiederherstellen",
+   "Öffne „Optionen“ und dann „Kürzlich gelöscht“. Dokumente bleiben dort 30 Tage."
+  ],
+  "search": [
+   "Suche",
+   "Die Suche prüft Namen, Schlagwörter und die Wörter auf deinen Seiten.",
+   "Setze eine genaue Wortfolge in „Anführungszeichen“ und schließe ein Wort mit -Wort aus."
+  ],
+  "text": [
+   "Text einer Seite kopieren",
+   "Öffne eine Seite und tippe auf „Text“. Du kannst ihn kopieren, teilen oder korrigieren.",
+   "Wähle die Sprachen deiner Seiten unter „Optionen“. Verfügbar sind Englisch, neun indische Sprachen, Spanisch, Französisch und Deutsch."
+  ],
+  "export": [
+   "PDF exportieren",
+   "Öffne ein Dokument und tippe auf „PDF exportieren“. Wähle Format, Ausrichtung, Ränder und Seitenzahlen.",
+   "Durchsuchbarer Text lässt PDF-Programme Wörter finden und kopieren. Die Erkennung kann irren, prüfe wichtige Zahlen."
+  ],
+  "tools": [
+   "PDF-Werkzeuge",
+   "Die Werkzeuge lesen, verbinden, teilen, komprimieren und signieren PDFs, setzen Wasserzeichen und wandeln in Bilder um.",
+   "Ergebnisse sind neue Kopien. Dein Original bleibt unverändert."
+  ],
+  "password": [
+   "Passwortschutz",
+   "Vergib ein Passwort unter „Werkzeuge“, „Passwort“, oder beim Export. Paperkite verwendet AES-256.",
+   "Ein vergessenes Passwort kann nicht wiederhergestellt werden."
+  ],
+  "compress": [
+   "Komprimierung",
+   "Beim Komprimieren werden Seiten als Bilder gespeichert, um Platz zu sparen. Text in dieser Kopie lässt sich nicht markieren."
+  ],
+  "sign": [
+   "Dokumente unterschreiben",
+   "Zeichne oder importiere eine Unterschrift unter „Meine Unterschriften“ und nutze „Unterschreiben“ bei einem PDF oder einer gescannten Seite.",
+   "Dabei wird ein Bild deiner Unterschrift eingefügt. Es ist keine zertifikatsbasierte digitale Signatur."
+  ],
+  "qr-scan": [
+   "Codes scannen",
+   "Unter „Werkzeuge“ liest „QR- und Strichcodes“ Codes mit der Kamera oder aus einem Foto.",
+   "Prüfe Adresse oder Empfänger, bevor du einen Link öffnest oder bezahlst."
+  ],
+  "qr-make": [
+   "Codes erstellen",
+   "Erstelle Codes für Links, Text, WLAN, UPI und Kontakte und speichere oder teile das Bild."
+  ],
+  "offline": [
+   "Wo deine Dateien sind",
+   "Alles bleibt in diesem Browser auf diesem Gerät. Nichts wird hochgeladen.",
+   "Das Löschen der Websitedaten entfernt deine Dokumente, exportiere also, was du behalten willst."
+  ],
+  "space": [
+   "Speicher ist voll",
+   "Lösche Dokumente und entferne sie dann aus „Kürzlich gelöscht“. „Optionen“ zeigt den belegten Speicher."
+  ]
+ },
+ "privacy": [
+  "Paperkite verarbeitet deine Fotos, Dokumente, Texte und Codes auf deinem Gerät. Es gibt keine Konten, Werbung oder Analysen, und deine Dateien werden nirgendwohin gesendet.",
+  "Die Daten bleiben in diesem Browser, bis du sie oder die Websitedaten löschst. Die Kamera wird nur verwendet, während ein Scan-Bildschirm offen ist.",
+  "Teilst du eine Datei oder öffnest einen Link, geht er an die von dir gewählte App oder Website zu deren Bedingungen. Der Server, der diese Seite bereitstellt, kann gewöhnliche Webanfragen protokollieren."
+ ],
+ "terms": [
+  "Paperkite ist freie Software unter der Apache-Lizenz 2.0 und wird ohne Gewähr so bereitgestellt, wie sie ist.",
+  "Bewahre eigene Kopien wichtiger Dokumente auf. Prüfe erkannten Text, erkannte Ränder und exportierte Dateien, bevor du dich darauf verlässt.",
+  "Du bist dafür verantwortlich, dass du das Gescannte scannen und teilen darfst."
+ ]
+}

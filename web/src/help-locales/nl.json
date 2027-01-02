@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Aan de slag",
+  "Scannen",
+  "Pagina’s",
+  "Ordenen",
+  "Zoeken en tekst",
+  "QR-codes",
+  "Privacy en opslag"
+ ],
+ "topics": {
+  "first-scan": [
+   "Je eerste scan maken",
+   "Tik op ‘Scannen’ en sta de camera toe.",
+   "Leg de pagina op een donkerder oppervlak. Houd stil als de omtrek verschijnt en Paperkite legt haar vast.",
+   "Voeg eventueel meer pagina’s toe en tik op ‘Klaar’."
+  ],
+  "import": [
+   "Foto’s importeren",
+   "Tik op Start op ‘Afbeeldingen importeren’. Je kunt er tot 50 tegelijk kiezen.",
+   "JPEG en PNG werken overal. Andere indelingen hangen van je browser af."
+  ],
+  "auto": [
+   "Automatisch vastleggen",
+   "Met ‘Auto’ aan wordt de foto gemaakt als je de pagina ongeveer anderhalve seconde stilhoudt.",
+   "Til de pagina op of sla om voor de volgende. Zet ‘Auto’ uit om alleen met de knop vast te leggen."
+  ],
+  "id": [
+   "Identiteitskaarten",
+   "Kies ‘Identiteitskaart’, het kaartformaat en leg daarna voor- en achterkant vast.",
+   "Bij exporteren passen beide kanten op ware grootte op één A4-vel."
+  ],
+  "book": [
+   "Boeken",
+   "Kies ‘Boek’ en breng beide tegenoverliggende pagina’s in beeld. Eén opname wordt twee pagina’s, in het midden gesneden.",
+   "Zit de vouw niet in het midden, corrigeer een kant met ‘Bijsnijden’."
+  ],
+  "quality": [
+   "Scherpere scans",
+   "Gebruik gelijkmatig licht en vermijd je eigen schaduw.",
+   "Houd het apparaat evenwijdig aan de pagina. Kantel glanzende kaarten iets om spiegeling te vermijden."
+  ],
+  "camera": [
+   "Camera gaat niet open",
+   "Sta cameratoegang voor deze site toe in je browserinstellingen.",
+   "De camera werkt alleen op een beveiligd adres (https) of op localhost."
+  ],
+  "crop": [
+   "Bijsnijden en draaien",
+   "Open een pagina en tik op ‘Bijsnijden’. Versleep de vier hoeken of tik op ‘Randen zoeken’.",
+   "De originele foto blijft bewaard, dus je kunt altijd opnieuw bijsnijden."
+  ],
+  "filters": [
+   "Filters en aanpassingen",
+   "Kies onder de pagina een weergave. Open ‘Aanpassen’ voor intensiteit, helderheid, contrast, verzadiging en scherpte.",
+   "‘Vasthouden om te vergelijken’ toont de pagina zonder aanpassingen."
+  ],
+  "arrange": [
+   "Pagina’s ordenen, splitsen en toevoegen",
+   "Versleep pagina’s in een document of gebruik de pijlen.",
+   "‘Splitsen’ maakt van één document meerdere. ‘Pagina’s toevoegen’ of ‘Pagina’s scannen’ breidt het uit."
+  ],
+  "folders": [
+   "Mappen en labels",
+   "Maak mappen op Start en verplaats een document via het menu ‘Map’.",
+   "Voeg labels toe aan een document en filter Start daarop."
+  ],
+  "names": [
+   "Namen en sjablonen",
+   "Stel bij ‘Opties’ de standaardnaam in met tijdelijke aanduidingen zoals {date} of {n}.",
+   "‘Naam wijzigen’ kan een naam voorstellen op basis van de kop op de pagina."
+  ],
+  "trash": [
+   "Verwijderde documenten terughalen",
+   "Open ‘Opties’ en dan ‘Onlangs verwijderd’. Documenten blijven daar 30 dagen."
+  ],
+  "search": [
+   "Zoeken",
+   "Zoeken kijkt naar namen, labels en de woorden op je pagina’s.",
+   "Gebruik ‘aanhalingstekens’ voor een exacte zin en -woord om een woord uit te sluiten."
+  ],
+  "text": [
+   "Tekst van een pagina kopiëren",
+   "Open een pagina en tik op ‘Tekst’. Je kunt de tekst kopiëren, delen of verbeteren.",
+   "Kies de talen van je pagina’s bij ‘Opties’. Engels, negen Indiase talen, Spaans, Frans en Duits zijn beschikbaar."
+  ],
+  "export": [
+   "Een PDF exporteren",
+   "Open een document en tik op ‘PDF exporteren’. Kies formaat, stand, marges en paginanummers.",
+   "Met doorzoekbare tekst kunnen PDF-lezers woorden vinden en kopiëren. Herkenning kan fout zijn, controleer dus belangrijke cijfers."
+  ],
+  "tools": [
+   "PDF-gereedschap",
+   "Met de tools kun je PDF’s lezen, samenvoegen, splitsen, comprimeren, van een watermerk voorzien, naar afbeeldingen omzetten en ondertekenen.",
+   "Resultaten zijn nieuwe kopieën. Je origineel verandert niet."
+  ],
+  "password": [
+   "Wachtwoordbeveiliging",
+   "Voeg een wachtwoord toe via ‘Tools’, ‘Wachtwoord’, of bij het exporteren. Paperkite gebruikt AES-256.",
+   "Een vergeten wachtwoord kan niet worden hersteld."
+  ],
+  "compress": [
+   "Compressie",
+   "Comprimeren bewaart pagina’s als afbeeldingen om ruimte te besparen. Tekst in die kopie is niet selecteerbaar."
+  ],
+  "sign": [
+   "Documenten ondertekenen",
+   "Teken of importeer een handtekening bij ‘Mijn handtekeningen’ en gebruik ‘Ondertekenen’ op een PDF of gescande pagina.",
+   "Dit plaatst een afbeelding van je handtekening. Het is geen digitale handtekening met certificaat."
+  ],
+  "qr-scan": [
+   "Codes scannen",
+   "Bij ‘Tools’ leest ‘QR- en streepjescodes’ codes met de camera of uit een foto.",
+   "Controleer het adres of de ontvanger voordat je een link opent of betaalt."
+  ],
+  "qr-make": [
+   "Codes maken",
+   "Maak codes voor links, tekst, wifi, UPI en contacten en bewaar of deel de afbeelding."
+  ],
+  "offline": [
+   "Waar je bestanden staan",
+   "Alles blijft in deze browser op dit apparaat. Er wordt niets geüpload.",
+   "Het wissen van sitegegevens verwijdert je documenten, exporteer dus wat je wilt bewaren."
+  ],
+  "space": [
+   "De opslag is vol",
+   "Verwijder documenten en haal ze ook uit ‘Onlangs verwijderd’. ‘Opties’ toont de gebruikte ruimte."
+  ]
+ },
+ "privacy": [
+  "Paperkite verwerkt je foto’s, documenten, tekst en codes op je apparaat. Het heeft geen accounts, advertenties of statistieken en verstuurt je bestanden nergens heen.",
+  "Gegevens blijven in deze browser tot je ze verwijdert of de sitegegevens wist. De camera wordt alleen gebruikt terwijl een scanscherm open is.",
+  "Als je een bestand deelt of een link opent, gaat die naar de app of site die je kiest, onder hun voorwaarden. De server die deze pagina host kan gewone webverzoeken loggen."
+ ],
+ "terms": [
+  "Paperkite is vrije software onder de Apache-licentie 2.0 en wordt geleverd zoals het is, zonder garantie.",
+  "Bewaar eigen kopieën van belangrijke documenten. Controleer herkende tekst, gevonden randen en geëxporteerde bestanden voordat je erop vertrouwt.",
+  "Je bent er zelf verantwoordelijk voor dat je mag scannen en delen wat je scant."
+ ]
+}

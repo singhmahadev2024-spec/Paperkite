@@ -1,0 +1,140 @@
+{
+ "groups": [
+  "Primeiros passos",
+  "Digitalização",
+  "Páginas",
+  "Organização",
+  "Busca e texto",
+  "Códigos QR",
+  "Privacidade e armazenamento"
+ ],
+ "topics": {
+  "first-scan": [
+   "Faça sua primeira digitalização",
+   "Toque em “Digitalizar” e permita a câmera.",
+   "Coloque a página sobre uma superfície mais escura. Fique parado quando o contorno aparecer e o Paperkite fará a captura.",
+   "Adicione mais páginas se quiser e toque em “Concluído”."
+  ],
+  "import": [
+   "Importar fotos",
+   "Toque em “Importar imagens” no Início. Você pode escolher até 50 de uma vez.",
+   "JPEG e PNG funcionam em todo lugar. Outros formatos dependem do navegador."
+  ],
+  "auto": [
+   "Captura automática",
+   "Com “Auto” ligado, segurar a página parada por cerca de um segundo e meio tira a foto.",
+   "Para a próxima página, levante ou vire a folha. Desligue “Auto” para capturar só com o botão."
+  ],
+  "id": [
+   "Documentos de identidade",
+   "Escolha “Documento de identidade”, o tamanho do cartão e capture a frente e o verso.",
+   "Ao exportar, os dois lados podem ir em uma folha A4 em tamanho real."
+  ],
+  "book": [
+   "Livros",
+   "Escolha “Livro” e enquadre as duas páginas abertas. Uma captura vira duas páginas, cortadas no meio.",
+   "Se a dobra não estiver centralizada, corrija um dos lados com “Recortar”."
+  ],
+  "quality": [
+   "Digitalizações mais nítidas",
+   "Use luz uniforme e evite sua própria sombra.",
+   "Segure o aparelho paralelo à página. Incline um pouco cartões brilhantes para afastar o reflexo."
+  ],
+  "camera": [
+   "A câmera não abre",
+   "Permita o acesso à câmera para este site nas configurações do navegador.",
+   "A câmera só funciona em um endereço seguro (https) ou em localhost."
+  ],
+  "crop": [
+   "Recortar e girar",
+   "Abra uma página e toque em “Recortar”. Arraste os quatro cantos ou toque em “Detectar bordas”.",
+   "A foto original é mantida, então você pode recortar de novo quando quiser."
+  ],
+  "filters": [
+   "Filtros e ajustes",
+   "Escolha um visual abaixo da página. Abra “Ajustar” para intensidade, brilho, contraste, saturação e nitidez.",
+   "“Segure para comparar” mostra a página sem ajustes."
+  ],
+  "arrange": [
+   "Reordenar, dividir e adicionar páginas",
+   "Arraste as páginas de um documento ou use as setas.",
+   "“Dividir” cria vários documentos a partir de um. “Adicionar páginas” ou “Digitalizar páginas” o ampliam."
+  ],
+  "folders": [
+   "Pastas e etiquetas",
+   "Crie pastas no Início e mova um documento pelo menu “Pasta”.",
+   "Adicione etiquetas a um documento e filtre o Início por elas."
+  ],
+  "names": [
+   "Nomes e modelos",
+   "Defina o nome padrão em “Ajustes” com marcadores como {date} ou {n}.",
+   "“Renomear” pode sugerir um nome a partir do título da página."
+  ],
+  "trash": [
+   "Recuperar documentos excluídos",
+   "Abra “Ajustes” e depois “Excluídos recentemente”. Os documentos ficam lá por 30 dias."
+  ],
+  "search": [
+   "Busca",
+   "A busca olha nomes, etiquetas e as palavras das suas páginas.",
+   "Use “aspas” para uma frase exata e -palavra para deixar uma palavra de fora."
+  ],
+  "text": [
+   "Copiar texto de uma página",
+   "Abra uma página e toque em “Texto”. Você pode copiar, compartilhar ou corrigir.",
+   "Escolha os idiomas das páginas em “Ajustes”. Há inglês, nove idiomas da Índia, espanhol, francês e alemão."
+  ],
+  "export": [
+   "Exportar um PDF",
+   "Abra um documento e toque em “Exportar PDF”. Escolha tamanho, orientação, margens e números de página.",
+   "O texto pesquisável permite que leitores de PDF encontrem e copiem palavras. O reconhecimento pode errar, então confira números importantes."
+  ],
+  "tools": [
+   "Ferramentas de PDF",
+   "As ferramentas leem, juntam, dividem, comprimem, colocam marca-d’água, convertem em imagens e assinam PDFs.",
+   "Os resultados são cópias novas. Seu original não muda."
+  ],
+  "password": [
+   "Proteção por senha",
+   "Adicione uma senha em “Ferramentas”, “Senha”, ou ao exportar. O Paperkite usa AES-256.",
+   "Uma senha esquecida não pode ser recuperada."
+  ],
+  "compress": [
+   "Compressão",
+   "Comprimir salva as páginas como imagens para reduzir o tamanho. O texto dessa cópia não pode ser selecionado."
+  ],
+  "sign": [
+   "Assinar documentos",
+   "Desenhe ou importe uma assinatura em “Minhas assinaturas” e use “Assinar” em um PDF ou página digitalizada.",
+   "Isso insere uma imagem da sua assinatura. Não é uma assinatura digital com certificado."
+  ],
+  "qr-scan": [
+   "Ler códigos",
+   "Em “Ferramentas”, “QR e códigos de barras” lê códigos pela câmera ou de uma foto.",
+   "Confira o endereço ou o destinatário antes de abrir um link ou pagar."
+  ],
+  "qr-make": [
+   "Criar códigos",
+   "Crie códigos para links, texto, Wi-Fi, UPI e contatos e salve ou compartilhe a imagem."
+  ],
+  "offline": [
+   "Onde estão seus arquivos",
+   "Tudo fica neste navegador, neste aparelho. Nada é enviado.",
+   "Limpar os dados do site apaga seus documentos, então exporte os que precisar guardar."
+  ],
+  "space": [
+   "O armazenamento está cheio",
+   "Exclua documentos e remova-os também de “Excluídos recentemente”. “Ajustes” mostra o espaço usado."
+  ]
+ },
+ "privacy": [
+  "O Paperkite processa suas fotos, documentos, textos e códigos no seu aparelho. Não tem contas, anúncios nem análises, e não envia seus arquivos a lugar nenhum.",
+  "Os dados ficam neste navegador até você excluí-los ou limpar os dados do site. A câmera só é usada enquanto uma tela de digitalização está aberta.",
+  "Compartilhar um arquivo ou abrir um link o entrega ao app ou site escolhido, sob os termos dele. O servidor que hospeda esta página pode registrar requisições comuns da web."
+ ],
+ "terms": [
+  "O Paperkite é software livre sob a Licença Apache 2.0 e é fornecido como está, sem garantia.",
+  "Guarde suas próprias cópias de documentos importantes. Confira o texto reconhecido, as bordas detectadas e os arquivos exportados antes de confiar neles.",
+  "Você é responsável por ter o direito de digitalizar e compartilhar o que digitaliza."
+ ]
+}
