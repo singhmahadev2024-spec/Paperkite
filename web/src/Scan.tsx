@@ -1,6 +1,6 @@
 import { t } from './i18n'
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { covered, framing, ID_SIZES, idAspect, quality, signature, splitBook, startAuto, step, type IdSize, type Mode, type Quality } from './core/capture'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { cardGuide, covered, framing, ID_SIZES, idAspect, quality, signature, splitBook, startAuto, step, tallQuad, type IdSize, type Mode, type Quality } from './core/capture'
 import { detectQuad, type Quad } from './core/geometry'
 import type { Page } from './core/library'
 import { uniqueName } from './core/naming'
@@ -8,7 +8,7 @@ import { importImage, toBlob } from './render'
 import { newDoc, patchDoc, useStore } from './store'
 import { ImportButton, Preview } from './ui'
 
-export type Draft = { pages: Page[]; mode: Mode; docId: string; folderId?: string; idSize: IdSize; portrait: boolean; name?: string }
+export type Draft = { pages: Page[]; mode: Mode; docId: string; folderId?: string; idSize: IdSize; portrait: boolean; name?: string; turned?: boolean }
 export type CameraSettings = { auto: boolean; grid: boolean }
 
 /** Where a scan was asked for: an existing document, a folder, or a mode from Tools. */
@@ -75,11 +75,14 @@ function Camera({ docId, folderId, mode, stale, replace }: Target & { stale: boo
       const page = await importImage(await toBlob(c, 0.95))
       let made = [page]
       if (draft.mode === 'book') made = splitBook(page.quad).map(q => ({ ...page, id: crypto.randomUUID(), quad: q }))
-      if (draft.mode === 'id') made = [{ ...page, filter: 'original', aspect: idAspect(draft.idSize, draft.portrait) }]
+      // the first side decides which way up the card is, unless the person already said
+      let portrait = draft.portrait
+      if (draft.mode === 'id' && !replace && !draft.turned && !draft.pages.length && !page.needsReview) portrait = tallQuad(page.quad, v.videoWidth / v.videoHeight)
+      if (draft.mode === 'id') made = [{ ...page, filter: 'original', aspect: idAspect(draft.idSize, portrait) }]
       if (replace) { navigator.vibrate?.(40); return swap(made[0]) }
       // a book capture replaces its own pair
       const count = draft.mode === 'book' ? 2 : 1
-      setDraft(d => ({ ...d, pages: retake === null ? [...d.pages, ...made] : [...d.pages.slice(0, retake), ...made, ...d.pages.slice(retake + count)] }))
+      setDraft(d => ({ ...d, portrait, pages: retake === null ? [...d.pages, ...made] : [...d.pages.slice(0, retake), ...made, ...d.pages.slice(retake + count)] }))
       setRetake(null)
       navigator.vibrate?.(40)
     } catch { setError(t("Could not save that photo. Free some space and try again.")) } finally { shooting.current = false }
@@ -152,18 +155,21 @@ function Camera({ docId, folderId, mode, stale, replace }: Target & { stale: boo
     {!replace && <div className="chips" aria-label={t("Scan mode")}>{([['document', 'Document'], ['id', 'ID card'], ['book', 'Book']] as const).map(([v, l]) => <button key={v} aria-pressed={draft.mode === v} disabled={draft.pages.length > 0 && draft.mode !== v} onClick={() => set({ mode: v })}>{t(l)}</button>)}</div>}
     {!replace && draft.mode === 'id' && draft.pages.length === 0 && <div className="row">
       <select aria-label={t("Card size")} value={draft.idSize} onChange={e => set({ idSize: e.target.value as IdSize })}>{Object.entries(ID_SIZES).map(([k, v]) => <option key={k} value={k}>{t(v.label)}</option>)}</select>
-      <button aria-pressed={draft.portrait} onClick={() => set({ portrait: !draft.portrait })}>{t("Portrait card")}</button></div>}
+      <button aria-pressed={draft.portrait} onClick={() => set({ portrait: !draft.portrait, turned: true })}>{t("Portrait card")}</button></div>}
     {!replace && !adding && draft.pages.length === 0 && <label>{t("Name this scan (optional)")}<input value={draft.name ?? ''} onChange={e => set({ name: e.target.value })} /></label>}
-    {error ? <><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>{t("Try camera again")}</button></> :
-      <div className="viewfinder" style={{ aspectRatio: ratio, maxWidth: `${55 * ratio}vh` }} onPointerDown={tap}>
+    <div className="capture">
+    {error ? <div><p role="alert">{error}</p><button onClick={() => setAttempt(attempt + 1)}>{t("Try camera again")}</button></div> :
+      <div className="viewfinder" style={{ aspectRatio: ratio, maxWidth: `${55 * ratio}vh`, '--ratio': ratio } as CSSProperties} onPointerDown={tap}>
         <video ref={video} muted playsInline />
         <svg viewBox="0 0 1 1" preserveAspectRatio="none">
           {camera.grid && <path className="gridline" d="M.333 0V1M.667 0V1M0 .333H1M0 .667H1" />}
+          {draft.mode === 'id' && !quad && !full && <rect className="guide" {...cardGuide(idAspect(draft.idSize, draft.portrait), ratio)} />}
           {quad && <polygon points={quad.map(p => `${p.x},${p.y}`).join(' ')} />}
           {quad && draft.mode === 'book' && (([left]) => <path className="gutter" d={`M${left[1].x} ${left[1].y}L${left[2].x} ${left[2].y}`} />)(splitBook(quad))}
         </svg>
         {focus && <span className="focus" style={{ left: `${focus.x * 100}%`, top: `${focus.y * 100}%` }} />}
       </div>}
+    <div className="controls">
     <p role="status" className="hint">{!full && <b>{side}. </b>}{hint}</p>
     <progress aria-label={t("Auto capture countdown")} max={1} value={progress} style={{ visibility: progress > 0 ? 'visible' : 'hidden' }} />
     <div className="actions">
@@ -179,5 +185,7 @@ function Camera({ docId, folderId, mode, stale, replace }: Target & { stale: boo
         <button aria-pressed={retake === i} aria-label={t("Retake page {0}", i + 1)} onClick={() => setRetake(retake === i ? null : draft.mode === 'book' ? i - (i % 2) : i)}>{t("Retake")}</button>
         <button aria-label={t("Remove page {0}", i + 1)} onClick={() => { set({ pages: draft.pages.filter(x => x.id !== p.id) }); setRetake(null) }}>{t("Remove")}</button></li>)}</ol>
       <button className="primary" onClick={finish}>{draft.pages.length === 1 ? t("Done (1 page)") : t("Done ({0} pages)", draft.pages.length)}</button></>}
+    </div>
+    </div>
   </>
 }

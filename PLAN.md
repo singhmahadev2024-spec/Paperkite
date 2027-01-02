@@ -82,17 +82,19 @@ shared images added to a document, more widgets and shortcuts, and files up to 2
 In the native app: folders, tags, search, sorting and Recently deleted.
 
 ### Web, still open
+Done 2027-01-02: ID card guide and automatic card orientation, sideways-phone camera layout, export progress with cancel.
+
 Done 2026-12-30: OR and word suggestions in search, browse by type; undo after delete and multi-select in Recently
 deleted; follow system language, language and camera steps in onboarding, version, storage breakdown, template editing;
 name a scan before starting, framing and covered-lens warnings; reader pinch zoom and tap to hide controls; picture
 preview per filter; marks on every page; share page images; Back returns to where a tool was opened.
 
-- Capture: on-screen ID card guide and automatic card orientation; one book page per capture with the facing page trimmed; edge detection still has no screen or non-document rejection and no trained model
+- Capture: one book page per capture with the facing page trimmed; edge detection still has no screen or non-document rejection and no trained model
 - Home and library: tool tiles with art, view all, hold for help; richer "Add documents" rows; Recently deleted for folders
-- Export: ID layouts on any paper and for any two-page document; PDF options, search text and share for folder export; progress with cancel; PDF tools on a scan keep its text
+- Export: ID layouts on any paper and for any two-page document; PDF options, search text and share for folder export; PDF tools on a scan keep its text
 - Tools and QR: hold a tool for help and open a tool from help; join Wi-Fi (a web page cannot)
 - Settings and help: native-speaker review of all translations; feedback address and images; helper coaching; more OCR languages
-- Tablet: two-pane tools and text view, draggable sidebar, landscape camera
+- Tablet: two-pane tools and text view, draggable sidebar
 
 ### Native app
 Done since (2026-12-29), and checked on the CI emulator: text reading (14 languages, offline), search inside pages,

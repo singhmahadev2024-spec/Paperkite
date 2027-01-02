@@ -126,3 +126,10 @@ fieldset small{color:var(--mute)}
 .undo button{background:var(--coral);color:#1c1b3a;border:0}
 .filters button{display:grid;justify-items:center;gap:4px;border-radius:14px;padding:6px}.filters img,.filters .shimmer{width:56px;height:74px;object-fit:cover;border-radius:6px}
 .reader{touch-action:pan-x pan-y}
+.viewfinder rect.guide{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:8 6;vector-effect:non-scaling-stroke;opacity:.85}
+/* a phone held sideways: the picture on the left, the buttons beside it */
+@media (orientation:landscape) and (max-height:600px){
+  .capture{display:flex;gap:12px;align-items:flex-start}
+  .capture>.viewfinder{flex:none;margin:0;width:calc(68vh * var(--ratio));max-width:60%!important}
+  .capture>.controls{flex:1;min-width:0}
+}

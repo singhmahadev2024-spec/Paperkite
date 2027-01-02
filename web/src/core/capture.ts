@@ -12,6 +12,19 @@ export type IdSize = keyof typeof ID_SIZES
 
 export const idAspect = (size: IdSize, portrait: boolean) => portrait ? ID_SIZES[size].h / ID_SIZES[size].w : ID_SIZES[size].w / ID_SIZES[size].h
 
+/** Is the card standing up? `frame` is the picture's width divided by its height. */
+export function tallQuad(q: Quad, frame: number) {
+  const side = (a: number, b: number) => Math.hypot((q[a].x - q[b].x) * frame, q[a].y - q[b].y)
+  return side(1, 2) + side(3, 0) > side(0, 1) + side(2, 3)
+}
+
+/** Where to hold a card: a centred box of the card's shape, in picture fractions. */
+export function cardGuide(aspect: number, frame: number) {
+  const height = 0.86 * frame / aspect, k = Math.min(1, 0.86 / height)
+  const w = 0.86 * k, h = height * k
+  return { x: (1 - w) / 2, y: (1 - h) / 2, width: w, height: h }
+}
+
 export type Quality = { dark: boolean; blurry: boolean; glare: boolean }
 
 export function quality(px: Uint8ClampedArray, w: number, h: number): Quality {

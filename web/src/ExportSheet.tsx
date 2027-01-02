@@ -1,5 +1,5 @@
 import { t } from './i18n'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { zipSync } from 'fflate'
 import { textKey, type Word } from './core/search'
 import { readPage } from './ocr'
@@ -12,6 +12,8 @@ import { useStore } from './store'
 import { download, Sheet } from './ui'
 import { drawPdfPage, openPdf } from './pdfview'
 
+const STOPPED = new Error('stopped')
+
 export function ExportSheet({ name, pages, idCard, book, onClose }: { name: string; pages: Page[]; idCard?: Doc['idCard']; book?: boolean; onClose: () => void }) {
   const { busy, state } = useStore()
   const [searchable, setSearchable] = useState(true)
@@ -19,16 +21,29 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
   const [password, setPassword] = useState(''), [again, setAgain] = useState(''), [realSize, setRealSize] = useState(!!idCard)
   const set = (patch: Partial<PdfOptions>) => setO({ ...o, ...patch })
   const problem = !password ? '' : password.length < 4 ? t("Use at least 4 characters.") : password !== again ? t("The passwords do not match.") : ''
+  const [done, setDone] = useState<{ n: number; of: number } | null>(null)
+  const stopped = useRef(false)
+  useEffect(() => { stopped.current = false; return () => { stopped.current = true } }, [])
+  /** Between pages: note how far we are, and give up if asked to. */
+  const at = (n: number, of: number) => { if (stopped.current) throw STOPPED; setDone({ n, of }) }
+  const job = (label: string, work: () => Promise<void>) => busy(label, async () => {
+    stopped.current = false
+    try { await work() } catch (e) { if (e !== STOPPED) throw e } finally { setDone(null) }
+  })
   const images = async (list: Page[], size: number) => {
     const out: Uint8Array[] = []
-    for (const p of list) out.push(new Uint8Array(await (await toBlob(await renderPage(p, size))).arrayBuffer()))
+    for (const [i, p] of list.entries()) {
+      at(i + 1, list.length)
+      out.push(new Uint8Array(await (await toBlob(await renderPage(p, size))).arrayBuffer()))
+    }
+    at(list.length, list.length)
     return out
   }
   const layout = (jpegs: Uint8Array[], text?: TextLayer) => idCard && realSize ? buildIdSheet(jpegs, idCard.size, idCard.portrait) : buildPdf(jpegs, o, text)
   const [sheets, setSheets] = useState<{ urls: string[]; total: number; of: string } | null>(null)
   // a preview made with other settings is out of date
   const settings = JSON.stringify([o, realSize])
-  const preview = () => busy(t("Making the preview"), async () => {
+  const preview = () => job(t("Making the preview"), async () => {
     const pdf = await openPdf(await layout(await images(pages.slice(0, 8), 800)))
     const urls: string[] = []
     for (let n = 1; n <= Math.min(4, pdf.numPages); n++) urls.push((await drawPdfPage(pdf, n, 500)).toDataURL('image/jpeg', 0.8))
@@ -36,12 +51,15 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     setSheets({ urls, total: Math.ceil(pages.length / perSheet), of: settings })
     await pdf.loadingTask.destroy()
   })
-  const save = (share: boolean) => busy(t("Making the PDF"), async () => {
+  const save = (share: boolean) => job(t("Making the PDF"), async () => {
     const jpegs = await images(pages, 2000)
     let text: TextLayer | undefined
     if (searchable && !(idCard && realSize)) {
       const langs = state.settings.ocr, words: Word[][] = []
-      for (const p of pages) words.push((p.text?.key === textKey(p, langs) ? p.text : await readPage(p, langs)).words)
+      for (const [i, p] of pages.entries()) {
+        at(i + 1, pages.length)
+        words.push((p.text?.key === textKey(p, langs) ? p.text : await readPage(p, langs)).words)
+      }
       const fonts: TextLayer['fonts'] = {}
       for (const script of new Set(words.flat().map(w => scriptOf(w.t))))
         if (script) fonts[script] = new Uint8Array(await (await fetch(new URL(`ocr/${script}.ttf`, document.baseURI))).arrayBuffer())
@@ -49,18 +67,19 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     }
     const plain = await layout(jpegs, text)
     const bytes = password ? await protect(plain, password, false) : plain
+    at(pages.length, pages.length)
     const file = new File([bytes as BlobPart], `${name}.pdf`, { type: 'application/pdf' })
     if (share && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => {})
     else download(file.name, bytes)
     onClose()
   })
-  const zip = () => busy(t("Making the ZIP"), async () => {
+  const zip = () => job(t("Making the ZIP"), async () => {
     const files: Record<string, Uint8Array> = {}
-    for (const [i, p] of pages.entries()) files[`page-${String(i + 1).padStart(3, '0')}.jpg`] = new Uint8Array(await (await toBlob(await renderPage(p, 2480))).arrayBuffer())
+    for (const [i, bytes] of (await images(pages, 2480)).entries()) files[`page-${String(i + 1).padStart(3, '0')}.jpg`] = bytes
     download(`${name}.zip`, zipSync(files, { level: 0 }), 'application/zip')
     onClose()
   })
-  const shareImages = () => busy(t("Saving the image"), async () => {
+  const shareImages = () => job(t("Saving the image"), async () => {
     const files = (await images(pages, 2480)).map((bytes, i) => new File([bytes as BlobPart], `${name} ${i + 1}.jpg`, { type: 'image/jpeg' }))
     if (navigator.canShare?.({ files })) await navigator.share({ files }).catch(() => {})
     else for (const file of files) download(file.name, file)
@@ -89,6 +108,10 @@ export function ExportSheet({ name, pages, idCard, book, onClose }: { name: stri
     {sheets?.of === settings && <>
       <div className="shelf sheets">{sheets.urls.map((u, i) => <img key={i} src={u} alt={t("Sheet {0}", i + 1)} />)}</div>
       <p role="status">{t("{0} sheets in all", sheets.total)}</p></>}
-    <div className="row"><button onClick={zip}>{t("Save images ZIP")}</button><button onClick={shareImages}>{t("Share page images")}</button><button className="primary" disabled={!!problem} onClick={() => save(false)}>{t("Save PDF")}</button><button disabled={!!problem} onClick={() => save(true)}>{t("Share PDF")}</button></div>
+    {done ? <>
+      <p role="status">{t("Page {0} of {1}", done.n, done.of)}</p>
+      <progress max={done.of} value={done.n} aria-label={t("Page {0} of {1}", done.n, done.of)} />
+      <button onClick={() => { stopped.current = true }}>{t("Cancel")}</button></> :
+    <div className="row"><button onClick={zip}>{t("Save images ZIP")}</button><button onClick={shareImages}>{t("Share page images")}</button><button className="primary" disabled={!!problem} onClick={() => save(false)}>{t("Save PDF")}</button><button disabled={!!problem} onClick={() => save(true)}>{t("Share PDF")}</button></div>}
   </Sheet>
 }

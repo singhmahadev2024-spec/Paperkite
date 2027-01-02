@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HOLD_MS, idAspect, quality, signature, splitBook, startAuto, step } from './core/capture'
+import { cardGuide, HOLD_MS, idAspect, quality, signature, splitBook, startAuto, step, tallQuad } from './core/capture'
 import { fullQuad, type Quad } from './core/geometry'
 import { buildIdSheet } from './pdf'
 import { PDFDocument } from '@cantoo/pdf-lib'
@@ -42,5 +42,22 @@ describe('capture', () => {
     const jpeg = Uint8Array.from(atob('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA='), c => c.charCodeAt(0))
     const pdf = await PDFDocument.load(await buildIdSheet([jpeg, jpeg, jpeg], 'id1', false))
     expect(pdf.getPageCount()).toBe(2)
+  })
+})
+
+describe('ID card help', () => {
+  it('tells a standing card from a lying one, whatever shape the picture is', () => {
+    const q = (w: number, h: number) => [{ x: 0.1, y: 0.1 }, { x: 0.1 + w, y: 0.1 }, { x: 0.1 + w, y: 0.1 + h }, { x: 0.1, y: 0.1 + h }] as Quad
+    expect(tallQuad(q(0.6, 0.3), 0.75)).toBe(false)
+    expect(tallQuad(q(0.3, 0.6), 0.75)).toBe(true)
+    // equal fractions of a wide picture make a wide card
+    expect(tallQuad(q(0.4, 0.4), 16 / 9)).toBe(false)
+  })
+  it('draws the guide inside the picture with the card shape', () => {
+    for (const [aspect, frame] of [[1.586, 0.75], [1 / 1.586, 16 / 9], [1.586, 16 / 9]]) {
+      const g = cardGuide(aspect, frame)
+      expect(g.width * frame / g.height).toBeCloseTo(aspect)
+      expect(g.x).toBeGreaterThanOrEqual(0.06); expect(g.y).toBeGreaterThanOrEqual(0.06)
+    }
   })
 })
